@@ -1,4 +1,16 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on 乱世浮生</title><link>https://atbug.com/posts/</link><description>Recent content in Posts on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Tue, 17 Nov 2026 01:00:00 +0800</lastBuildDate><atom:link href="https://atbug.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>把话说清楚，是一种工程能力：本体论到底在管什么</title><link>https://atbug.com/ontology-as-a-way-of-thinking/</link><pubDate>Tue, 17 Nov 2026 01:00:00 +0800</pubDate><guid>https://atbug.com/ontology-as-a-way-of-thinking/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Posts on 乱世浮生</title><link>https://atbug.com/posts/</link><description>Recent content in Posts on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 05 Dec 2026 22:24:00 +0800</lastBuildDate><atom:link href="https://atbug.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>拿着新武器打旧仗：别只用 AI 加速旧解法</title><link>https://atbug.com/ai-coding-new-weapon-old-war-beyond-accelerating-legacy-solutions/</link><pubDate>Sat, 05 Dec 2026 22:24:00 +0800</pubDate><guid>https://atbug.com/ai-coding-new-weapon-old-war-beyond-accelerating-legacy-solutions/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+&lt;p&gt;AI 编程拉低了写代码的成本，但多数团队只用它加速旧解法，却很少用它去解锁过去够不着的更优解。&lt;/p&gt;
+&lt;h2 id="拿着新武器打着旧仗"&gt;拿着新武器，打着旧仗&lt;/h2&gt;
+&lt;p&gt;最近不少团队都在重算一笔账：以前为了省人力，很多基础设施组件直接买商业订阅；现在有了 AI 编程，核心逻辑不算复杂，大家开始琢磨自己重写一套。&lt;/p&gt;
+&lt;p&gt;从“买”到“自研”迈出了一大步，可一到技术选型，选择又回到了原点：团队平时写什么业务框架，新项目就接着用什么。哪怕要写的是个吃性能、对内存很敏感的底层组件，最后落地的依然是最顺手的老技术栈。&lt;/p&gt;
+&lt;p&gt;这就是很多团队当下的状态：&lt;strong&gt;拿着新武器，打着旧仗。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;云计算早期发生过一模一样的事。很多团队的第一反应是把物理机上的单体原封不动搬上云主机（Lift and Shift）——机器换了，架构一点没变。今天用 AI 编程也一样：大家本能地把写三天的旧栈代码压缩到三小时，用它加速了“旧的解法”，却很少拿它去解锁那些技术上更合适、过去只是因为研发和学习成本太高而被毙掉的“更优解”。&lt;/p&gt;
+&lt;p&gt;当然，写高频变更、全员轮值的核心业务代码，坚持 Choose Boring Technology 本来就是务实的工程纪律。本文讨论的不是核心业务，而是那些&lt;strong&gt;运行特征和默认业务栈明显错配、过去纯粹是为了省人力才勉强凑合&lt;/strong&gt;的组件——写代码的成本已经变了，选型却连账都没重算。&lt;/p&gt;
+&lt;h2 id="两个场景省一次性工时还是改长期成本"&gt;两个场景：省一次性工时，还是改长期成本&lt;/h2&gt;
+&lt;h3 id="常驻采集与过滤代理拿业务栈硬扛热路径"&gt;常驻采集与过滤代理：拿业务栈硬扛热路径&lt;/h3&gt;
+&lt;p&gt;一个团队买了商业版日志采集与流式过滤套件，订阅费不低，于是打算借 AI 自研替代。链路很单纯：收日志、按规则脱敏过滤、转发下游。&lt;/p&gt;
+&lt;p&gt;顺手的做法是让 AI 用团队最熟的业务栈来写——做 Java 的起一套熟悉的 Web 框架，做 Python 的写一套常驻服务脚本。开发周期确实从一周压到一天，但一铺到几百个节点上，问题还是老问题：单个常驻进程动辄吃掉几百 MB 内存，整体资源开销居高不下；流量高峰一到，吞吐抖动、扩容跟着上来，最后只能加机器交“硬件税”。&lt;/p&gt;
+&lt;p&gt;可这种输入固定、逻辑独立的边缘代理，用 Rust 或 Go 写一个轻量级单二进制程序，几十 MB 内存就能稳稳扛住，几乎没有额外的运行时负担。以前团队没人愿意为了一个基础组件去啃新栈，现在初期开发门槛已经降下来了，方案却还停在原地。&lt;/p&gt;</description></item><item><title>把话说清楚，是一种工程能力：本体论到底在管什么</title><link>https://atbug.com/ontology-as-a-way-of-thinking/</link><pubDate>Tue, 17 Nov 2026 01:00:00 +0800</pubDate><guid>https://atbug.com/ontology-as-a-way-of-thinking/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;本体论先是哲学问题，后来才成了计算机里的技术术语——一种把隐性共识显式化到可计算程度的思维方式。&lt;/p&gt;
 &lt;h2 id="本体论最早是个哲学问题"&gt;本体论最早是个哲学问题&lt;/h2&gt;
 &lt;p&gt;“本体论”这个词，第一眼看上去像是数据库或 AI 里的术语。其实它比计算机古老得多——最早是哲学里的一个分支，问的是一个特别朴素的问题：&lt;strong&gt;世界上到底有哪些东西是真的存在的？&lt;/strong&gt;&lt;/p&gt;
