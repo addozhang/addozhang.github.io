@@ -6,13 +6,13 @@
 &lt;p&gt;代码发布周期是指从代码提交（例如，合并到主分支）到成功部署到生产环境的时间。&lt;/p&gt;
 &lt;p&gt;这个指标&lt;strong&gt;衡量团队对新功能、修复或更新做出反应的速度&lt;/strong&gt;。较短的发布周期意味着团队能够快速地将变更推送到生产环境，对业务需求和问题做出迅速响应。&lt;/p&gt;
 &lt;p&gt;从结果中可以看出代码变更的频率从 2020 年 Q3 开始逐年降低，尤其是变更频率低于每月一次的比例越来越高。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/04/24/cdf-report-2024-lead-time-for-code-changes.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/04/24/cdf-report-2024-lead-time-for-code-changes.webp" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="部署频率"&gt;部署频率&lt;/h3&gt;
 &lt;p&gt;部署频率指软件部署到生产环境的频率，可以是每日、每周、每月等。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;高频率的部署通常表明高度自动化和成熟的持续交付能力&lt;/strong&gt;。这种能力可以帮助团队减少单次部署的风险，因为每次部署的变更较小，更容易管理和修复。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/04/24/cdf-report-2024-deployment-frequency.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/04/24/cdf-report-2024-deployment-frequency.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;这个结果于代码变更的周期较一致。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/04/24/cdf-report-2024-code-changes-and-deployment-frequency-tightly-linked.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/04/24/cdf-report-2024-code-changes-and-deployment-frequency-tightly-linked.webp" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="服务恢复时间"&gt;服务恢复时间&lt;/h3&gt;
 &lt;p&gt;服务的恢复时间，这里的服务恢复是指在发生生产环境中断后，服务恢复到正常状态所需的时间。&lt;/p&gt;</description></item><item><title>使用 Argo Rollouts 和服务网格实现自动可控的金丝雀发布</title><link>https://atbug.com/canary-release-via-argo-rollouts-and-service-mesh/</link><pubDate>Wed, 21 Sep 2022 23:37:43 +0800</pubDate><guid>https://atbug.com/canary-release-via-argo-rollouts-and-service-mesh/</guid><description>&lt;p&gt;金丝雀发布是服务治理中的重要功能，在发布时可以可控地将部分流量导入新版本的服务中；其余的流量则由旧版本处理。发布过程中，可以逐步增加新版本服务的流量。通过测试，可以决定是回滚还是升级所有实例，停用旧版本。&lt;/p&gt;
 &lt;p&gt;有了金丝雀发布，使用真实流量对服务进行测试，通过对流量的控制可以有效的降低服务发布的风险。&lt;/p&gt;
@@ -32,7 +32,7 @@
 &lt;p&gt;CICD 流水线作为基础架构组件，承担着软件的构建、测试、分发和部署。作为供应链的一环，其也成为恶意攻击的目标。CICD 的行为信息可以作为安全审查的重要依据，比如构建打包的环境、操作流程、处理结果等等。&lt;/p&gt;
 &lt;p&gt;今天介绍的 Tekton Chains，便是这样的行为收集工具。&lt;/p&gt;
 &lt;h2 id="tekton-chains"&gt;Tekton Chains&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/05/14/16524602574062.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/05/14/16524602574062.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/tektoncd/chains"&gt;Chains&lt;/a&gt; 是一个 Kubernetes CRD 控制器，用于管理 Tekton 中的供应链安全。Chains 使 Tekton 能够在持续交付中，捕获 &lt;code&gt;PipelineRun&lt;/code&gt; 和 &lt;code&gt;TaskRun&lt;/code&gt; 运行的元数据用于安全审计，实现二进制溯源和可验证的构建，成为构成保证供应链安全的基础设施的一部分。&lt;/p&gt;
 &lt;p&gt;当前 Chains（v0.9.0）提供如下功能：&lt;/p&gt;
 &lt;ul&gt;

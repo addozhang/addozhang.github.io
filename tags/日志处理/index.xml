@@ -11,7 +11,7 @@
 &lt;p&gt;这次，我决定彻底弄清楚这个问题：&lt;strong&gt;从应用程序的 &lt;code&gt;printf()&lt;/code&gt; 或 &lt;code&gt;console.log()&lt;/code&gt;&lt;/strong&gt;，到终端看到的日志，这中间经历了哪些关键步骤？让我们从头开始，逐层揭开这个机制的面纱。&lt;/p&gt;
 &lt;p&gt;以下的内容基于目前最新的 &lt;a href="https://github.com/kubernetes/kubernetes/tree/release-1.35"&gt;Kubernetes v1.35.0&lt;/a&gt; 和 &lt;a href="https://github.com/containerd/containerd/tree/release/2.2"&gt;Containerd v2.2.1&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="完整的日志流处理架构"&gt;完整的日志流处理架构&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2026/02/07/kubectl-logs-flow.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2026/02/07/kubectl-logs-flow.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="核心概念crishim"&gt;核心概念：CRI、Shim&lt;/h2&gt;
 &lt;p&gt;在深入技术细节之前，我们需要理解三个关键组件。它们构成了容器日志流处理的基础架构。&lt;/p&gt;
 &lt;h3 id="cricontainer-runtime-interface"&gt;CRI：Container Runtime Interface&lt;/h3&gt;

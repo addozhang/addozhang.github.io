@@ -124,13 +124,13 @@
 &lt;p&gt;介绍 k8sgpt-operator 的文章发布后，有小伙伴反馈 OpenAI 的使用门槛，这个问题确实比较棘手，但也不是不能解决。不过本文并不是介绍如何解决这种问题的，而是介绍 OpenAI 的替代方案： Ollama。&lt;/p&gt;
 &lt;p&gt;对 k8sgpt 和 k8sgpt-operator 就不做过多介绍了，有兴趣的可以看回 &lt;a href="https://atbug.com/automatic-diagnosis-of-kubernetes-clusters-using-k8sgpt-operator/"&gt;上一篇&lt;/a&gt;，去年底 &lt;a href="https://landscape.cncf.io/?item=observability-and-analysis--observability--k8sgpt"&gt;k8sgpt 进入了 CNCF Sandbox&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="1-安装-ollama"&gt;1. 安装 Ollama&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/06/17/Pasted%20image%2020240617065721.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/06/17/Pasted%20image%2020240617065721.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Ollama 是一个开源的大模型工具，使用它可以在本地或云端轻松的安装和运行 &lt;a href="https://ollama.com/library"&gt;多种流量的大模型&lt;/a&gt;。它的操作非常友好，只需简单的命令就能运行。在 macOS 上可以通过 homebrew 一键安装：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ollama
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;当前最新的版本是 0.1.44。&lt;/p&gt;</description></item><item><title>Kubernetes Gateway API v1.1 解读</title><link>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</link><pubDate>Wed, 15 May 2024 10:38:06 +0800</pubDate><guid>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</guid><description>&lt;p&gt;几天前，K8s Network SIG 发布了 Gateway API（简称 gwapi）的 &lt;a href="https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.1.0"&gt;v1.1 版本&lt;/a&gt;，这个版本的发布包含了多项重要功能的 GA（一般可用），以及一些实验功能的引入。这两部分分别通过标准渠道和实验渠道发布。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;发布渠道用于指示网关 API 内的功能的稳定性。所有新功能和资源都是先从&lt;strong&gt;实验发布渠道&lt;/strong&gt;开始，在后续迭代演进的过程中可能会升级到&lt;strong&gt;标准发布渠道&lt;/strong&gt;，也有可能完全从 API 中废除。&lt;/p&gt;
 &lt;p&gt;通过下图可以对 gwapi 的发布渠道有个清晰的了解。
-&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/05/15/gwapi-release-channel.png" alt=""&gt;&lt;/p&gt;
+&lt;img src="https://img.atbug.com/2024/05/15/gwapi-release-channel.webp" alt=""&gt;&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;在这些更新中，在我看来当属服务网格的支持 GA 最为重要，这意味着服务网格标准 API 向着统一又迈进了一步。差不多两年前，我曾写过 &lt;a href="https://atbug.com/why-smi-collaborating-in-gateway-api-gamma/"&gt;SMI 与 Gateway API 的 GAMMA 倡议意味着什么&lt;/a&gt;， 在 gwapi 差不多 1.0 的时候，SMI 在停止更新的几个月后归档了。&lt;/p&gt;
 &lt;h2 id="标准发布渠道"&gt;标准发布渠道&lt;/h2&gt;
 &lt;h3 id="grpcroute-ga"&gt;GRPCRoute GA&lt;/h3&gt;
@@ -158,7 +158,7 @@
 &lt;/ul&gt;
 &lt;p&gt;k8sgpt 的能力是通过 CLI 来提供的，通过 CLI 可以对集群中的错误进行快速的诊断。&lt;/p&gt;</description></item><item><title>从单集群到多集群：Kubernetes在多云混合云环境的演进</title><link>https://atbug.com/kubernetes-cluster-evolution-in-multi-hybrid-cloud/</link><pubDate>Thu, 06 Apr 2023 16:13:14 +0800</pubDate><guid>https://atbug.com/kubernetes-cluster-evolution-in-multi-hybrid-cloud/</guid><description>&lt;p&gt;Kubernetes 作为一项核心技术已成为现代应用程序架构的基础，越来越多的企业使用 Kubernetes 作为容器编排系统。&lt;/p&gt;
 &lt;p&gt;下面的数据来自 2020 CNCF Survey 的原始数据，可以看到使用 Kubernete 的企业占比达到了 80%。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/kubernetes-adoption2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/kubernetes-adoption2.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Kubernetes 的流行主要有以下几个原因：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;自动化：Kubernetes 实现了容器的部署、扩展、负载均衡、故障恢复、滚动更新等操作的自动化，极大地简化了应用程序的管理和维护工作。这种自动化也提升了应用程序的弹性和可用性。&lt;/li&gt;
@@ -170,14 +170,14 @@
 &lt;p&gt;企业中的应用程序通常比较复杂，需要不同的环境来进行开发、测试和生产部署。为了避免应用程序之间的干扰和交叉，通常需要在不同的 Kubernetes 集群中分别部署和管理应用程序。&lt;/p&gt;
 &lt;p&gt;在同一个数据中心不同的环境部署独立的 Kubernetes 集群之后不同环境下的集群规模、管理方式、可靠性和安全性各有不同，从开发、测试到生产，成本的投入也逐步地提升，来保证更好的性能、更高的可靠性和安全性。&lt;/p&gt;
 &lt;p&gt;这也是多 Kubernetes 集群的一种形式（注意这里说的是 多 Kubernetes 集群）。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/devops-multi-clusters.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>使用 eBPF 技术实现更快的网络数据包传输</title><link>https://atbug.com/accelerate-network-packets-transmission/</link><pubDate>Wed, 22 Mar 2023 07:03:28 +0800</pubDate><guid>https://atbug.com/accelerate-network-packets-transmission/</guid><description>&lt;p&gt;在 &lt;a href="https://atbug.com/tracing-network-packets-in-kubernetes/"&gt;上篇文章&lt;/a&gt; 用了整篇的内容来描述网络数据包在 Kubernetes 网络中的轨迹，文章末尾，我们提出了一种假设：同一个内核空间中的两个 socket 可以直接传输数据，是不是就可以省掉内核网络协议栈处理带来的延迟？&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/devops-multi-clusters.webp" alt=""&gt;&lt;/p&gt;</description></item><item><title>使用 eBPF 技术实现更快的网络数据包传输</title><link>https://atbug.com/accelerate-network-packets-transmission/</link><pubDate>Wed, 22 Mar 2023 07:03:28 +0800</pubDate><guid>https://atbug.com/accelerate-network-packets-transmission/</guid><description>&lt;p&gt;在 &lt;a href="https://atbug.com/tracing-network-packets-in-kubernetes/"&gt;上篇文章&lt;/a&gt; 用了整篇的内容来描述网络数据包在 Kubernetes 网络中的轨迹，文章末尾，我们提出了一种假设：同一个内核空间中的两个 socket 可以直接传输数据，是不是就可以省掉内核网络协议栈处理带来的延迟？&lt;/p&gt;
 &lt;p&gt;不论是同 pod 中的两个不同容器，或者同节点的两个 pod 间的网络通信，实际上都发生在同一个内核空间中，互为对端的两个 socket 也都位于同一个内存中。而在上篇文章的开头也总结了数据包的传输轨迹实际上是 socket 的寻址过程，可以进一步将问题展开：同一节点上的两个 socket 间的通信，如果可以 &lt;strong&gt;快速定位到对端的 socket&lt;/strong&gt; &amp;ndash; 找到其在内存中的地址，我们就可以跳过内核协议栈的环节进而加速数据包的传输。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/packet-through-sockets-directly.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/packet-through-sockets-directly.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;互为对端的两个 socket 也就是建立起连接的客户端 socket 和服务端 socket，他们可以通过 IP 地址和端口进行关联。客户端 socket 的本地地址和端口，是服务端 socket 的远端地址和端口；客户端 socket 的远端地址和端口，则是服务端 socket 的本地地址和端口。&lt;/p&gt;
 &lt;p&gt;当客户端和服务端在完成连接的建立之后，如果可以使用本地地址 + 端口和远端地址 + 端口端口的组合 &lt;strong&gt;指向&lt;/strong&gt; socket，仅需调换本地和远端的地址 + 端口，即可定位到对端的 socket，然后将数据直接写到对端 socket（实际是写入 socket 的接收队列 RXQ，这里不做展开），就可以避开内核网络栈（包括 netfilter/iptables）甚至是 NIC 的处理。&lt;/p&gt;</description></item><item><title>kubectl foreach 在多个集群中执行 kubectl 命令</title><link>https://atbug.com/multi-clusters-operation-with-kubectl-foreach/</link><pubDate>Thu, 01 Dec 2022 08:04:02 +0800</pubDate><guid>https://atbug.com/multi-clusters-operation-with-kubectl-foreach/</guid><description>&lt;p&gt;上周在写 &lt;a href="https://mp.weixin.qq.com/s/RF--gLZtJlT0ijaPp1ZP7A"&gt;K8s 多集群的流量调度&lt;/a&gt; 的 demo 部分时需要不停地在多个集群中安装组件、部署应用，或者执行各种命令。当时是通过 Linux shell 脚本并通过工具 &lt;a href="https://github.com/ahmetb/kubectx"&gt;kubectx&lt;/a&gt; 进行集群的切换，像这样：&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/11/30/16698057245782.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/11/30/16698057245782.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;或者这样：&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/11/30/16698057245977.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/11/30/16698057245977.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;操作繁琐，很是痛苦。&lt;/p&gt;
 &lt;p&gt;今天偶然间发现了一个 kubectl 插件 &lt;a href="https://github.com/ahmetb/kubectl-foreach"&gt;&lt;code&gt;kubectl foreach&lt;/code&gt;&lt;/a&gt; ，可以在多个集群（&lt;code&gt;contexts&lt;/code&gt;）上执行 kubectl 命令。比如 &lt;code&gt;kubectl foreach cluster-1 cluster-2 -- get po -n kube-system&lt;/code&gt; 。&lt;/p&gt;
 &lt;p&gt;插件安装和使用很简单，通过 &lt;a href="https://krew.sigs.k8s.io/docs/user-guide/setup/install/"&gt;&lt;code&gt;krew&lt;/code&gt;&lt;/a&gt; 进行安装：&lt;/p&gt;
@@ -215,7 +215,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;接下来测试下，使用 &lt;a href="https://k3d.io"&gt;&lt;code&gt;k3d&lt;/code&gt;&lt;/a&gt; 创建 3 个集群 （k3d 貌似不支持同时创建多个集群，还是需要 for 脚本来操作）：&lt;/p&gt;</description></item><item><title>认识一下 Kubernetes 多集群服务 API</title><link>https://atbug.com/kubernetes-multi-cluster-api/</link><pubDate>Sun, 27 Nov 2022 22:37:11 +0800</pubDate><guid>https://atbug.com/kubernetes-multi-cluster-api/</guid><description>&lt;p&gt;由于各种原因，采用 Kubernetes 的企业内部存在着几个、几十甚至上百个集群。比如处于研发流程上的考虑，不同环境下都存在独立的集群；监管层面的考虑，就地存储的用户数据需要搭配应用集群；单个集群的容量限制，无法满足业务体量；可用性要求的多云、多地、多中心；Kubernetes 原地升级成本大进而考虑新建集群，等等各种原因。然而，Kubernetes 设计之初并没有考虑多集群。&lt;/p&gt;
 &lt;p&gt;这些集群彼此之间看似独立，但又有着千丝万缕的关系。比如高可用性的多集群，实现了集群级的灾备，但集群中的服务如何实现跨集群的故障迁移？&lt;/p&gt;
 &lt;p&gt;我们先看下集群内的应用如何对集群外提供服务。由于 Kubernetes 网络隔离特性，存在着天然的网络边界，需要借助某些方案（如 Ingress、NodePort）来将服务暴露到集群外。虽然解决了连通性的问题，但是服务的注册和发现还无法解决。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/11/27/16695593792419.png" alt="k8s-svc-exposing"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/11/27/16695593792419.webp" alt="k8s-svc-exposing"&gt;&lt;/p&gt;
 &lt;p&gt;通常我们将 Service 作为 Kubernetes 平台的服务注册和发现，今天要介绍的 Multi-Cluster Service（多集群服务 API，简称 MCS API） 则可以看成是 &lt;strong&gt;跨 Kubernetes 集群的服务注册发现&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="mcs-介绍"&gt;MCS 介绍&lt;/h2&gt;
 &lt;p&gt;MCS API 来自 &lt;a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-multicluster/1645-multi-cluster-services-api#release-signoff-checklist"&gt; Kubernetes Enhancement Proposal KEP-1645: Multi-Cluster Services API&lt;/a&gt; 目前还处于提案阶段。&lt;/p&gt;

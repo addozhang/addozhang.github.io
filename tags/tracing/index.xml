@@ -7,6 +7,6 @@
 &lt;h3 id="服务网格的无侵入式分布式跟踪"&gt;服务网格的无侵入式分布式跟踪&lt;/h3&gt;
 &lt;p&gt;又是无侵入性！服务网格中的代理自动处理所有入站和出站的网络通信，自动捕获、记录和分析服务间的请求和响应的详细细心，如请求时间、持续时间、状态代码和其他元数据。这种 &lt;a href="https://fsm-docs.flomesh.io/guides/observability/tracing/"&gt;实现方式&lt;/a&gt; 对应用程序本身透明，并且较 Java Agent 在运行时修改字节码更加彻底。&lt;/p&gt;
 &lt;p&gt;这里有个前提是应用程序能够在请求中传递上下文信息，这样 sidecar 代理生成和发送的跟踪信息最终可以串联在一起，不会发生断链。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/12/08/mesh-jaeger-tracing-timeline.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/12/08/mesh-jaeger-tracing-timeline.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;网格的无侵入式分布式跟踪虽然为我们展示了请求的链路，但是如上图所示每个跨度（span）都是 sidecar 代理的信息。&lt;/p&gt;
 &lt;p&gt;紧跟上篇文章之后，我们今天将探索 &lt;a href="http://fsm-docs.flomesh.io"&gt;服务网格 FSM&lt;/a&gt; 与 OpenTelemetry 的集成，实现应用、网格的全链路分布式跟踪。&lt;/p&gt;</description></item></channel></rss>

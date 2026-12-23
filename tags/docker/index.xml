@@ -126,21 +126,21 @@
 &lt;p&gt;&lt;a href="https://spegel.dev/"&gt;Spegel&lt;/a&gt; 是一个非常有意思的项目，可以帮助我们在 Kubernetes 集群中实现镜像共享，提高镜像拉取的速度，减少对外部镜像仓库的依赖。对于一些离线或者内网环境、带宽优化和成本控制、容灾和高可用等场景，尤其是绕过 Docker Hub 镜像拉取限制方面，Spegel 都是一个不错的选择。&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://docs.docker.com/docker-hub/usage/"&gt;Docker Hub 的限制越来越严&lt;/a&gt;，从今天的 4 月 1 日起，未经身份验证的用户&lt;strong&gt;每小时最多拉取 10 次镜像&lt;/strong&gt;，并且是基于 IP 地址或 IPv6 子网限制，这意味着在一个局域网中多个用户共用一个公网 IP 的情况下，这个限制会更加严格。如果收到 &lt;code&gt;429 Too Many Requests&lt;/code&gt; 响应，说明已经超过了限制，拉取请求被限流。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/03/02/docker-hub-limits-from-april-1st.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2025/03/02/docker-hub-limits-from-april-1st.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Docker Hub 多年来一直免费，但是随着用户数量的增加，成本也在增加，为了保证服务的稳定性，Docker Hub 也需要收费，这是一个必然的趋势。毕竟，运营如此全球规模的服务，维护成本是非常高的。天下没有免费的午餐。&lt;/p&gt;
 &lt;p&gt;但是对于一些个人开发者或者小团队来说，这样的限制可能会影响到他们的日常开发。&lt;/p&gt;
 &lt;h2 id="如何避免被限流"&gt;如何避免被限流&lt;/h2&gt;
 &lt;h3 id="1-登录-docker-hub"&gt;1. 登录 Docker Hub&lt;/h3&gt;
 &lt;p&gt;最简单的方法，登录 Docker Hub 可以提高拉取镜像的次数，每小时 100 次。这对于个人开发者来说应该是足够的了。&lt;/p&gt;</description></item><item><title>取代 Docker Desktop？Podman Desktop 发布 GA 版本 1.0</title><link>https://atbug.com/podman-desktop-announce-general-availability/</link><pubDate>Wed, 24 May 2023 23:46:39 +0800</pubDate><guid>https://atbug.com/podman-desktop-announce-general-availability/</guid><description>&lt;p&gt;&lt;a href="https://podman.io/"&gt;Podman&lt;/a&gt;（POD MANager）是一个跨平台的容器管理工具，可用于管理容器、镜像、卷以及以容器组形式存在的 Pod。Podman 可以在 Linux 上直接运行容器，但在像 macOS 和 Windows 这样的平台，是通过虚拟机间接运行容器。&lt;/p&gt;
 &lt;p&gt;Podman Desktop 提供的图形用户界面使开发人员可以方便快捷地在本地环境中创建和管理容器，简化了容器的使用，无需记忆和输入复杂的命令，降低容器的使用门槛。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/podman-desktop.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/podman-desktop.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="主要特点"&gt;主要特点&lt;/h2&gt;
 &lt;h3 id="优秀的兼容性"&gt;优秀的兼容性&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;多平台：支持 Linux、macOS、Windows&lt;/li&gt;
 &lt;li&gt;兼容 Docker API、Lima、Kind、Openshift Local、Podman Machine&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/podman-desktop-multi-resources.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/podman-desktop-multi-resources.webp" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="容器和-pod-管理"&gt;容器和 Pod 管理&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;构建、运行容器的 Pod&lt;/li&gt;
@@ -148,7 +148,7 @@
 &lt;li&gt;内置终端 ssh 到容器&lt;/li&gt;
 &lt;li&gt;与 Docker Compose 兼容&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/podman-desktop-terminal.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>Docker 向全面集成 containerd 又迈进一步</title><link>https://atbug.com/docker-manipulate-image-via-containerd/</link><pubDate>Mon, 05 Sep 2022 07:08:15 +0800</pubDate><guid>https://atbug.com/docker-manipulate-image-via-containerd/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/09/05/20220904-at-161452.png" alt="Docker 4.12.0"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/podman-desktop-terminal.webp" alt=""&gt;&lt;/p&gt;</description></item><item><title>Docker 向全面集成 containerd 又迈进一步</title><link>https://atbug.com/docker-manipulate-image-via-containerd/</link><pubDate>Mon, 05 Sep 2022 07:08:15 +0800</pubDate><guid>https://atbug.com/docker-manipulate-image-via-containerd/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2022/09/05/20220904-at-161452.webp" alt="Docker 4.12.0"&gt;&lt;/p&gt;
 &lt;p&gt;Docker 在刚刚发布的 &lt;a href="https://docs.docker.com/desktop/release-notes/#docker-desktop-4120"&gt;Docker Desktop 4.12.0&lt;/a&gt; 中，加入了实验特性：进一步集成 containerd，使用 containerd 来管理和存储镜像。&lt;/p&gt;
 &lt;p&gt;为什么说是“进一步集成”？这就要翻翻 Docker 和 containerd 的历史了。&lt;/p&gt;
 &lt;h3 id="containerd-的诞生"&gt;containerd 的诞生&lt;/h3&gt;
@@ -179,7 +179,7 @@
 &lt;p&gt;得益于这些特性，k8e 非常适合CI、开发和企业级部署，单机版的集群适合技术验证环境。&lt;/p&gt;</description></item><item><title>Colima：MacOS 上的极简容器运行时和 Kubernetes（支持 m1）</title><link>https://atbug.com/containers-runtime-on-macos-with-colima/</link><pubDate>Sun, 26 Dec 2021 12:31:16 +0800</pubDate><guid>https://atbug.com/containers-runtime-on-macos-with-colima/</guid><description>&lt;p&gt;&lt;a href="https://github.com/abiosoft/colima"&gt;Colima&lt;/a&gt; 是一个以最小化设置来在MacOS上运行容器运行时和 Kubernetes 的工具。支持 m1（文末讨论），同样也支持 Linux。&lt;/p&gt;
 &lt;p&gt;Colima 的名字取自 Container on Lima。&lt;a href="https://github.com/lima-vm/lima"&gt;Lima&lt;/a&gt; 是一个虚拟机工具，可以实现自动的文件共享、端口转发以及 containerd。&lt;/p&gt;
 &lt;p&gt;Colima 实际上是通过 Lima 启动了名为 &lt;code&gt;colima&lt;/code&gt; 的虚拟机，使用虚拟机中的 containerd 作为容器运行时。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/26/colima.gif" alt="colima"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/26/colima.gif" alt="colima"&gt;&lt;/p&gt;
 &lt;h2 id="使用"&gt;使用&lt;/h2&gt;
 &lt;p&gt;Colima 的使用很简单，执行下面的命令就可以创建虚拟机，默认是 Docker 的运行时。&lt;/p&gt;
 &lt;p&gt;初次运行需要下载虚拟机镜像创建虚拟机，耗时因网络情况有所差异。之后，启动虚拟机就只需要 30s 左右的时间。&lt;/p&gt;
@@ -197,12 +197,12 @@
 &lt;p&gt;在虚拟化的世界，有两个词耳熟能详：虚拟机和容器。前者是对硬件的虚拟化，后者则更像是操作系统的虚拟化。两者都提供了沙箱的能力：虚拟机通过硬件级抽象提供，而容器则使用公共内核提供进程级的隔离。有很多人将容器看成是“轻量化的虚拟机”，通常情况下我们认为容器是安全的，那到底是不是跟我们想象的一样？&lt;/p&gt;
 &lt;h2 id="容器轻量化的虚拟机"&gt;容器：轻量化的虚拟机？&lt;/h2&gt;
 &lt;p&gt;容器是打包、共享和部署应用的现代化方式，帮助企业实现快速、标准、灵活地完成服务交互。容器化是建立在 Linux 的命名空间（namespace）和控制组（cgroup） 的设计之上。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/06/20211206-at-210354.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/06/20211206-at-210354.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;命名空间创建一个几乎隔离的用户空间，并为应用提供专用的系统资源，如文件系统、网络堆栈、进程ID和用户ID。随着用户命名空间的引入，内核版本 3.8 提供了对容器功能的支持：Mount（mnt）、进程 ID（pid）、Network（net）、进程间通信（ipc）、UTS、用户 ID（user）6 个命名空间（如今已达 8 个，后续加入了 cgroup 和 time 命名空间）。&lt;/p&gt;
 &lt;p&gt;cgroup 则实施对应用的资源限制、优先级、记账和控制。cgroup可以控制 CPU、内存、设备和网络等资源。&lt;/p&gt;
 &lt;p&gt;同时使用 namespace 和 cgroup 使得我们可以在一台主机上安全地运行多个应用，并且每个应用都位于隔离的环境中。&lt;/p&gt;
 &lt;h2 id="虚拟机提供更强大的隔离"&gt;虚拟机提供更强大的隔离&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/06/16387934257868.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/06/16387934257868.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;虽然容器很棒，足够轻量级。但通过上面的描述，同一个主机上的多个容器其实是&lt;strong&gt;共享同一个操作系统内核&lt;/strong&gt;，只是做到了操作系统级的虚拟化。虽然命名空间提供了高度的隔离，但仍然有容器可以访问的资源，这些资源并没有提供命名空间。这些资源是主机上所有容器共有的，比如内核 Keyring、/proc、系统时间、内核模块、硬件。&lt;/p&gt;
 &lt;p&gt;我们都知道没有 100% 安全的软件，容器化的应用也一样，从应用源码到依赖库到容器 base 镜像，甚至容器引擎本身都可能存在安全漏洞。发生容器逃逸的风险远高于虚拟机，黑客可以利用这些逃逸漏洞，操作容器的外部资源也就是宿主机上的资源。除了漏洞，有时使用的不当也会带来安全风险，比如为容器分配了过高的权限（CAP_SYS_ADMIN 功能、特权权限），都可能导致容器逃逸。&lt;/p&gt;</description></item><item><title>从 Docker 的信号机制看容器的优雅停止</title><link>https://atbug.com/gracefully-stopping-docker-containers-with-correct-command/</link><pubDate>Mon, 29 Nov 2021 07:30:43 +0800</pubDate><guid>https://atbug.com/gracefully-stopping-docker-containers-with-correct-command/</guid><description>&lt;p&gt;此文是前段时间笔记的整理，之前自己对这方面的关注不够，因此做下记录。&lt;/p&gt;
 &lt;hr&gt;
@@ -244,7 +244,7 @@
 &lt;h2 id="什么是-opa"&gt;什么是 OPA&lt;/h2&gt;
 &lt;p&gt;Open Policy Agent（以下简称 OPA，发音 “oh-pa”）一个开源的通用策略引擎，可以统一整个堆栈的策略执行。OPA 提供了一种高级声明性语言（Rego），可让你将策略指定为代码和简单的 API，以从你的软件中卸载策略决策。你可以使用 OPA 在微服务、Kubernetes、CI/CD 管道、API 网关等中实施策略。&lt;/p&gt;
 &lt;p&gt;Rego 是一种高级的声明性语言，是专门为 OPA 建立的。更多 OPA 的介绍可以看 &lt;a href="https://www.openpolicyagent.org/"&gt;Open Policy Agent 官网&lt;/a&gt;，不想看英文直接看&lt;a href="https://cloudnative.to/blog/introducing-policy-as-code-the-open-policy-agent-opa/"&gt;这里&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/07/09/20210709182625.png" alt="2021-07-09-18-26-25"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/07/09/20210709182625.webp" alt="2021-07-09-18-26-25"&gt;&lt;/p&gt;
 &lt;p&gt;现在进入正题。&lt;/p&gt;
 &lt;h2 id="启动集群"&gt;启动集群&lt;/h2&gt;
 &lt;p&gt;启动 minikube&lt;/p&gt;</description></item></channel></rss>

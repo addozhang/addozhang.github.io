@@ -2,7 +2,7 @@
 &lt;p&gt;CICD 流水线作为基础架构组件，承担着软件的构建、测试、分发和部署。作为供应链的一环，其也成为恶意攻击的目标。CICD 的行为信息可以作为安全审查的重要依据，比如构建打包的环境、操作流程、处理结果等等。&lt;/p&gt;
 &lt;p&gt;今天介绍的 Tekton Chains，便是这样的行为收集工具。&lt;/p&gt;
 &lt;h2 id="tekton-chains"&gt;Tekton Chains&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/05/14/16524602574062.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/05/14/16524602574062.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/tektoncd/chains"&gt;Chains&lt;/a&gt; 是一个 Kubernetes CRD 控制器，用于管理 Tekton 中的供应链安全。Chains 使 Tekton 能够在持续交付中，捕获 &lt;code&gt;PipelineRun&lt;/code&gt; 和 &lt;code&gt;TaskRun&lt;/code&gt; 运行的元数据用于安全审计，实现二进制溯源和可验证的构建，成为构成保证供应链安全的基础设施的一部分。&lt;/p&gt;
 &lt;p&gt;当前 Chains（v0.9.0）提供如下功能：&lt;/p&gt;
 &lt;ul&gt;
@@ -22,7 +22,7 @@
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;p&gt;Tekton 是 Google 开源的 Kubernetes 原生CI/CD 系统, 功能强大扩展性强. 前身是 Knavite 里的 build-pipeline 项目, 后期孵化成&lt;a href="https://github.com/tektoncd/pipeline"&gt;独立的项目&lt;/a&gt;. 并成为 &lt;a href="https://cd.foundation/projects/"&gt;CDF&lt;/a&gt; 下的四个项目之一, 其他三个分别是 Jenkins, Jenkins X, Spinnaker.&lt;/p&gt;
-&lt;p&gt;为什么说 Tekton 是 Kubernetes 原生的, 以内其基于 Kubernetes 的 CRD 定义了 Pipeline 流水线.&lt;/p&gt;</description></item><item><title>Tekton 的工作原理</title><link>https://atbug.com/how-tekton-works/</link><pubDate>Sat, 23 May 2020 22:47:14 +0800</pubDate><guid>https://atbug.com/how-tekton-works/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/05/24/tekton.jpeg" alt="tekton"&gt;&lt;/p&gt;
+&lt;p&gt;为什么说 Tekton 是 Kubernetes 原生的, 以内其基于 Kubernetes 的 CRD 定义了 Pipeline 流水线.&lt;/p&gt;</description></item><item><title>Tekton 的工作原理</title><link>https://atbug.com/how-tekton-works/</link><pubDate>Sat, 23 May 2020 22:47:14 +0800</pubDate><guid>https://atbug.com/how-tekton-works/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2020/05/24/tekton.webp" alt="tekton"&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;这篇文章是基于 Tekton Pipeline 的最新版本&lt;code&gt;v0.12.1&lt;/code&gt;版本。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;快速入门请参考：&lt;a href="https://atbug.com/tekton-trigger-practice/"&gt;云原生 CICD: Tekton Pipeline 实战&lt;/a&gt; ，&lt;em&gt;实战是基于版本 v0.10.x&lt;/em&gt;。&lt;/p&gt;
 &lt;h2 id="pipeline-crd-与核心资源的关系"&gt;Pipeline CRD 与核心资源的关系&lt;/h2&gt;

@@ -3,7 +3,7 @@
 &lt;p&gt;介绍 k8sgpt-operator 的文章发布后，有小伙伴反馈 OpenAI 的使用门槛，这个问题确实比较棘手，但也不是不能解决。不过本文并不是介绍如何解决这种问题的，而是介绍 OpenAI 的替代方案： Ollama。&lt;/p&gt;
 &lt;p&gt;对 k8sgpt 和 k8sgpt-operator 就不做过多介绍了，有兴趣的可以看回 &lt;a href="https://atbug.com/automatic-diagnosis-of-kubernetes-clusters-using-k8sgpt-operator/"&gt;上一篇&lt;/a&gt;，去年底 &lt;a href="https://landscape.cncf.io/?item=observability-and-analysis--observability--k8sgpt"&gt;k8sgpt 进入了 CNCF Sandbox&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="1-安装-ollama"&gt;1. 安装 Ollama&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/06/17/Pasted%20image%2020240617065721.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/06/17/Pasted%20image%2020240617065721.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Ollama 是一个开源的大模型工具，使用它可以在本地或云端轻松的安装和运行 &lt;a href="https://ollama.com/library"&gt;多种流量的大模型&lt;/a&gt;。它的操作非常友好，只需简单的命令就能运行。在 macOS 上可以通过 homebrew 一键安装：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ollama
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;当前最新的版本是 0.1.44。&lt;/p&gt;</description></item><item><title>Kubernetes 自动化诊断工具：k8sgpt-operator</title><link>https://atbug.com/automatic-diagnosis-of-kubernetes-clusters-using-k8sgpt-operator/</link><pubDate>Tue, 02 May 2023 17:33:28 +0800</pubDate><guid>https://atbug.com/automatic-diagnosis-of-kubernetes-clusters-using-k8sgpt-operator/</guid><description>&lt;h2 id="背景"&gt;背景&lt;/h2&gt;

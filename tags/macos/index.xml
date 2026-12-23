@@ -112,7 +112,7 @@
 &lt;p&gt;Containerization Framework 是苹果开源的 Swift 框架，专为在 macOS 上运行 Linux 容器而设计。其核心目标包括：&lt;/p&gt;</description></item><item><title>使用 sdkman 在 M1 Mac 上 安装 graalvm jdk</title><link>https://atbug.com/install-graalvm-on-m1-mac-with-sdkman/</link><pubDate>Thu, 27 Jan 2022 11:07:34 +0800</pubDate><guid>https://atbug.com/install-graalvm-on-m1-mac-with-sdkman/</guid><description>&lt;p&gt;SDKMAN 是一款管理多版本 SDK 的工具，可以实现在多个版本间的快速切换。安装和使用非常简单：&lt;/p&gt;</description></item><item><title>Colima：MacOS 上的极简容器运行时和 Kubernetes（支持 m1）</title><link>https://atbug.com/containers-runtime-on-macos-with-colima/</link><pubDate>Sun, 26 Dec 2021 12:31:16 +0800</pubDate><guid>https://atbug.com/containers-runtime-on-macos-with-colima/</guid><description>&lt;p&gt;&lt;a href="https://github.com/abiosoft/colima"&gt;Colima&lt;/a&gt; 是一个以最小化设置来在MacOS上运行容器运行时和 Kubernetes 的工具。支持 m1（文末讨论），同样也支持 Linux。&lt;/p&gt;
 &lt;p&gt;Colima 的名字取自 Container on Lima。&lt;a href="https://github.com/lima-vm/lima"&gt;Lima&lt;/a&gt; 是一个虚拟机工具，可以实现自动的文件共享、端口转发以及 containerd。&lt;/p&gt;
 &lt;p&gt;Colima 实际上是通过 Lima 启动了名为 &lt;code&gt;colima&lt;/code&gt; 的虚拟机，使用虚拟机中的 containerd 作为容器运行时。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/26/colima.gif" alt="colima"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/26/colima.gif" alt="colima"&gt;&lt;/p&gt;
 &lt;h2 id="使用"&gt;使用&lt;/h2&gt;
 &lt;p&gt;Colima 的使用很简单，执行下面的命令就可以创建虚拟机，默认是 Docker 的运行时。&lt;/p&gt;
 &lt;p&gt;初次运行需要下载虚拟机镜像创建虚拟机，耗时因网络情况有所差异。之后，启动虚拟机就只需要 30s 左右的时间。&lt;/p&gt;

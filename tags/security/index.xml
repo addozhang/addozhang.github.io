@@ -36,7 +36,7 @@
 &lt;p&gt;CICD 流水线作为基础架构组件，承担着软件的构建、测试、分发和部署。作为供应链的一环，其也成为恶意攻击的目标。CICD 的行为信息可以作为安全审查的重要依据，比如构建打包的环境、操作流程、处理结果等等。&lt;/p&gt;
 &lt;p&gt;今天介绍的 Tekton Chains，便是这样的行为收集工具。&lt;/p&gt;
 &lt;h2 id="tekton-chains"&gt;Tekton Chains&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/05/14/16524602574062.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/05/14/16524602574062.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/tektoncd/chains"&gt;Chains&lt;/a&gt; 是一个 Kubernetes CRD 控制器，用于管理 Tekton 中的供应链安全。Chains 使 Tekton 能够在持续交付中，捕获 &lt;code&gt;PipelineRun&lt;/code&gt; 和 &lt;code&gt;TaskRun&lt;/code&gt; 运行的元数据用于安全审计，实现二进制溯源和可验证的构建，成为构成保证供应链安全的基础设施的一部分。&lt;/p&gt;
 &lt;p&gt;当前 Chains（v0.9.0）提供如下功能：&lt;/p&gt;
 &lt;ul&gt;

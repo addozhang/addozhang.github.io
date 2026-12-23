@@ -10,7 +10,7 @@
 &lt;h2 id="为什么要使用微服务特性"&gt;为什么要使用微服务特性？&lt;/h2&gt;
 &lt;p&gt;在微服务架构中，一个应用程序是由几个相互连接的服务组成的，这些服务一起工作来实现所需的业务功能。&lt;/p&gt;
 &lt;p&gt;因此，典型的企业微服务架构如下所示：&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/05/26/16219855266680.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/05/26/16219855266680.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;刚开始，使用微服务架构实现应用程序看起来很容易。&lt;/p&gt;
 &lt;p&gt;但是，因为有了单体架构没有一些新的挑战，因此做起来并不容器&lt;/p&gt;
 &lt;p&gt;举几个例子，比如容错、服务发现、扩展性、日志记录和跟踪。&lt;/p&gt;
@@ -18,8 +18,8 @@
 &lt;ul&gt;
 &lt;li&gt;&lt;input disabled="" type="checkbox"&gt; 该术语是指除业务逻辑以外，服务还必须实现来解决的跨领域关注点清单，如下图所示：&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/05/26/16219855419604.jpg" alt=""&gt;&lt;/p&gt;
-&lt;p&gt;可以用任何语言（Java、Go、JavaScript）或任何框架（Spring Boot、Quarkus）实现业务逻辑，但是围绕业务逻辑，应实现以下关注点：&lt;/p&gt;</description></item><item><title>Quarkus：谁说 Java 不能用来跑 Serverless？</title><link>https://atbug.com/quarkus-enable-java-running-in-serverless/</link><pubDate>Sat, 24 Apr 2021 09:16:05 +0800</pubDate><guid>https://atbug.com/quarkus-enable-java-running-in-serverless/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/24/whynotjava.png" alt="why-not-java"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/05/26/16219855419604.webp" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;可以用任何语言（Java、Go、JavaScript）或任何框架（Spring Boot、Quarkus）实现业务逻辑，但是围绕业务逻辑，应实现以下关注点：&lt;/p&gt;</description></item><item><title>Quarkus：谁说 Java 不能用来跑 Serverless？</title><link>https://atbug.com/quarkus-enable-java-running-in-serverless/</link><pubDate>Sat, 24 Apr 2021 09:16:05 +0800</pubDate><guid>https://atbug.com/quarkus-enable-java-running-in-serverless/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/24/whynotjava.webp" alt="why-not-java"&gt;&lt;/p&gt;
 &lt;p&gt;想到这个标题的时候，我第一时间想到的就是星爷的《唐伯虎点秋香》的这一幕。&lt;/p&gt;
 &lt;p&gt;当讨论起世界上最好的开发语言是什么的时候，Java 的粉丝们总会遇到这种场景：&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;吹：“Java 语法简单，容易上手！”
@@ -34,14 +34,14 @@
 &lt;li&gt;&lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;Hello, Quarkus&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://mp.weixin.qq.com/s/Dq3hQrXE4XWH-MyjBAGMEw"&gt;应&amp;quot;云&amp;quot;而生的 Java 框架 Quarkus：构建本机可执行文件&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;上一篇的结尾预告：试试 Quarkus 在 ArgoCD 中的应用，看下 Serverless 上的使用体验。不过不想用 ArgoCD 了，因为这 workflow 这种场景实在体现不出 Quarkus 到底有多快。但又想做 Serverless，那就想到了 Knative Serving 了。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/16186233244243.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;上一篇的结尾预告：试试 Quarkus 在 ArgoCD 中的应用，看下 Serverless 上的使用体验。不过不想用 ArgoCD 了，因为这 workflow 这种场景实在体现不出 Quarkus 到底有多快。但又想做 Serverless，那就想到了 Knative Serving 了。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/16186233244243.webp" alt=""&gt;&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;今天来看一下 Quarkus 构建出来的本机可执行文件到底比 Spring 应用能快多少，&lt;strong&gt;生态的成熟度不在这里讨论&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
 &lt;p&gt;先上结论， 与只有一个 Controller 的Spring Web 应用做下对比。&lt;/p&gt;
 &lt;h3 id="应用启动时间0012s-vs-2294s"&gt;应用启动时间：0.012s vs 2.294s&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/cleanshot-20210417-at-0900292x.png" alt="CleanShot 2021-04-17 at 09.00.29@2x"&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/cleanshot-20210417-at-0915282x.png" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0900292x.webp" alt="CleanShot 2021-04-17 at 09.00.29@2x"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0915282x.webp" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
 &lt;h3 id="镜像大小49mb-vs-237-mb"&gt;镜像大小：49MB vs 237 MB&lt;/h3&gt;
 &lt;p&gt;Spring 应用镜像使用 &lt;code&gt;openjdk:11.0-jre-slim&lt;/code&gt; 作为 base 镜像，大小为 220MB。&lt;/p&gt;</description></item></channel></rss>

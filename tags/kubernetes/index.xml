@@ -72,7 +72,7 @@
 &lt;p&gt;这次，我决定彻底弄清楚这个问题：&lt;strong&gt;从应用程序的 &lt;code&gt;printf()&lt;/code&gt; 或 &lt;code&gt;console.log()&lt;/code&gt;&lt;/strong&gt;，到终端看到的日志，这中间经历了哪些关键步骤？让我们从头开始，逐层揭开这个机制的面纱。&lt;/p&gt;
 &lt;p&gt;以下的内容基于目前最新的 &lt;a href="https://github.com/kubernetes/kubernetes/tree/release-1.35"&gt;Kubernetes v1.35.0&lt;/a&gt; 和 &lt;a href="https://github.com/containerd/containerd/tree/release/2.2"&gt;Containerd v2.2.1&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="完整的日志流处理架构"&gt;完整的日志流处理架构&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2026/02/07/kubectl-logs-flow.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2026/02/07/kubectl-logs-flow.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="核心概念crishim"&gt;核心概念：CRI、Shim&lt;/h2&gt;
 &lt;p&gt;在深入技术细节之前，我们需要理解三个关键组件。它们构成了容器日志流处理的基础架构。&lt;/p&gt;
 &lt;h3 id="cricontainer-runtime-interface"&gt;CRI：Container Runtime Interface&lt;/h3&gt;
@@ -86,7 +86,7 @@
 &lt;p&gt;&lt;a href="https://spegel.dev/"&gt;Spegel&lt;/a&gt; 是一个非常有意思的项目，可以帮助我们在 Kubernetes 集群中实现镜像共享，提高镜像拉取的速度，减少对外部镜像仓库的依赖。对于一些离线或者内网环境、带宽优化和成本控制、容灾和高可用等场景，尤其是绕过 Docker Hub 镜像拉取限制方面，Spegel 都是一个不错的选择。&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://docs.docker.com/docker-hub/usage/"&gt;Docker Hub 的限制越来越严&lt;/a&gt;，从今天的 4 月 1 日起，未经身份验证的用户&lt;strong&gt;每小时最多拉取 10 次镜像&lt;/strong&gt;，并且是基于 IP 地址或 IPv6 子网限制，这意味着在一个局域网中多个用户共用一个公网 IP 的情况下，这个限制会更加严格。如果收到 &lt;code&gt;429 Too Many Requests&lt;/code&gt; 响应，说明已经超过了限制，拉取请求被限流。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/03/02/docker-hub-limits-from-april-1st.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2025/03/02/docker-hub-limits-from-april-1st.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Docker Hub 多年来一直免费，但是随着用户数量的增加，成本也在增加，为了保证服务的稳定性，Docker Hub 也需要收费，这是一个必然的趋势。毕竟，运营如此全球规模的服务，维护成本是非常高的。天下没有免费的午餐。&lt;/p&gt;
 &lt;p&gt;但是对于一些个人开发者或者小团队来说，这样的限制可能会影响到他们的日常开发。&lt;/p&gt;
 &lt;h2 id="如何避免被限流"&gt;如何避免被限流&lt;/h2&gt;
@@ -111,13 +111,13 @@
 &lt;p&gt;介绍 k8sgpt-operator 的文章发布后，有小伙伴反馈 OpenAI 的使用门槛，这个问题确实比较棘手，但也不是不能解决。不过本文并不是介绍如何解决这种问题的，而是介绍 OpenAI 的替代方案： Ollama。&lt;/p&gt;
 &lt;p&gt;对 k8sgpt 和 k8sgpt-operator 就不做过多介绍了，有兴趣的可以看回 &lt;a href="https://atbug.com/automatic-diagnosis-of-kubernetes-clusters-using-k8sgpt-operator/"&gt;上一篇&lt;/a&gt;，去年底 &lt;a href="https://landscape.cncf.io/?item=observability-and-analysis--observability--k8sgpt"&gt;k8sgpt 进入了 CNCF Sandbox&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="1-安装-ollama"&gt;1. 安装 Ollama&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/06/17/Pasted%20image%2020240617065721.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/06/17/Pasted%20image%2020240617065721.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Ollama 是一个开源的大模型工具，使用它可以在本地或云端轻松的安装和运行 &lt;a href="https://ollama.com/library"&gt;多种流量的大模型&lt;/a&gt;。它的操作非常友好，只需简单的命令就能运行。在 macOS 上可以通过 homebrew 一键安装：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ollama
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;当前最新的版本是 0.1.44。&lt;/p&gt;</description></item><item><title>Kubernetes Gateway API v1.1 解读</title><link>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</link><pubDate>Wed, 15 May 2024 10:38:06 +0800</pubDate><guid>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</guid><description>&lt;p&gt;几天前，K8s Network SIG 发布了 Gateway API（简称 gwapi）的 &lt;a href="https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.1.0"&gt;v1.1 版本&lt;/a&gt;，这个版本的发布包含了多项重要功能的 GA（一般可用），以及一些实验功能的引入。这两部分分别通过标准渠道和实验渠道发布。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;发布渠道用于指示网关 API 内的功能的稳定性。所有新功能和资源都是先从&lt;strong&gt;实验发布渠道&lt;/strong&gt;开始，在后续迭代演进的过程中可能会升级到&lt;strong&gt;标准发布渠道&lt;/strong&gt;，也有可能完全从 API 中废除。&lt;/p&gt;
 &lt;p&gt;通过下图可以对 gwapi 的发布渠道有个清晰的了解。
-&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/05/15/gwapi-release-channel.png" alt=""&gt;&lt;/p&gt;
+&lt;img src="https://img.atbug.com/2024/05/15/gwapi-release-channel.webp" alt=""&gt;&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;在这些更新中，在我看来当属服务网格的支持 GA 最为重要，这意味着服务网格标准 API 向着统一又迈进了一步。差不多两年前，我曾写过 &lt;a href="https://atbug.com/why-smi-collaborating-in-gateway-api-gamma/"&gt;SMI 与 Gateway API 的 GAMMA 倡议意味着什么&lt;/a&gt;， 在 gwapi 差不多 1.0 的时候，SMI 在停止更新的几个月后归档了。&lt;/p&gt;
 &lt;h2 id="标准发布渠道"&gt;标准发布渠道&lt;/h2&gt;
 &lt;h3 id="grpcroute-ga"&gt;GRPCRoute GA&lt;/h3&gt;
@@ -137,7 +137,7 @@
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;p&gt;容器运行时（Container Runtime）是负责管理和执行容器的组件。它负责将容器镜像转化为在主机上运行的实际容器进程，提供镜像管理、容器的生命周期管理、资源隔离、文件系统、网络配置等功能。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/08/28/kubelet-with-cri.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/08/28/kubelet-with-cri.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;常见容器运行时有下面这几种，这些容器运行时都提供了不同程度的功能和性能。但他们都遵循容器运行时接口（CRI），以便能够与 Kubernetes 或其他容器编排系统集成，实现容器的调度和管理。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd"&gt;containerd&lt;/a&gt;&lt;/li&gt;
@@ -147,7 +147,7 @@
 &lt;/ul&gt;
 &lt;p&gt;有了 CRI，我们也可以“随意”地在几种容器运行时之间进行切换，而无需重新编译 Kubernetes。简单来讲，CRI 定义了所有对容器的操作，作为容器编排系统与容器运行时间的标准接口存在。&lt;/p&gt;
 &lt;h3 id="cri-的前生今世"&gt;CRI 的前生今世&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/08/28/k8s-cri-history.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/08/28/k8s-cri-history.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;CRI 的首次引入是在 &lt;a href="https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/"&gt;Kubernets 1.5&lt;/a&gt;，初始版本是 &lt;code&gt;v1alpha1&lt;/code&gt;。在这之前，Kubernetes 需要在 kubelet 源码中维护对各个容器运行时的支持。&lt;/p&gt;
 &lt;p&gt;有了 CRI 之后，在 kubelet 中仅需支持 CRI 即可，然后通过一个中间层 CRI shim（grpc 服务器）与容器运行时进行交互。因为此时各家容器运行时实现还未支持 CRI。&lt;/p&gt;</description></item><item><title>CoreDNS 与多集群服务 MCS</title><link>https://atbug.com/multi-cluster-service-with-coredns/</link><pubDate>Mon, 17 Jul 2023 21:54:46 +0800</pubDate><guid>https://atbug.com/multi-cluster-service-with-coredns/</guid><description>&lt;p&gt;Kubernetes 作为一项核心技术已成为现代应用程序架构的基础，越来越多的企业使用其作为容器编排系统。Kubernetes 集群经历了 &lt;a href="https://atbug.com/kubernetes-cluster-evolution-in-multi-hybrid-cloud/"&gt;从单 Kubernetes 集群到多 Kubernetes 集群、从多 Kubernetes 集群到 Kubernetes 多集群的演进&lt;/a&gt;，集群的展现形式不断发生着变化。&lt;/p&gt;
 &lt;p&gt;为此，Kubernetes 多集群 SIG 提出了 &lt;a href="https://github.com/kubernetes/enhancements/tree/master/keps/sig-multicluster/1645-multi-cluster-services-api#kep-1645-multi-cluster-services-api"&gt;KEP-1645: Multi-Cluster Services API&lt;/a&gt;（以下简称 MCS API）应对 Kubernetes 多集群带来的挑战，详细内容可以看之前的介绍：&lt;a href="https://atbug.com/kubernetes-multi-cluster-api/"&gt;认识一下 Kubernetes 多集群服务 API&lt;/a&gt; ，这篇要介绍的是多集群服务 DNS。&lt;/p&gt;
@@ -156,7 +156,7 @@
 &lt;p&gt;让我们以在 Pod 中解析 Service 完全限定域名（FQDN） &lt;code&gt;foo.bar.svc.cluster.local&lt;/code&gt; 为例。&lt;/p&gt;
 &lt;p&gt;在开始之前，先回顾下 DNS 的解析流程。&lt;/p&gt;
 &lt;h2 id="dns-的解析流程"&gt;DNS 的解析流程&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/07/15/dns-procedure.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/07/15/dns-procedure.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;简化版的 DNS 处理流程：&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;DNS 客户端（如浏览器、应用程序或者设备）发送域名 &lt;code&gt;example.com&lt;/code&gt; 的查询请求。&lt;/li&gt;
@@ -165,7 +165,7 @@
 &lt;li&gt;能够解析 &lt;code&gt;example.com&lt;/code&gt; 的服务器成为权威 DNS 名称服务器（Authoritative DNS name server），解析器访问该服务器并收到 IP 地址等相关信息，然后返回给给客户端。解析完成。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;从流程来看非常重要的一项配置就是上游 DNS 服务器，该配置位于 Pod 中。这里 Kubernetes 的集群 DNS 服务器正是扮演上游 DNS 服务器的角色，比如 &lt;a href="https://github.com/kubernetes/dns"&gt;kube-dns&lt;/a&gt;、&lt;a href="https://coredns.io"&gt;CoreDNS&lt;/a&gt;，二者均实现了 &lt;a href="https://github.com/kubernetes/dns/blob/master/docs/specification.md"&gt;Kubernetes 的基于 DNS 的服务发现规范&lt;/a&gt;。对 CoreDNS 感兴趣的，可以参考上一篇文章 &lt;a href="https://atbug.com/analysis-of-the-working-mechanism-of-coredns/"&gt;浅析 CoreDNS 的工作机制&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>浅析 CoreDNS 的工作机制</title><link>https://atbug.com/analysis-of-the-working-mechanism-of-coredns/</link><pubDate>Sat, 15 Jul 2023 13:05:47 +0800</pubDate><guid>https://atbug.com/analysis-of-the-working-mechanism-of-coredns/</guid><description>&lt;p&gt;CoreDNS 是一个开源的域名系统（DNS）服务器，用于将域名解析为 IP 地址以实现网络通信。它是一个用 Go 语言编写的可扩展 DNS 服务器，旨在取代传统的 DNS 服务器并提供更灵活、可配置的解析方案。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/07/15/coredns.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/07/15/coredns.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;CoreDNS 提供了模块化的插件系统，允许用户根据需求选择和组合插件，以定制 DNS 服务器的功能和行为。通过添加不同的插件，用户可以实现缓存、转发、重写、策略路由、服务发现等功能，从而满足各种复杂的域名解析需求。&lt;/p&gt;
 &lt;p&gt;插件由&lt;strong&gt;设置（Setup）&lt;/strong&gt;、**注册（Registration）&lt;strong&gt;和&lt;/strong&gt;处理程序（Handler）**部分组成。&lt;/p&gt;
 &lt;ul&gt;
@@ -203,7 +203,7 @@
 &lt;/ul&gt;
 &lt;p&gt;k8sgpt 的能力是通过 CLI 来提供的，通过 CLI 可以对集群中的错误进行快速的诊断。&lt;/p&gt;</description></item><item><title>从单集群到多集群：Kubernetes在多云混合云环境的演进</title><link>https://atbug.com/kubernetes-cluster-evolution-in-multi-hybrid-cloud/</link><pubDate>Thu, 06 Apr 2023 16:13:14 +0800</pubDate><guid>https://atbug.com/kubernetes-cluster-evolution-in-multi-hybrid-cloud/</guid><description>&lt;p&gt;Kubernetes 作为一项核心技术已成为现代应用程序架构的基础，越来越多的企业使用 Kubernetes 作为容器编排系统。&lt;/p&gt;
 &lt;p&gt;下面的数据来自 2020 CNCF Survey 的原始数据，可以看到使用 Kubernete 的企业占比达到了 80%。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/kubernetes-adoption2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/kubernetes-adoption2.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;Kubernetes 的流行主要有以下几个原因：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;自动化：Kubernetes 实现了容器的部署、扩展、负载均衡、故障恢复、滚动更新等操作的自动化，极大地简化了应用程序的管理和维护工作。这种自动化也提升了应用程序的弹性和可用性。&lt;/li&gt;
@@ -215,7 +215,7 @@
 &lt;p&gt;企业中的应用程序通常比较复杂，需要不同的环境来进行开发、测试和生产部署。为了避免应用程序之间的干扰和交叉，通常需要在不同的 Kubernetes 集群中分别部署和管理应用程序。&lt;/p&gt;
 &lt;p&gt;在同一个数据中心不同的环境部署独立的 Kubernetes 集群之后不同环境下的集群规模、管理方式、可靠性和安全性各有不同，从开发、测试到生产，成本的投入也逐步地提升，来保证更好的性能、更高的可靠性和安全性。&lt;/p&gt;
 &lt;p&gt;这也是多 Kubernetes 集群的一种形式（注意这里说的是 多 Kubernetes 集群）。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/devops-multi-clusters.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>追踪 Kubernetes 中的数据包</title><link>https://atbug.com/tracing-network-packets-in-kubernetes/</link><pubDate>Sat, 18 Mar 2023 02:25:17 +0800</pubDate><guid>https://atbug.com/tracing-network-packets-in-kubernetes/</guid><description>&lt;p&gt;网络和操作系统内核，对我来说是既陌生又满是吸引，希望能够拨开层层迷雾找到背后的真相。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/devops-multi-clusters.webp" alt=""&gt;&lt;/p&gt;</description></item><item><title>追踪 Kubernetes 中的数据包</title><link>https://atbug.com/tracing-network-packets-in-kubernetes/</link><pubDate>Sat, 18 Mar 2023 02:25:17 +0800</pubDate><guid>https://atbug.com/tracing-network-packets-in-kubernetes/</guid><description>&lt;p&gt;网络和操作系统内核，对我来说是既陌生又满是吸引，希望能够拨开层层迷雾找到背后的真相。&lt;/p&gt;
 &lt;p&gt;在 &lt;a href="https://atbug.com/deep-dive-k8s-network-mode-and-communication/"&gt;上一篇文章&lt;/a&gt; 中我深入探讨了 Kubernetes 网络模型，这次我想更深入一点：了解数据包在 Kubernetes 中的传输，为学习 Kubernetes 的 eBPF 网络加速做准备，加深对网络和操作系统内核的理解。 文中可能有疏漏之处，还望大家赐教。&lt;/p&gt;
 &lt;p&gt;在开始之前，我可以用一句话来总结我的学习成果：数据包的流转其实就是一个网络套接字描述符（Socket File Descriptor，中文有点冗长，以下简称 socket fd）的寻址过程。 它不是简单的指 socket fd 的内存地址，还包括它的网络地址。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;在 Unix 和类 Unix 系统中，一切皆文件，也可以通过文件描述符来操作 socket。&lt;/p&gt;
@@ -237,5 +237,5 @@
 &lt;p&gt;Karmada 是 CNCF（Cloud Native Computing Foundation）下面的一个开源项目，旨在为 Kubernetes 集群提供一个平台来简化跨多个 Kubernetes 集群的应用程序部署和管理，并提高可用性和可扩展性。&lt;/p&gt;
 &lt;p&gt;借用一下官网的架构图。从图中可以看到 Karmada 提供了一个集中式控制平面，负责资源和策略的管理，以及资源的调度；数据平面则是其管理的集群，真正运行资源的集群。&lt;/p&gt;
 &lt;p&gt;控制平面的组件与 Kubernetes 的组件类似，也都是负责资源的调度。不同的是，Kubernetes 的控制平面负责将资源调度到计算节点，而 Karmada 的控制平面是将资源调度到某个集群。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/karmada-architecture.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/karmada-architecture.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;拿 Deployment 的部署来说，在 Kubernetes 集群中，控制平面根据当前节点的资源情况选择某个或某些节点来运行 pod。在 Karmada 多集群下，创建了 Deployment 资源后，Karmada 控制平面根据策略将其调度到目标的集群：在目标集群中创建 Deployment 资源，所有集群中的副本数之和，就是期望的副本数。&lt;/p&gt;</description></item></channel></rss>

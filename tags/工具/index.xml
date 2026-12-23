@@ -119,9 +119,9 @@
 &lt;p&gt;后面我陆续使用了 NotePlan、Notion 一段时间，Notion 我个人还算喜欢，但其仍是封闭的产品，很难对其进行扩展。&lt;/p&gt;
 &lt;p&gt;正当我在朋友圈感慨时，有人推荐了 &lt;a href="https://obsidian.md"&gt;Obsidian&lt;/a&gt;。试用之后眼前一亮，这插件系统太强大了。比如上面的自动排版问题，使用 &lt;a href="https://obsidian.md/plugins?id=obsidian-linter"&gt;Linter&lt;/a&gt; 插件完美得到解决。&lt;/p&gt;
 &lt;p&gt;于是乎，我通过安装多种插件、将快捷键改成与 Mweb 一致，几乎是平移到了 Obsidian，并收获了更多的功能。唯独令人遗憾的是无法复刻 Mweb 的图片上传功能（我一直用阿里云的 OSS 作为图床，使用 Mweb 可以自动上传并替换 markdown 语法中的图片地址），每次编辑完需要发布到博客前我都要复制到 Mweb 中上传。&lt;/p&gt;</description></item><item><title>kubectl foreach 在多个集群中执行 kubectl 命令</title><link>https://atbug.com/multi-clusters-operation-with-kubectl-foreach/</link><pubDate>Thu, 01 Dec 2022 08:04:02 +0800</pubDate><guid>https://atbug.com/multi-clusters-operation-with-kubectl-foreach/</guid><description>&lt;p&gt;上周在写 &lt;a href="https://mp.weixin.qq.com/s/RF--gLZtJlT0ijaPp1ZP7A"&gt;K8s 多集群的流量调度&lt;/a&gt; 的 demo 部分时需要不停地在多个集群中安装组件、部署应用，或者执行各种命令。当时是通过 Linux shell 脚本并通过工具 &lt;a href="https://github.com/ahmetb/kubectx"&gt;kubectx&lt;/a&gt; 进行集群的切换，像这样：&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/11/30/16698057245782.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/11/30/16698057245782.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;或者这样：&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/11/30/16698057245977.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/11/30/16698057245977.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;操作繁琐，很是痛苦。&lt;/p&gt;
 &lt;p&gt;今天偶然间发现了一个 kubectl 插件 &lt;a href="https://github.com/ahmetb/kubectl-foreach"&gt;&lt;code&gt;kubectl foreach&lt;/code&gt;&lt;/a&gt; ，可以在多个集群（&lt;code&gt;contexts&lt;/code&gt;）上执行 kubectl 命令。比如 &lt;code&gt;kubectl foreach cluster-1 cluster-2 -- get po -n kube-system&lt;/code&gt; 。&lt;/p&gt;
 &lt;p&gt;插件安装和使用很简单，通过 &lt;a href="https://krew.sigs.k8s.io/docs/user-guide/setup/install/"&gt;&lt;code&gt;krew&lt;/code&gt;&lt;/a&gt; 进行安装：&lt;/p&gt;

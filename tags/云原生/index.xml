@@ -60,7 +60,7 @@
 &lt;h3 id="软件模板"&gt;软件模板&lt;/h3&gt;
 &lt;p&gt;&lt;a href="https://backstage.io/docs/features/software-templates/"&gt;软件模板&lt;/a&gt; （Software Template）是一个可以帮助开发在 Backstage 中创建组件的工具。默认情况下，它能够加载代码骨架、带有变量中的模板，然后将模板发布到某些位置，例如 GitHub 或 GitLab。&lt;/p&gt;
 &lt;h3 id="技术文档"&gt;技术文档&lt;/h3&gt;
-&lt;p&gt;&lt;a href="https://backstage.io/docs/features/techdocs/"&gt;技术文档&lt;/a&gt;（TechDocs） 是 Spotify 自行开发的直接内置于 Backstage 中的类文档代码解决方案。开发人员在与代码一起存在的 Markdown 文件中编写文档 - 只需很少的配置即可在 Backstage 中获得一个漂亮的文档站点。&lt;/p&gt;</description></item><item><title>聊聊我所理解的平台工程</title><link>https://atbug.com/my-understanding-of-platform-engineering/</link><pubDate>Sun, 21 Jan 2024 13:26:34 +0800</pubDate><guid>https://atbug.com/my-understanding-of-platform-engineering/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/01/21/gartner-top-strategic-technology-trends-2024.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://backstage.io/docs/features/techdocs/"&gt;技术文档&lt;/a&gt;（TechDocs） 是 Spotify 自行开发的直接内置于 Backstage 中的类文档代码解决方案。开发人员在与代码一起存在的 Markdown 文件中编写文档 - 只需很少的配置即可在 Backstage 中获得一个漂亮的文档站点。&lt;/p&gt;</description></item><item><title>聊聊我所理解的平台工程</title><link>https://atbug.com/my-understanding-of-platform-engineering/</link><pubDate>Sun, 21 Jan 2024 13:26:34 +0800</pubDate><guid>https://atbug.com/my-understanding-of-platform-engineering/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2024/01/21/gartner-top-strategic-technology-trends-2024.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;em&gt;Gartner 将平台工程列为 2024 顶级战略技术趋势之一。&lt;/em&gt;&lt;/p&gt;
 &lt;p&gt;说起平台工程（Platform Engineering） ，经常听到有人说是：新瓶装（平台工程）旧酒（DevOps）。&lt;/p&gt;
 &lt;p&gt;今天根据过去自服务平台的实践经验，聊聊我所理解的平台工程。&lt;/p&gt;
@@ -86,7 +86,7 @@
 &lt;/ul&gt;
 &lt;p&gt;这些复杂性给开发人员带来了显著的摩擦和认知负担，从而降低了他们的开发体验。在专注于业务开发的开发人员与底层基础设施之间，形成了一个模糊的交界区域。平台工程正是专注于这个模糊地带，旨在缩小这一差距并简化开发流程。&lt;/p&gt;
 &lt;p&gt;平台工程是一个胶水层。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/01/21/Glue%20Tier%20Platform%20Engineering.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2024/01/21/Glue%20Tier%20Platform%20Engineering.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="什么是平台工程"&gt;什么是平台工程&lt;/h2&gt;
 &lt;p&gt;平台工程是一门在云原生时代为软件工程组织设计和构建工具链及工作流程的学科，旨在提供自助服务能力。平台工程师提供的综合产品通常被称为“内部开发者平台”，涵盖了应用程序整个生命周期的运营需求。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;Platform engineering is the discipline of designing and building toolchains and workflows that enable self-service capabilities for software engineering organizations in the cloud-native era. Platform engineers provide an integrated product most often referred to as an “Internal Developer Platform” covering the operational necessities of the entire lifecycle of an application.&lt;/p&gt;</description></item><item><title>Netflix 零配置服务网格与按需集群发现</title><link>https://atbug.com/translation-zero-configuration-service-mesh-with-on-demand-cluster-discovery/</link><pubDate>Mon, 25 Sep 2023 12:39:05 +0800</pubDate><guid>https://atbug.com/translation-zero-configuration-service-mesh-with-on-demand-cluster-discovery/</guid><description>&lt;p&gt;本文翻译自由 David Vroom, James Mulcahy, Ling Yuan, Rob Gulewich 编写的 Netflix 博客 &lt;a href="https://netflixtechblog.com/zero-configuration-service-mesh-with-on-demand-cluster-discovery-**ac6483b52a51**"&gt;Zero Configuration Service Mesh with On-Demand Cluster Discovery&lt;/a&gt;。&lt;/p&gt;
@@ -107,7 +107,7 @@
 &lt;p&gt;作者从多种技术和团队触发，介绍在演进中分拆的体现。除了文中提到，我认为可以分拆的是计算资源。将计算资源拆分：虚拟机、多租户、多集群、多云、混合云，以降低成本、避免供应商绑定、提升性能和可靠性。在计算资源拆分过程中，也衍生出了与之配套的技术来解决拆分后带来的不便。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;随着 IT 领域的不断发展，新的软件架构、开发技术和工具层出不穷。包括微服务、微前端、零信任、服务网格和数据网格，并将其网格化。尽管这些技术和方法间存在着明显的不同，但它们都被一个共同趋势联系在一起：技术栈和团队的分拆。这种趋势包括将系统分解成更小的、独立的组件，并将工作组织成更小、更专注的团队，以实现更高的灵活性和模块化。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/The-unbundling-of-the-tech-stack.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/The-unbundling-of-the-tech-stack.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;他们都是如何体现分拆的？&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;微服务&lt;/strong&gt; 的出现是为了应对单体架构的局限性，随着应用程序的增长单体架构灵活性不足，并且扩展和维护困难。通过将单体应用程序分解为更小的、独立服务，就可以独立开发、部署和扩展应用程序的每一部分，从而缩短开发周期并提高灵活性。&lt;/li&gt;
@@ -123,7 +123,7 @@
 &lt;p&gt;CICD 流水线作为基础架构组件，承担着软件的构建、测试、分发和部署。作为供应链的一环，其也成为恶意攻击的目标。CICD 的行为信息可以作为安全审查的重要依据，比如构建打包的环境、操作流程、处理结果等等。&lt;/p&gt;
 &lt;p&gt;今天介绍的 Tekton Chains，便是这样的行为收集工具。&lt;/p&gt;
 &lt;h2 id="tekton-chains"&gt;Tekton Chains&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/05/14/16524602574062.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/05/14/16524602574062.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/tektoncd/chains"&gt;Chains&lt;/a&gt; 是一个 Kubernetes CRD 控制器，用于管理 Tekton 中的供应链安全。Chains 使 Tekton 能够在持续交付中，捕获 &lt;code&gt;PipelineRun&lt;/code&gt; 和 &lt;code&gt;TaskRun&lt;/code&gt; 运行的元数据用于安全审计，实现二进制溯源和可验证的构建，成为构成保证供应链安全的基础设施的一部分。&lt;/p&gt;
 &lt;p&gt;当前 Chains（v0.9.0）提供如下功能：&lt;/p&gt;
 &lt;ul&gt;
@@ -156,7 +156,7 @@
 &lt;p&gt;当初我用“不务正业”来形容 Pipy 实现准入控制，等看完这篇文章，欢迎留言说说你的看法。&lt;/p&gt;
 &lt;h2 id="架构"&gt;架构&lt;/h2&gt;
 &lt;p&gt;还是继续上次的场景，在 Pod 创建时对 Pod 使用的镜像所在仓库进行检查，以及检查镜像的 tag 是否&lt;em&gt;合法&lt;/em&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/08/untitled.jpg" alt="Untitled"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/08/untitled.webp" alt="Untitled"&gt;&lt;/p&gt;
 &lt;p&gt;这里借助 Pipy Repo 的能力，将&lt;strong&gt;代表策略的脚本和配置&lt;/strong&gt;交由 Repo 进行管理；Pipy 实例实时从 Pipy Repo 同步&lt;strong&gt;策略&lt;/strong&gt;，并进行&lt;strong&gt;动态加载&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;同时 Pipy Repo 对外提供 REST API 来管理策略，对策略的修改更容易。也方便与企业现有管理后台进行对接。&lt;/p&gt;
 &lt;p&gt;下面就开始部署验证，这里所使用的所有代码都已提交到&lt;a href="https://github.com/flomesh-io/demo-policy-as-code"&gt; GitHub 仓库&lt;/a&gt;：https://github.com/flomesh-io/demo-policy-as-code。&lt;/p&gt;</description></item><item><title>Kubernetes Deployment 的故障排查可视化指南（2021 中文版）</title><link>https://atbug.com/troubleshooting-kubernetes-deployment-zh-v2/</link><pubDate>Sat, 20 Nov 2021 18:29:19 +0800</pubDate><guid>https://atbug.com/troubleshooting-kubernetes-deployment-zh-v2/</guid><description>&lt;p&gt;将应用部署到 Kubernetes 时通常会使用 Deployment、Service、Ingress，整个应用从部署到正常运行，经历的流程很长。从 kubectl apply YAML 文件，经过 apiserver、controller manager、scheduler、kubelet、以及 CRI、CNI 等众多组件的协同工作。&lt;/p&gt;

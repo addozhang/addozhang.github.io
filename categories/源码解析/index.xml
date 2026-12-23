@@ -23,7 +23,7 @@
 &lt;p&gt;在上一篇中，通过对 CNI 规范的解读了解了网络配置的操作和相关的流程。在网络的几个操作中除了 &lt;code&gt;CNI_COMMAND&lt;/code&gt; 外，有另外三个参数几乎每次都要提供 &lt;code&gt;CNI_CONTAINERID&lt;/code&gt;、&lt;code&gt;CNI_IFNAME&lt;/code&gt; 和 &lt;code&gt;CNI_NETNS&lt;/code&gt;，这些参数无外乎都来自容器运行时。这篇将结合 Kubernetes 和 &lt;a href="https://containerd.io"&gt;Containerd&lt;/a&gt; 源码，来分析一下 CNI 的使用。&lt;/p&gt;
 &lt;p&gt;Kubernetes 的源码来自分支 &lt;code&gt;release-1.24&lt;/code&gt;，Containerd 的来自分支 &lt;code&gt;release/1.6&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>源码解析 kubectl port-forward 工作原理</title><link>https://atbug.com/how-kubectl-port-forward-works/</link><pubDate>Tue, 09 Aug 2022 07:10:28 +0800</pubDate><guid>https://atbug.com/how-kubectl-port-forward-works/</guid><description>&lt;p&gt;本文的源码基于 Kubernetes v1.24.0，容器运行时使用 Containerd 1.5，从源码来分析 kubectl port-forward 的工作原理。&lt;/p&gt;
 &lt;p&gt;通过 port-forward 流程的分析，梳理出 kubectl -&amp;gt; api-server -&amp;gt; kubelet -&amp;gt; 容器运行时 的交互，了解 cri 的工作方式。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/08/09/kubectlportforward.png" alt="kubectl-port-forward"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/08/09/kubectlportforward.webp" alt="kubectl-port-forward"&gt;&lt;/p&gt;
 &lt;h2 id="kubectl"&gt;kubectl&lt;/h2&gt;
 &lt;p&gt;简单创建个 pod：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl run pipy --image flomesh/pipy:latest -n default
@@ -61,7 +61,7 @@
 &lt;p&gt;这种面向事件模型，必然有生产者和消费者。又是翻看源码可知，生产者和消费者都是 &lt;code&gt;pipy::Filter&lt;/code&gt;。我们在上篇文章中讲过：每个 &lt;code&gt;Pipeline&lt;/code&gt; 都有一个过滤器链，类似&lt;strong&gt;单向链表的数据结构&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;那是不是按照上面说的，事件是从一个 &lt;code&gt;Filter&lt;/code&gt; 流向下一个 &lt;code&gt;Filter&lt;/code&gt;？也对，也不对。&lt;/p&gt;</description></item><item><title>源码解析：一文读懂 Kubelet</title><link>https://atbug.com/kubelet-source-code-analysis/</link><pubDate>Tue, 15 Jun 2021 08:25:25 +0800</pubDate><guid>https://atbug.com/kubelet-source-code-analysis/</guid><description>&lt;p&gt;本文主要介绍 kubelet 功能、核心组件，以及启动流程的源码分析，总结了 kubelet 的工作原理。&lt;/p&gt;
 &lt;h2 id="kubelet-简介"&gt;kubelet 简介&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/06/15/20210613091144.png" alt="Kubernetes 的架构图"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/06/15/20210613091144.webp" alt="Kubernetes 的架构图"&gt;&lt;/p&gt;
 &lt;p&gt;从官方的架构图中很容易就能找到 &lt;code&gt;kubelet&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;执行 &lt;code&gt;kubelet -h&lt;/code&gt; 看到 kubelet 的功能介绍：&lt;/p&gt;
 &lt;ul&gt;
@@ -71,9 +71,9 @@
 &lt;p&gt;除了由 apiserver 提供 &lt;code&gt;PodSpec&lt;/code&gt;，还可以通过以下方式提供：&lt;/p&gt;</description></item><item><title>Kubernetes 上如何控制容器的启动顺序？</title><link>https://atbug.com/k8s-1.18-container-start-sequence-control/</link><pubDate>Fri, 30 Apr 2021 07:43:54 +0800</pubDate><guid>https://atbug.com/k8s-1.18-container-start-sequence-control/</guid><description>&lt;p&gt;去年写过一篇博客：&lt;a href="https://mp.weixin.qq.com/s/5UXhXpwPDBh2xuGKq9Nqig"&gt;控制 Pod 内容器的启动顺序&lt;/a&gt;，分析了 &lt;a href="https://github.com/tektoncd"&gt;TektonCD&lt;/a&gt; 的容器启动控制的原理。&lt;/p&gt;
 &lt;p&gt;为什么要做容器启动顺序控制？我们都知道 Pod 中除了 &lt;code&gt;init-container&lt;/code&gt; 之外，是允许添加多个容器的。类似 TektonCD 中 &lt;code&gt;task&lt;/code&gt; 和 &lt;code&gt;step&lt;/code&gt; 的概念就分别与 &lt;code&gt;pod&lt;/code&gt; 和 &lt;code&gt;container&lt;/code&gt; 对应，而 &lt;code&gt;step&lt;/code&gt; 是按照顺序执行的。此外还有服务网格的场景，sidecar 容器需要在服务容器启动之前完成配置的加载，也需要对容器的启动顺序加以控制。否则，服务容器先启动，而 sidecar 还无法提供网络上的支持。&lt;/p&gt;
 &lt;h3 id="现实"&gt;现实&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/30/sidecarlifecycle1.gif" alt="sidecar-lifecycle-1"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/30/sidecarlifecycle1.gif" alt="sidecar-lifecycle-1"&gt;&lt;/p&gt;
 &lt;h3 id="期望"&gt;期望&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/30/sidecarlifecycle2.gif" alt="sidecar-lifecycle-2"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/30/sidecarlifecycle2.gif" alt="sidecar-lifecycle-2"&gt;&lt;/p&gt;
 &lt;p&gt;到了这里肯定有同学会问，&lt;code&gt;spec.containers[]&lt;/code&gt; 是一个数组，数组是有顺序的。Kubernetes 也确实是按照顺序来创建和启动容器，但是 &lt;strong&gt;容器启动成功，并不表示容器可以对外提供服务&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;在 Kubernetes 1.18 非正式版中曾在 Lifecycle 层面提供了对 &lt;code&gt;sidecar 类型容器的&lt;/code&gt; 支持，但是最终该功能并&lt;a href="https://github.com/kubernetes/enhancements/issues/753#issuecomment-713471597"&gt;没有落地&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>使用 cLion 阅读 envoy 源码</title><link>https://atbug.com/read-envoy-source-code-in-clion/</link><pubDate>Tue, 08 Dec 2020 20:53:39 +0800</pubDate><guid>https://atbug.com/read-envoy-source-code-in-clion/</guid><description>&lt;p&gt;虽然不写 C++，但是看点代码还是能看懂。Envoy 的功能配置复杂，有时候处理问题还是需要看下源码的。&lt;/p&gt;
 &lt;p&gt;Vim 或者 Code 就算了，我只是阅读源码需要关联跳转就行。在 Clion 中，代码的关联跳转需要一个CMakeLists.txt 文件。&lt;/p&gt;

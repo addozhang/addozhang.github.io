@@ -34,7 +34,7 @@
 &lt;h2 id="为什么需要-agentic-mesh"&gt;为什么需要 Agentic Mesh？&lt;/h2&gt;
 &lt;p&gt;当前大多数企业仍依赖&lt;strong&gt;僵化的 AI 架构&lt;/strong&gt;，Agent 各自为政或遵循预设流程。这些方式虽然可用，但&lt;strong&gt;随着企业 AI 自动化规模扩大，弊端日益显现&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="传统-ai-架构的问题"&gt;传统 AI 架构的问题&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/06/22/8dab8e08a0983d0a20b7fedc76259875_MD5.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>【译】如何提升云原生应用的安全性</title><link>https://atbug.com/how-to-enhance-cloud-native-application-security/</link><pubDate>Mon, 26 Aug 2024 11:13:44 +0800</pubDate><guid>https://atbug.com/how-to-enhance-cloud-native-application-security/</guid><description>&lt;blockquote&gt;&lt;p&gt;此文为原文翻译，仅供参考，不代表本人立场。翻译难免有疏漏，欢迎提出建议反馈。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2025/06/22/8dab8e08a0983d0a20b7fedc76259875_MD5.webp" alt=""&gt;&lt;/p&gt;</description></item><item><title>【译】如何提升云原生应用的安全性</title><link>https://atbug.com/how-to-enhance-cloud-native-application-security/</link><pubDate>Mon, 26 Aug 2024 11:13:44 +0800</pubDate><guid>https://atbug.com/how-to-enhance-cloud-native-application-security/</guid><description>&lt;blockquote&gt;&lt;p&gt;此文为原文翻译，仅供参考，不代表本人立场。翻译难免有疏漏，欢迎提出建议反馈。&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;本文翻译自 &lt;a href="https://cloudnativenow.com/author/hazel-raoult/"&gt;Hazel Raoult&lt;/a&gt; 的 &lt;a href="https://cloudnativenow.com/editorial-calendar/cloud-native-security/how-to-optimize-security-in-cloud-native-applications/"&gt;How to Optimize Security in Cloud-Native Applications&lt;/a&gt;。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;近年来，企业对云原生应用的依赖日益增加，这也使云原生应用成为攻击的首选目标。如今，企业的安全团队需要优先考虑这些资产的安全性，以防止大规模的服务中断和数据泄露。&lt;/p&gt;
@@ -66,7 +66,7 @@
 &lt;p&gt;作者从多种技术和团队触发，介绍在演进中分拆的体现。除了文中提到，我认为可以分拆的是计算资源。将计算资源拆分：虚拟机、多租户、多集群、多云、混合云，以降低成本、避免供应商绑定、提升性能和可靠性。在计算资源拆分过程中，也衍生出了与之配套的技术来解决拆分后带来的不便。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;随着 IT 领域的不断发展，新的软件架构、开发技术和工具层出不穷。包括微服务、微前端、零信任、服务网格和数据网格，并将其网格化。尽管这些技术和方法间存在着明显的不同，但它们都被一个共同趋势联系在一起：技术栈和团队的分拆。这种趋势包括将系统分解成更小的、独立的组件，并将工作组织成更小、更专注的团队，以实现更高的灵活性和模块化。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/The-unbundling-of-the-tech-stack.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/The-unbundling-of-the-tech-stack.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;他们都是如何体现分拆的？&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;微服务&lt;/strong&gt; 的出现是为了应对单体架构的局限性，随着应用程序的增长单体架构灵活性不足，并且扩展和维护困难。通过将单体应用程序分解为更小的、独立服务，就可以独立开发、部署和扩展应用程序的每一部分，从而缩短开发周期并提高灵活性。&lt;/li&gt;
@@ -157,7 +157,7 @@
 &lt;li&gt;接入边缘&lt;/li&gt;
 &lt;li&gt;网络边缘&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/05/30/16538826687008.jpg" alt="延迟作为主要因素的 4 种分类"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/05/30/16538826687008.webp" alt="延迟作为主要因素的 4 种分类"&gt;&lt;/p&gt;
 &lt;h2 id="iot-边缘"&gt;IoT 边缘&lt;/h2&gt;
 &lt;p&gt;这种边缘的延迟预期通常小于 1 毫秒。&lt;/p&gt;
 &lt;p&gt;这几乎涵盖了任何连接到私有或公共网络（如互联网）的设备。该设备可以是能够处理数据的智能设备，例如移动电话或中继周围环境信息的简单传感器。&lt;/p&gt;
@@ -168,7 +168,7 @@
 &lt;p&gt;​文章篇幅有点长，不得不说，网络是很复杂很麻烦的一层，但恰恰这层多年来变化不大。希望翻译的内容对大家能有所帮助，有误的地方，也欢迎大家指正。&lt;/p&gt;
 &lt;p&gt;本文翻译获得 Learnk8s 的授权，原文 &lt;a href="https://learnk8s.io/kubernetes-network-packets"&gt;Tracing the path of network traffic in Kubernetes&lt;/a&gt; 作者 Kristijan Mitevski。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/01/22/16427680911539.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/01/22/16427680911539.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;TL;DR：&lt;/strong&gt; &lt;em&gt;本文将代理了解 Kubernetes 集群内外的数据流转。从最初的 Web 请求开始，一直到托管应用程序的容器。&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id="目录"&gt;目录&lt;/h2&gt;
 &lt;ul&gt;

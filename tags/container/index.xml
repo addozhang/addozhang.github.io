@@ -56,7 +56,7 @@
 &lt;/table&gt;
 &lt;p&gt;&lt;strong&gt;但是&lt;/strong&gt;，在 2025 年 6 月，0.1.0 版本还有很多限制：&lt;/p&gt;</description></item><item><title>源码解析 kubectl port-forward 工作原理</title><link>https://atbug.com/how-kubectl-port-forward-works/</link><pubDate>Tue, 09 Aug 2022 07:10:28 +0800</pubDate><guid>https://atbug.com/how-kubectl-port-forward-works/</guid><description>&lt;p&gt;本文的源码基于 Kubernetes v1.24.0，容器运行时使用 Containerd 1.5，从源码来分析 kubectl port-forward 的工作原理。&lt;/p&gt;
 &lt;p&gt;通过 port-forward 流程的分析，梳理出 kubectl -&amp;gt; api-server -&amp;gt; kubelet -&amp;gt; 容器运行时 的交互，了解 cri 的工作方式。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/08/09/kubectlportforward.png" alt="kubectl-port-forward"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/08/09/kubectlportforward.webp" alt="kubectl-port-forward"&gt;&lt;/p&gt;
 &lt;h2 id="kubectl"&gt;kubectl&lt;/h2&gt;
 &lt;p&gt;简单创建个 pod：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl run pipy --image flomesh/pipy:latest -n default
@@ -78,7 +78,7 @@
 &lt;p&gt;​文章篇幅有点长，不得不说，网络是很复杂很麻烦的一层，但恰恰这层多年来变化不大。希望翻译的内容对大家能有所帮助，有误的地方，也欢迎大家指正。&lt;/p&gt;
 &lt;p&gt;本文翻译获得 Learnk8s 的授权，原文 &lt;a href="https://learnk8s.io/kubernetes-network-packets"&gt;Tracing the path of network traffic in Kubernetes&lt;/a&gt; 作者 Kristijan Mitevski。&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/01/22/16427680911539.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/01/22/16427680911539.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;TL;DR：&lt;/strong&gt; &lt;em&gt;本文将代理了解 Kubernetes 集群内外的数据流转。从最初的 Web 请求开始，一直到托管应用程序的容器。&lt;/em&gt;&lt;/p&gt;
 &lt;h2 id="目录"&gt;目录&lt;/h2&gt;
 &lt;ul&gt;
@@ -115,12 +115,12 @@
 &lt;p&gt;在虚拟化的世界，有两个词耳熟能详：虚拟机和容器。前者是对硬件的虚拟化，后者则更像是操作系统的虚拟化。两者都提供了沙箱的能力：虚拟机通过硬件级抽象提供，而容器则使用公共内核提供进程级的隔离。有很多人将容器看成是“轻量化的虚拟机”，通常情况下我们认为容器是安全的，那到底是不是跟我们想象的一样？&lt;/p&gt;
 &lt;h2 id="容器轻量化的虚拟机"&gt;容器：轻量化的虚拟机？&lt;/h2&gt;
 &lt;p&gt;容器是打包、共享和部署应用的现代化方式，帮助企业实现快速、标准、灵活地完成服务交互。容器化是建立在 Linux 的命名空间（namespace）和控制组（cgroup） 的设计之上。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/06/20211206-at-210354.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/06/20211206-at-210354.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;命名空间创建一个几乎隔离的用户空间，并为应用提供专用的系统资源，如文件系统、网络堆栈、进程ID和用户ID。随着用户命名空间的引入，内核版本 3.8 提供了对容器功能的支持：Mount（mnt）、进程 ID（pid）、Network（net）、进程间通信（ipc）、UTS、用户 ID（user）6 个命名空间（如今已达 8 个，后续加入了 cgroup 和 time 命名空间）。&lt;/p&gt;
 &lt;p&gt;cgroup 则实施对应用的资源限制、优先级、记账和控制。cgroup可以控制 CPU、内存、设备和网络等资源。&lt;/p&gt;
 &lt;p&gt;同时使用 namespace 和 cgroup 使得我们可以在一台主机上安全地运行多个应用，并且每个应用都位于隔离的环境中。&lt;/p&gt;
 &lt;h2 id="虚拟机提供更强大的隔离"&gt;虚拟机提供更强大的隔离&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/06/16387934257868.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/06/16387934257868.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;虽然容器很棒，足够轻量级。但通过上面的描述，同一个主机上的多个容器其实是&lt;strong&gt;共享同一个操作系统内核&lt;/strong&gt;，只是做到了操作系统级的虚拟化。虽然命名空间提供了高度的隔离，但仍然有容器可以访问的资源，这些资源并没有提供命名空间。这些资源是主机上所有容器共有的，比如内核 Keyring、/proc、系统时间、内核模块、硬件。&lt;/p&gt;
 &lt;p&gt;我们都知道没有 100% 安全的软件，容器化的应用也一样，从应用源码到依赖库到容器 base 镜像，甚至容器引擎本身都可能存在安全漏洞。发生容器逃逸的风险远高于虚拟机，黑客可以利用这些逃逸漏洞，操作容器的外部资源也就是宿主机上的资源。除了漏洞，有时使用的不当也会带来安全风险，比如为容器分配了过高的权限（CAP_SYS_ADMIN 功能、特权权限），都可能导致容器逃逸。&lt;/p&gt;</description></item><item><title>Kubernetes 上调试 distroless 容器</title><link>https://atbug.com/debug-distroless-container-on-kubernetes/</link><pubDate>Wed, 03 Nov 2021 07:40:40 +0800</pubDate><guid>https://atbug.com/debug-distroless-container-on-kubernetes/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;本文内容：&lt;/p&gt;
@@ -147,9 +147,9 @@
 &lt;p&gt;因此也萌生了个想法，维护一个后网络友好的仓库镜像，在 Pod 创建时将镜像仓库切换到自维护的仓库，从自维护的仓库拉取镜像。&lt;/p&gt;
 &lt;p&gt;前几天&lt;a href="https://mp.weixin.qq.com/s/SL_yBvyhb5p6Lm1HieJBbA"&gt;体验了极狐Gitlab 的容器镜像库&lt;/a&gt;，便是为这个想法做的准备。当然其他的云厂商也有提供针对个人版的免费镜像仓库和企业版仓库。&lt;/p&gt;
 &lt;p&gt;正好 &lt;a href="https://mp.weixin.qq.com/s/uZ_Q5Fn3XpfUEHBOFxWdvg"&gt;Pipy 作为策略引擎&lt;/a&gt;，非常适合实现这种策略的执行。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/10/05/20211005212733.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/10/05/20211005212733.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="实现思路"&gt;实现思路&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/10/05/20211005210725.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/10/05/20211005210725.webp" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="admission-webhook"&gt;Admission Webhook&lt;/h3&gt;
 &lt;p&gt;&lt;a href="https://kubernetes.io/zh/docs/reference/access-authn-authz/extensible-admission-controllers/"&gt;Kubernetes 动态准备控制&lt;/a&gt; 的 &lt;code&gt;MutatingWebhookConfiguration&lt;/code&gt; 可以 hook Pod 的创建或者更新，然后调用目标服务对 Pod 资源对象进行 patch 操作。&lt;/p&gt;
 &lt;h3 id="策略引擎"&gt;策略引擎&lt;/h3&gt;
@@ -175,15 +175,15 @@
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;其次 image 名字的第一层必须是镜像名，如上面的 &lt;code&gt;myproject&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Rego 不好用？用 Pipy 实现 OPA</title><link>https://atbug.com/pipy-implement-kubernetes-admission-control/</link><pubDate>Tue, 13 Jul 2021 08:44:56 +0800</pubDate><guid>https://atbug.com/pipy-implement-kubernetes-admission-control/</guid><description>&lt;p&gt;还不知道 Pipy 是什么的同学可以看下 &lt;a href="https://github.com/flomesh-io/pipy"&gt;GitHub&lt;/a&gt; 。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;
 &lt;p&gt;Pipy 内置了自研的 pjs 作为脚本扩展，使得Pipy 可以用 JS 脚本根据特定需求快速定制逻辑与功能。&lt;/p&gt;
-&lt;p&gt;Pipy 采用了模块化、链式的处理架构，用顺序执行的模块来对网络数据块进行处理。这种简单的架构使得 Pipy 底层简单可靠，同时具备了动态编排流量的能力，兼顾了简单和灵活。通过使用 REUSE_PORT 的机制（主流 Linux 和 BSD 版本都支持该功能），Pipy 可以以多进程模式运行，使得 Pipy 不仅适用于 Sidecar 模式，也适用于大规模的流量处理场景。 在实践中，Pipy 独立部署的时候用作“软负载”，可以在低延迟的情况下，实现媲美硬件的负载均衡吞吐能力，同时具有灵活的扩展性。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/16186233244243.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Pipy 采用了模块化、链式的处理架构，用顺序执行的模块来对网络数据块进行处理。这种简单的架构使得 Pipy 底层简单可靠，同时具备了动态编排流量的能力，兼顾了简单和灵活。通过使用 REUSE_PORT 的机制（主流 Linux 和 BSD 版本都支持该功能），Pipy 可以以多进程模式运行，使得 Pipy 不仅适用于 Sidecar 模式，也适用于大规模的流量处理场景。 在实践中，Pipy 独立部署的时候用作“软负载”，可以在低延迟的情况下，实现媲美硬件的负载均衡吞吐能力，同时具有灵活的扩展性。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/16186233244243.webp" alt=""&gt;&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;今天来看一下 Quarkus 构建出来的本机可执行文件到底比 Spring 应用能快多少，&lt;strong&gt;生态的成熟度不在这里讨论&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
 &lt;p&gt;先上结论， 与只有一个 Controller 的Spring Web 应用做下对比。&lt;/p&gt;
 &lt;h3 id="应用启动时间0012s-vs-2294s"&gt;应用启动时间：0.012s vs 2.294s&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/cleanshot-20210417-at-0900292x.png" alt="CleanShot 2021-04-17 at 09.00.29@2x"&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/cleanshot-20210417-at-0915282x.png" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0900292x.webp" alt="CleanShot 2021-04-17 at 09.00.29@2x"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0915282x.webp" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
 &lt;h3 id="镜像大小49mb-vs-237-mb"&gt;镜像大小：49MB vs 237 MB&lt;/h3&gt;
 &lt;p&gt;Spring 应用镜像使用 &lt;code&gt;openjdk:11.0-jre-slim&lt;/code&gt; 作为 base 镜像，大小为 220MB。&lt;/p&gt;</description></item><item><title>翻译：多运行时微服务架构</title><link>https://atbug.com/translation-multi-runtime-microservices-architecture/</link><pubDate>Wed, 01 Apr 2020 23:18:00 +0800</pubDate><guid>https://atbug.com/translation-multi-runtime-microservices-architecture/</guid><description>&lt;p&gt;这样文章通过Google翻译和人工逐字修改的方式完成的，某些位置也加上自己的理解。如有错误，请指出。&lt;/p&gt;
 &lt;p&gt;翻译这篇文章的目的其实是为了自己加深对微服务、分布式架构以及多运行时架构的理解。整篇文章从”战略“上分析了微服务”从古至今“解决的问题，以及带来的新问题；进而在“战术”层面，给出了解决这些新问题的手段。&lt;/p&gt;
@@ -217,7 +217,7 @@
 &lt;p&gt;在本文中，我将探讨分布式平台如何发展以实现这种平衡，更重要的是，在分布式系统的演进中还需要发生什么事情，以简化可维护的分布式体系结构的创建。如果您想让我实时谈论这个话题，请加入我的QCon 三月的伦敦。&lt;/p&gt;
 &lt;h2 id="分布式应用程序需求"&gt;分布式应用程序需求&lt;/h2&gt;
 &lt;p&gt;在此讨论中，我将把现代分布式应用程序的需求分为四个类别-生命周期，网络，状态，绑定-并简要分析它们在最近几年中的发展情况。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/04/01/15856635785757.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2020/04/01/15856635785757.webp" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="生命周期-lifecycle"&gt;生命周期 Lifecycle&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;打包 Packaging&lt;/li&gt;
@@ -226,7 +226,7 @@
 &lt;li&gt;扩展 Scaling&lt;/li&gt;
 &lt;li&gt;配置 Configuration&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;让我们从基础开始。当我们编写一项功能时，编程语言将指示生态系统中的可用库，打包格式和运行时。例如，Java使用.jar格式，将所有Maven依赖项用作生态系统，并将JVM用作运行时。如今，随着发布周期的缩短，生命周期更重要的是能够自动部署，从错误中恢复以及扩展服务的能力。这组功能广泛地代表了我们的应用程序生命周期需求。&lt;/p&gt;</description></item><item><title>控制 Pod 内容器的启动顺序</title><link>https://atbug.com/control-process-order-of-pod-containers/</link><pubDate>Thu, 12 Mar 2020 22:05:16 +0800</pubDate><guid>https://atbug.com/control-process-order-of-pod-containers/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/30/screenshot-20210430-at-092623.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;让我们从基础开始。当我们编写一项功能时，编程语言将指示生态系统中的可用库，打包格式和运行时。例如，Java使用.jar格式，将所有Maven依赖项用作生态系统，并将JVM用作运行时。如今，随着发布周期的缩短，生命周期更重要的是能够自动部署，从错误中恢复以及扩展服务的能力。这组功能广泛地代表了我们的应用程序生命周期需求。&lt;/p&gt;</description></item><item><title>控制 Pod 内容器的启动顺序</title><link>https://atbug.com/control-process-order-of-pod-containers/</link><pubDate>Thu, 12 Mar 2020 22:05:16 +0800</pubDate><guid>https://atbug.com/control-process-order-of-pod-containers/</guid><description>&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/30/screenshot-20210430-at-092623.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;2021.4.30 更新：&lt;/p&gt;
 &lt;p&gt;最新的方案，请跳转新篇 &lt;a href="https://atbug.com/k8s-1.18-container-start-sequence-control/"&gt;Kubernetes 上如何控制容器的启动顺序&lt;/a&gt;。&lt;/p&gt;
 &lt;hr&gt;

@@ -30,7 +30,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;type&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;container&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;在这个配置中，我们指定了 &lt;code&gt;filelog&lt;/code&gt; 接收器的配置：&lt;/p&gt;</description></item><item><title>基于 Kubernetes 注解的 OpenTelemetry 动态发现：打造自服务的可观测方案</title><link>https://atbug.com/self-service-observability-with-kubernetes-annotations-and-opentelemetry/</link><pubDate>Sat, 15 Feb 2025 22:23:15 +0800</pubDate><guid>https://atbug.com/self-service-observability-with-kubernetes-annotations-and-opentelemetry/</guid><description>&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;在云原生时代，Kubernetes 已经成为容器编排的事实标准，越来越多的企业将其作为核心基础设施来运行和管理现代化应用。然而，随着微服务架构的普及和容器化工作负载的动态性增强，传统的监控和可观测性工具逐渐暴露出局限性——静态配置难以应对快速变化的环境，手动维护监控规则的成本也变得越来越高。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/02/15/otel-collector-config-classic.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2025/02/15/otel-collector-config-classic.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;传统的监控方式通常依赖于集中式的配置管理，即由管理员预先定义好需要监控的目标和服务。这种方式不仅缺乏灵活性，还容易导致配置更新滞后，无法及时反映集群中的实际状态，还伴随着出错的风险。这种挑战，即使是作为开放标准的可观测性框架 &lt;a href="https://opentelemetry.io/"&gt;OpenTelemetry&lt;/a&gt; 也无法避免。&lt;/p&gt;
 &lt;p&gt;不过 OpenTelemetry 通过 &lt;a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.117.0/receiver/receivercreator/README.md"&gt;Reciver Creator&lt;/a&gt; 和 &lt;a href="https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.117.0/extension/observer/k8sobserver/README.md"&gt;Kubernetes Observer&lt;/a&gt; 特性可以解决这个问题，实现&lt;strong&gt;基于 Kubernetes 注解的 OpenTelemetry Collector 动态发现&lt;/strong&gt;功能。&lt;/p&gt;
 &lt;h2 id="工作原理"&gt;工作原理&lt;/h2&gt;
@@ -38,7 +38,7 @@
 &lt;li&gt;&lt;strong&gt;Kubernetes Observer&lt;/strong&gt; 负责检测 Pod 及其元数据（如暴露的端口、注解等）。Observer 除了支持 Kubernetes API，还支持 Docker API（1.24+）、ECS API、ECS Tasks 元数据端点、Host。&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Receiver Creator&lt;/strong&gt; 根据这些信息动态实例化适当的接收器（如文件日志接收器）。Receiver Creator 可以支持 log、metrics 和 trace 接收器的创建。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/02/15/otel-collector-config-discoverable.png" alt=""&gt;&lt;/p&gt;</description></item><item><title>探索 OpenTelemetry Profiling 进展：eBPF 代理快速上手</title><link>https://atbug.com/exploring-opentelemetry-profiling-progress-ebpf-agent-quickstart/</link><pubDate>Sun, 10 Nov 2024 22:34:07 +0800</pubDate><guid>https://atbug.com/exploring-opentelemetry-profiling-progress-ebpf-agent-quickstart/</guid><description>&lt;p&gt;本文将介绍 OpenTelemetry Profiling 的进展，以及快速体验 Profiling 的 eBPF 代理。关于有 OTEL Profile 的概念和实现，将在下一篇介绍。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2025/02/15/otel-collector-config-discoverable.webp" alt=""&gt;&lt;/p&gt;</description></item><item><title>探索 OpenTelemetry Profiling 进展：eBPF 代理快速上手</title><link>https://atbug.com/exploring-opentelemetry-profiling-progress-ebpf-agent-quickstart/</link><pubDate>Sun, 10 Nov 2024 22:34:07 +0800</pubDate><guid>https://atbug.com/exploring-opentelemetry-profiling-progress-ebpf-agent-quickstart/</guid><description>&lt;p&gt;本文将介绍 OpenTelemetry Profiling 的进展，以及快速体验 Profiling 的 eBPF 代理。关于有 OTEL Profile 的概念和实现，将在下一篇介绍。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;虽然 Profiling 进展迅速，Profile 功能仍然在实验阶段，不建议在生产环境使用。&lt;/strong&gt;&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;在软件工程中，可观测性（Observability）是指收集和分析程序执行情况、模块内部状态以及组件间通信数据的能力。可观测性的三大支柱——指标、跟踪和日志——为我们提供了深入了解应用程序行为的关键手段，尤其在分布式系统中尤为重要。&lt;/p&gt;
@@ -74,11 +74,11 @@
 &lt;h3 id="服务网格的无侵入式分布式跟踪"&gt;服务网格的无侵入式分布式跟踪&lt;/h3&gt;
 &lt;p&gt;又是无侵入性！服务网格中的代理自动处理所有入站和出站的网络通信，自动捕获、记录和分析服务间的请求和响应的详细细心，如请求时间、持续时间、状态代码和其他元数据。这种 &lt;a href="https://fsm-docs.flomesh.io/guides/observability/tracing/"&gt;实现方式&lt;/a&gt; 对应用程序本身透明，并且较 Java Agent 在运行时修改字节码更加彻底。&lt;/p&gt;
 &lt;p&gt;这里有个前提是应用程序能够在请求中传递上下文信息，这样 sidecar 代理生成和发送的跟踪信息最终可以串联在一起，不会发生断链。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/12/08/mesh-jaeger-tracing-timeline.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/12/08/mesh-jaeger-tracing-timeline.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;网格的无侵入式分布式跟踪虽然为我们展示了请求的链路，但是如上图所示每个跨度（span）都是 sidecar 代理的信息。&lt;/p&gt;
 &lt;p&gt;紧跟上篇文章之后，我们今天将探索 &lt;a href="http://fsm-docs.flomesh.io"&gt;服务网格 FSM&lt;/a&gt; 与 OpenTelemetry 的集成，实现应用、网格的全链路分布式跟踪。&lt;/p&gt;</description></item><item><title>在 Kubernetes 中无侵入安装 OpenTelemetry 探针</title><link>https://atbug.com/non-intrusive-inject-otel-auto-instrumentation-in-k8s/</link><pubDate>Thu, 07 Dec 2023 07:10:00 +0800</pubDate><guid>https://atbug.com/non-intrusive-inject-otel-auto-instrumentation-in-k8s/</guid><description>&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;h3 id="opentelemetry-探针"&gt;OpenTelemetry 探针&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/12/07/opentelemetry.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/12/07/opentelemetry.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;OpenTelemetry（简称 Otel，最新的版本是 1.27） 是一个用于观察性的开源项目，提供了一套工具、APIs 和 SDKs，用于收集、处理和导出遥测数据（如指标、日志和追踪信息）。应用程序遥测数据（如追踪、指标和日志）的收集是通过探针来完成的，探针通常以库的形式集成到应用程序中，自动捕获重要信息协助监控和调试。OpenTelemetry 探针支持市面上大多数的编程语言，探针的安装（通常被称为插桩，Instrumentation）分为手动和自动两种方式。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;手动插桩：指开发者直接在其应用程序代码中显式地添加遥测数据收集的代码，需要手动完成 SDK 初始化、插入追踪点、添加上下文信息等一系列操作。&lt;/li&gt;

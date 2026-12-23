@@ -11,7 +11,7 @@
 &lt;p&gt;这次，我决定彻底弄清楚这个问题：&lt;strong&gt;从应用程序的 &lt;code&gt;printf()&lt;/code&gt; 或 &lt;code&gt;console.log()&lt;/code&gt;&lt;/strong&gt;，到终端看到的日志，这中间经历了哪些关键步骤？让我们从头开始，逐层揭开这个机制的面纱。&lt;/p&gt;
 &lt;p&gt;以下的内容基于目前最新的 &lt;a href="https://github.com/kubernetes/kubernetes/tree/release-1.35"&gt;Kubernetes v1.35.0&lt;/a&gt; 和 &lt;a href="https://github.com/containerd/containerd/tree/release/2.2"&gt;Containerd v2.2.1&lt;/a&gt;。&lt;/p&gt;
 &lt;h3 id="完整的日志流处理架构"&gt;完整的日志流处理架构&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2026/02/07/kubectl-logs-flow.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2026/02/07/kubectl-logs-flow.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="核心概念crishim"&gt;核心概念：CRI、Shim&lt;/h2&gt;
 &lt;p&gt;在深入技术细节之前，我们需要理解三个关键组件。它们构成了容器日志流处理的基础架构。&lt;/p&gt;
 &lt;h3 id="cricontainer-runtime-interface"&gt;CRI：Container Runtime Interface&lt;/h3&gt;
@@ -24,7 +24,7 @@
 &lt;/ul&gt;
 &lt;hr&gt;
 &lt;p&gt;容器运行时（Container Runtime）是负责管理和执行容器的组件。它负责将容器镜像转化为在主机上运行的实际容器进程，提供镜像管理、容器的生命周期管理、资源隔离、文件系统、网络配置等功能。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/08/28/kubelet-with-cri.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/08/28/kubelet-with-cri.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;常见容器运行时有下面这几种，这些容器运行时都提供了不同程度的功能和性能。但他们都遵循容器运行时接口（CRI），以便能够与 Kubernetes 或其他容器编排系统集成，实现容器的调度和管理。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://kubernetes.io/docs/setup/production-environment/container-runtimes/#containerd"&gt;containerd&lt;/a&gt;&lt;/li&gt;
@@ -34,7 +34,7 @@
 &lt;/ul&gt;
 &lt;p&gt;有了 CRI，我们也可以“随意”地在几种容器运行时之间进行切换，而无需重新编译 Kubernetes。简单来讲，CRI 定义了所有对容器的操作，作为容器编排系统与容器运行时间的标准接口存在。&lt;/p&gt;
 &lt;h3 id="cri-的前生今世"&gt;CRI 的前生今世&lt;/h3&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/08/28/k8s-cri-history.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/08/28/k8s-cri-history.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;CRI 的首次引入是在 &lt;a href="https://kubernetes.io/blog/2016/12/container-runtime-interface-cri-in-kubernetes/"&gt;Kubernets 1.5&lt;/a&gt;，初始版本是 &lt;code&gt;v1alpha1&lt;/code&gt;。在这之前，Kubernetes 需要在 kubelet 源码中维护对各个容器运行时的支持。&lt;/p&gt;
 &lt;p&gt;有了 CRI 之后，在 kubelet 中仅需支持 CRI 即可，然后通过一个中间层 CRI shim（grpc 服务器）与容器运行时进行交互。因为此时各家容器运行时实现还未支持 CRI。&lt;/p&gt;</description></item><item><title>源码解析：从 kubelet、容器运行时看 CNI 的使用</title><link>https://atbug.com/how-kubelete-container-runtime-work-with-cni/</link><pubDate>Thu, 08 Dec 2022 22:32:25 +0800</pubDate><guid>https://atbug.com/how-kubelete-container-runtime-work-with-cni/</guid><description>&lt;p&gt;这是 Kubernetes 网络学习的第三篇笔记。&lt;/p&gt;
 &lt;ul&gt;
@@ -48,7 +48,7 @@
 &lt;p&gt;在上一篇中，通过对 CNI 规范的解读了解了网络配置的操作和相关的流程。在网络的几个操作中除了 &lt;code&gt;CNI_COMMAND&lt;/code&gt; 外，有另外三个参数几乎每次都要提供 &lt;code&gt;CNI_CONTAINERID&lt;/code&gt;、&lt;code&gt;CNI_IFNAME&lt;/code&gt; 和 &lt;code&gt;CNI_NETNS&lt;/code&gt;，这些参数无外乎都来自容器运行时。这篇将结合 Kubernetes 和 &lt;a href="https://containerd.io"&gt;Containerd&lt;/a&gt; 源码，来分析一下 CNI 的使用。&lt;/p&gt;
 &lt;p&gt;Kubernetes 的源码来自分支 &lt;code&gt;release-1.24&lt;/code&gt;，Containerd 的来自分支 &lt;code&gt;release/1.6&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>源码解析 kubectl port-forward 工作原理</title><link>https://atbug.com/how-kubectl-port-forward-works/</link><pubDate>Tue, 09 Aug 2022 07:10:28 +0800</pubDate><guid>https://atbug.com/how-kubectl-port-forward-works/</guid><description>&lt;p&gt;本文的源码基于 Kubernetes v1.24.0，容器运行时使用 Containerd 1.5，从源码来分析 kubectl port-forward 的工作原理。&lt;/p&gt;
 &lt;p&gt;通过 port-forward 流程的分析，梳理出 kubectl -&amp;gt; api-server -&amp;gt; kubelet -&amp;gt; 容器运行时 的交互，了解 cri 的工作方式。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2022/08/09/kubectlportforward.png" alt="kubectl-port-forward"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2022/08/09/kubectlportforward.webp" alt="kubectl-port-forward"&gt;&lt;/p&gt;
 &lt;h2 id="kubectl"&gt;kubectl&lt;/h2&gt;
 &lt;p&gt;简单创建个 pod：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl run pipy --image flomesh/pipy:latest -n default

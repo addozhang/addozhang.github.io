@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Service Mesh on 乱世浮生</title><link>https://atbug.com/tags/service-mesh/</link><description>Recent content in Service Mesh on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 21:54:53 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/service-mesh/index.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes Gateway API v1.1 解读</title><link>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</link><pubDate>Wed, 15 May 2024 10:38:06 +0800</pubDate><guid>https://atbug.com/kubernetes-gateway-api-v1-1-overview/</guid><description>&lt;p&gt;几天前，K8s Network SIG 发布了 Gateway API（简称 gwapi）的 &lt;a href="https://github.com/kubernetes-sigs/gateway-api/releases/tag/v1.1.0"&gt;v1.1 版本&lt;/a&gt;，这个版本的发布包含了多项重要功能的 GA（一般可用），以及一些实验功能的引入。这两部分分别通过标准渠道和实验渠道发布。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;发布渠道用于指示网关 API 内的功能的稳定性。所有新功能和资源都是先从&lt;strong&gt;实验发布渠道&lt;/strong&gt;开始，在后续迭代演进的过程中可能会升级到&lt;strong&gt;标准发布渠道&lt;/strong&gt;，也有可能完全从 API 中废除。&lt;/p&gt;
 &lt;p&gt;通过下图可以对 gwapi 的发布渠道有个清晰的了解。
-&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2024/05/15/gwapi-release-channel.png" alt=""&gt;&lt;/p&gt;
+&lt;img src="https://img.atbug.com/2024/05/15/gwapi-release-channel.webp" alt=""&gt;&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;在这些更新中，在我看来当属服务网格的支持 GA 最为重要，这意味着服务网格标准 API 向着统一又迈进了一步。差不多两年前，我曾写过 &lt;a href="https://atbug.com/why-smi-collaborating-in-gateway-api-gamma/"&gt;SMI 与 Gateway API 的 GAMMA 倡议意味着什么&lt;/a&gt;， 在 gwapi 差不多 1.0 的时候，SMI 在停止更新的几个月后归档了。&lt;/p&gt;
 &lt;h2 id="标准发布渠道"&gt;标准发布渠道&lt;/h2&gt;
 &lt;h3 id="grpcroute-ga"&gt;GRPCRoute GA&lt;/h3&gt;
@@ -14,7 +14,7 @@
 &lt;h3 id="服务网格的无侵入式分布式跟踪"&gt;服务网格的无侵入式分布式跟踪&lt;/h3&gt;
 &lt;p&gt;又是无侵入性！服务网格中的代理自动处理所有入站和出站的网络通信，自动捕获、记录和分析服务间的请求和响应的详细细心，如请求时间、持续时间、状态代码和其他元数据。这种 &lt;a href="https://fsm-docs.flomesh.io/guides/observability/tracing/"&gt;实现方式&lt;/a&gt; 对应用程序本身透明，并且较 Java Agent 在运行时修改字节码更加彻底。&lt;/p&gt;
 &lt;p&gt;这里有个前提是应用程序能够在请求中传递上下文信息，这样 sidecar 代理生成和发送的跟踪信息最终可以串联在一起，不会发生断链。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2023/12/08/mesh-jaeger-tracing-timeline.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2023/12/08/mesh-jaeger-tracing-timeline.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;网格的无侵入式分布式跟踪虽然为我们展示了请求的链路，但是如上图所示每个跨度（span）都是 sidecar 代理的信息。&lt;/p&gt;
 &lt;p&gt;紧跟上篇文章之后，我们今天将探索 &lt;a href="http://fsm-docs.flomesh.io"&gt;服务网格 FSM&lt;/a&gt; 与 OpenTelemetry 的集成，实现应用、网格的全链路分布式跟踪。&lt;/p&gt;</description></item><item><title>Netflix 零配置服务网格与按需集群发现</title><link>https://atbug.com/translation-zero-configuration-service-mesh-with-on-demand-cluster-discovery/</link><pubDate>Mon, 25 Sep 2023 12:39:05 +0800</pubDate><guid>https://atbug.com/translation-zero-configuration-service-mesh-with-on-demand-cluster-discovery/</guid><description>&lt;p&gt;本文翻译自由 David Vroom, James Mulcahy, Ling Yuan, Rob Gulewich 编写的 Netflix 博客 &lt;a href="https://netflixtechblog.com/zero-configuration-service-mesh-with-on-demand-cluster-discovery-**ac6483b52a51**"&gt;Zero Configuration Service Mesh with On-Demand Cluster Discovery&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;Netflix 相信大家并不陌生，在 Spring Cloud 生态中就有 Netflix 全家桶。多年前，我也曾将基于 Netflix OSS 构建的微服务架构搬上了 Kubernetes 平台，并持续折腾好几年。&lt;/p&gt;
@@ -29,7 +29,7 @@
 &lt;p&gt;作者从多种技术和团队触发，介绍在演进中分拆的体现。除了文中提到，我认为可以分拆的是计算资源。将计算资源拆分：虚拟机、多租户、多集群、多云、混合云，以降低成本、避免供应商绑定、提升性能和可靠性。在计算资源拆分过程中，也衍生出了与之配套的技术来解决拆分后带来的不便。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;随着 IT 领域的不断发展，新的软件架构、开发技术和工具层出不穷。包括微服务、微前端、零信任、服务网格和数据网格，并将其网格化。尽管这些技术和方法间存在着明显的不同，但它们都被一个共同趋势联系在一起：技术栈和团队的分拆。这种趋势包括将系统分解成更小的、独立的组件，并将工作组织成更小、更专注的团队，以实现更高的灵活性和模块化。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/The-unbundling-of-the-tech-stack.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/The-unbundling-of-the-tech-stack.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;他们都是如何体现分拆的？&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;微服务&lt;/strong&gt; 的出现是为了应对单体架构的局限性，随着应用程序的增长单体架构灵活性不足，并且扩展和维护困难。通过将单体应用程序分解为更小的、独立服务，就可以独立开发、部署和扩展应用程序的每一部分，从而缩短开发周期并提高灵活性。&lt;/li&gt;
@@ -128,9 +128,9 @@
 &lt;p&gt;更多治理场景陆续添加中，有兴趣的可关注 &lt;a href="https://github.com/flomesh-io/service-mesh-dubbo-demo"&gt;https://github.com/flomesh-io/service-mesh-dubbo-demo&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;开源的 Pipy 作为 Flomesh 的核心，得益于其轻量及灵活性可以通过编程的方式轻松快速的支持多中平台的服务发现机制，比如 Eureka、Consul、Nacos 等。&lt;/p&gt;
 &lt;h2 id="概览"&gt;概览&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/08/18/16292498443406.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/18/16292498443406.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="细节"&gt;细节&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/08/18/16292498964245.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/18/16292498964245.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="环境搭建"&gt;环境搭建&lt;/h2&gt;
 &lt;p&gt;搭建 Kubernetes 环境，可以选择 kubeadm 进行集群搭建。也可以选择 minikube、k3s、Kind 等，本文使用 k3s。&lt;/p&gt;
 &lt;p&gt;使用 &lt;a href="https://k3d.io/"&gt;k3d&lt;/a&gt; 安装 &lt;a href="https://github.com/k3s-io/k3s"&gt;k3s&lt;/a&gt;。k3d 将在 Docker 容器中运行 k3s，因此需要保证已经安装了 Docker。&lt;/p&gt;
@@ -141,7 +141,7 @@
 &lt;p&gt;文档在 &lt;a href="https://github.com/flomesh-io/flomesh-bookinfo-demo"&gt;github&lt;/a&gt; 上持续更新，欢迎大家一起讨论：https://github.com/flomesh-io/flomesh-bookinfo-demo。&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2 id="架构"&gt;架构&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/08/17/springdemotypology.png" alt="Architect"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/17/springdemotypology.webp" alt="Architect"&gt;&lt;/p&gt;
 &lt;h2 id="环境搭建"&gt;环境搭建&lt;/h2&gt;
 &lt;p&gt;搭建 Kubernetes 环境，可以选择 kubeadm 进行集群搭建。也可以选择 minikube、k3s、Kind 等，本文使用 k3s。&lt;/p&gt;
 &lt;p&gt;使用 &lt;a href="https://k3d.io/"&gt;k3d&lt;/a&gt; 安装 &lt;a href="https://github.com/k3s-io/k3s"&gt;k3s&lt;/a&gt;。k3d 将在 Docker 容器中运行 k3s，因此需要保证已经安装了 Docker。&lt;/p&gt;
@@ -165,11 +165,11 @@
 &lt;h2 id="krew"&gt;Krew&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://krew.sigs.k8s.io/"&gt;Krew&lt;/a&gt; 是管理的必备工具 &lt;strong&gt;Kubectl 插件&lt;/strong&gt;，这是一个必须有任何 K8S 用户。我不会详细介绍超过 145 个可用&lt;a href="https://krew.sigs.k8s.io/plugins/"&gt;插件&lt;/a&gt;，但至少安装 &lt;a href="https://github.com/ahmetb/kubectx"&gt;&lt;strong&gt;kubens&lt;/strong&gt;&lt;/a&gt; 和 &lt;a href="https://github.com/ahmetb/kubectx"&gt;&lt;strong&gt;kubectx&lt;/strong&gt;&lt;/a&gt;。&lt;/p&gt;</description></item><item><title>服务网格平稳落地：Istio 中精准控制 Sidecar 的注入</title><link>https://atbug.com/how-to-control-istio-sidecar-injection/</link><pubDate>Wed, 21 Apr 2021 08:13:04 +0800</pubDate><guid>https://atbug.com/how-to-control-istio-sidecar-injection/</guid><description>&lt;h2 id="为什么"&gt;为什么&lt;/h2&gt;
 &lt;p&gt;说起服务网格，这幅图大家肯定不会陌生。这就是服务网格的网络，也是网格架构的终极形态。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/21/cleanshot-20210420-at-2314142x.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/21/cleanshot-20210420-at-2314142x.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;那在迁移到网格架构之前，我们的系统是什么样的？&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/21/cleanshot-20210420-at-2316432x.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/21/cleanshot-20210420-at-2316432x.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;我们的系统在演进的过程中，不可避免的会遇到各种 0 到 1 过程中的中间态。比如下面这种，可以比较直观的看出 Istio 或者网格是部分覆盖的。这个过程中，我们需要平滑、可控的推进，才能在保障系统可用性的前提下进行架构的演进。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/21/cleanshot-20210420-at-2318242x.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/21/cleanshot-20210420-at-2318242x.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="怎么做"&gt;怎么做&lt;/h2&gt;
 &lt;p&gt;Sidecar 的注入分两种：手动和自动。&lt;/p&gt;
 &lt;h3 id="手动"&gt;手动&lt;/h3&gt;
@@ -183,13 +183,13 @@
 &lt;h2 id="现代分布式应用"&gt;现代分布式应用&lt;/h2&gt;
 &lt;p&gt;为了给这个话题提供更多的背景信息，我认为的分布式系统是由数百个组件组成的系统。这些组件可以是有状态的、无状态的或者无服务器的。此外，这些组件可以用不同的语言创建，运行在混合环境上，并开发开源技术、开放标准和互操作性。我相信你可以使用闭源软件来构建这样的系统，也可以在 AWS 和其他地方构建。具体到这次演讲，我将关注 Kubernetes 生态系统，以及你如何在 Kubernetes 平台上构建这样一个系统。&lt;/p&gt;
 &lt;p&gt;我们从分布式系统的需求讲起。我认为是我们要创建一个应用或者服务，并写一些业务逻辑。那从运行时的平台到构建分布式系统，我们还需要什么呢？在底层，最开始是我们要一些生命周期的能力。当你用任一语言开发你的应用时，我们希望有能力把这个应用可靠地打包和部署、回滚、健康检查。并且能够把应用部署到不同的节点上，并实现资源隔离、扩展、配置管理，以及所有这些。这些都是你创建分布式应用所需要的第一点。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/03/30/55image0011616431697020.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/03/30/55image0011616431697020.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;第二点是围绕网络。我们有了应用之后，我们希望它能够可靠地连接到其他服务，无论该服务是在集群内部还是在外部。我们希望其具有服务发现、负载均衡的能力。为了不同的发布策略或是其他的一些原因的我们希望有流量转移的能力。然后我们还希望其具有与其他系统进行弹性通信的能力，无论是通过重试、超时还是断路器。要有适当的安全保障，并且要有足够的监控、追踪、可观察性等等。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/03/30/25image0021616431698392.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/03/30/25image0021616431698392.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;我们有了网络之后，接下来就是我们希望有能力与不同的 API 和端点交互，即资源绑定&amp;ndash;与其他协议和不同的数据格式交互。甚至能够从一种数据格式转换成另一种数据格式。我还会在这里加入诸如滤光的功能，也就是说，当我们订阅一个主题时，我们也许只对某些事件感兴趣。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/03/30/45image0031616431697873.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/03/30/45image0031616431697873.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;你认为最后一类是什么？是状态。当我在说状态和有状态的抽象时，我并不是在谈论实际的状态管理，比如数据库或者文件系统的功能。我要说的更多是有关幕后依赖状态的开发人员抽象。可能，你需要具有工作流管理的能力。也许你想管理运行时间长的进程或者做临时调度或者某些定时任务来定期运行服务。也许你还想进行分布式缓存，具有幂等性或者支持回滚。所有这些都是开发人员级的原语，但在幕后，它们依赖于具有某种状态。你想随意使用这些抽象俩创建完善的分布式系统。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/03/30/26image0041616431697348.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/03/30/26image0041616431697348.webp" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;我们将使用这个分布式系统原语的框架来评估它们在 Kubernetes 和其他项目上的变化情况。&lt;/p&gt;
 &lt;h2 id="单体架构--传统中间件功能"&gt;单体架构 &amp;ndash; 传统中间件功能&lt;/h2&gt;
 &lt;p&gt;假设我们从单体架构以及如何获得这些能力开始。在那种情况下，首先是当我说单体的时候，在分布式应用的情况下我想到的是 ESB。ESB 是相当强大的，当我们检查我们的需求列表时，我们会说 ESB 对所有有状态的抽象有很好的支持。&lt;/p&gt;</description></item><item><title>Minikube安装istio</title><link>https://atbug.com/install-istio-on-minikube/</link><pubDate>Fri, 17 Jan 2020 08:02:42 +0800</pubDate><guid>https://atbug.com/install-istio-on-minikube/</guid><description>&lt;h2 id="准备"&gt;准备&lt;/h2&gt;

@@ -3,7 +3,7 @@
 &lt;p&gt;当初我用“不务正业”来形容 Pipy 实现准入控制，等看完这篇文章，欢迎留言说说你的看法。&lt;/p&gt;
 &lt;h2 id="架构"&gt;架构&lt;/h2&gt;
 &lt;p&gt;还是继续上次的场景，在 Pod 创建时对 Pod 使用的镜像所在仓库进行检查，以及检查镜像的 tag 是否&lt;em&gt;合法&lt;/em&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/12/08/untitled.jpg" alt="Untitled"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/08/untitled.webp" alt="Untitled"&gt;&lt;/p&gt;
 &lt;p&gt;这里借助 Pipy Repo 的能力，将&lt;strong&gt;代表策略的脚本和配置&lt;/strong&gt;交由 Repo 进行管理；Pipy 实例实时从 Pipy Repo 同步&lt;strong&gt;策略&lt;/strong&gt;，并进行&lt;strong&gt;动态加载&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;同时 Pipy Repo 对外提供 REST API 来管理策略，对策略的修改更容易。也方便与企业现有管理后台进行对接。&lt;/p&gt;
 &lt;p&gt;下面就开始部署验证，这里所使用的所有代码都已提交到&lt;a href="https://github.com/flomesh-io/demo-policy-as-code"&gt; GitHub 仓库&lt;/a&gt;：https://github.com/flomesh-io/demo-policy-as-code。&lt;/p&gt;</description></item><item><title>使用 Flomesh 进行 Dubbo 服务治理</title><link>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</link><pubDate>Wed, 18 Aug 2021 09:50:28 +0800</pubDate><guid>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</guid><description>&lt;h2 id="写在最前"&gt;写在最前&lt;/h2&gt;
@@ -11,9 +11,9 @@
 &lt;p&gt;更多治理场景陆续添加中，有兴趣的可关注 &lt;a href="https://github.com/flomesh-io/service-mesh-dubbo-demo"&gt;https://github.com/flomesh-io/service-mesh-dubbo-demo&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;开源的 Pipy 作为 Flomesh 的核心，得益于其轻量及灵活性可以通过编程的方式轻松快速的支持多中平台的服务发现机制，比如 Eureka、Consul、Nacos 等。&lt;/p&gt;
 &lt;h2 id="概览"&gt;概览&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/08/18/16292498443406.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/18/16292498443406.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="细节"&gt;细节&lt;/h2&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/08/18/16292498964245.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/18/16292498964245.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="环境搭建"&gt;环境搭建&lt;/h2&gt;
 &lt;p&gt;搭建 Kubernetes 环境，可以选择 kubeadm 进行集群搭建。也可以选择 minikube、k3s、Kind 等，本文使用 k3s。&lt;/p&gt;
 &lt;p&gt;使用 &lt;a href="https://k3d.io/"&gt;k3d&lt;/a&gt; 安装 &lt;a href="https://github.com/k3s-io/k3s"&gt;k3s&lt;/a&gt;。k3d 将在 Docker 容器中运行 k3s，因此需要保证已经安装了 Docker。&lt;/p&gt;
@@ -50,7 +50,7 @@
 &lt;p&gt;其次构建好 Pipy 环境，关于构建还是去看上一篇文章。&lt;/p&gt;
 &lt;h2 id="metrics-功能实现"&gt;Metrics 功能实现&lt;/h2&gt;
 &lt;p&gt;至于 Pipy 实现 Metrics 的方式，源码中就有，位于 &lt;code&gt;test/006-metrics/pipy.js&lt;/code&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/06/10/20210610202734.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://img.atbug.com/2021/06/10/20210610202734.webp" alt=""&gt;&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;代理监听 &lt;code&gt;6080&lt;/code&gt; 端口，后端服务在 &lt;code&gt;8080&lt;/code&gt; 端口，Metrics 在 &lt;code&gt;9090&lt;/code&gt; 端口&lt;/li&gt;
 &lt;li&gt;共有 5 个 Pipeline：3 个 listen 类型，2 个 Pipeline 类型&lt;/li&gt;
