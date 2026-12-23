@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MacOS on 乱世浮生</title><link>https://atbug.com/tags/macos/</link><description>Recent content in MacOS on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 10 Dec 2026 20:01:03 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/macos/index.xml" rel="self" type="application/rss+xml"/><item><title>告别 iCloud 2TB：用开源 restic 给 Mac 做加密冷备的完整实践</title><link>https://atbug.com/restic-encrypted-cold-backup-macos-guide/</link><pubDate>Thu, 10 Dec 2026 19:47:00 +0800</pubDate><guid>https://atbug.com/restic-encrypted-cold-backup-macos-guide/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>MacOS on 乱世浮生</title><link>https://atbug.com/tags/macos/</link><description>Recent content in MacOS on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 21:54:53 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/macos/index.xml" rel="self" type="application/rss+xml"/><item><title>告别 iCloud 2TB：用开源 restic 给 Mac 做加密冷备的完整实践</title><link>https://atbug.com/restic-encrypted-cold-backup-macos-guide/</link><pubDate>Thu, 10 Dec 2026 19:47:00 +0800</pubDate><guid>https://atbug.com/restic-encrypted-cold-backup-macos-guide/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;重要数据做多副本与云端冷备，绕不开性价比和加密安全，用开源 restic 可以在 macOS 上搭出完整的加密冷备方案。&lt;/p&gt;
 &lt;h2 id="重要数据上云绕不开性价比与安全"&gt;重要数据上云，绕不开性价比与安全&lt;/h2&gt;
 &lt;p&gt;电脑里真正丢不起的东西，往往只占硬盘很小一块空间：几年的笔记、证件扫描件、家庭照片、未推送的代码和本地配置文件。装系统可以重来，软件可以重下，唯独这些个人数据丢了就真找不回来。&lt;/p&gt;
@@ -149,16 +149,16 @@
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;minishift ip
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="安装openshift-cli"&gt;安装Openshift Cli&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install openshift-cli
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;可以使用openshift cli进行操作. minishift安装完成后会将配置信息写入到主机的用户目录下, &lt;code&gt;$HOME/.kube&lt;/code&gt;目录下除了&lt;code&gt;config&lt;/code&gt;信息, 还有openshift的集群信息及支持的api.&lt;/p&gt;</description></item><item><title>Kubernetes学习 — Macos安装Kubernetes</title><link>https://atbug.com/install-kubernetes-on-macos/</link><pubDate>Thu, 17 Aug 2017 09:44:17 +0000</pubDate><guid>https://atbug.com/install-kubernetes-on-macos/</guid><description>&lt;h1 id="kubernetes"&gt;Kubernetes&lt;/h1&gt;
-&lt;h2 id="安装"&gt;安装&lt;/h2&gt;
-&lt;h2 id="macos"&gt;macos&lt;/h2&gt;
-&lt;h3 id="检查环境"&gt;检查环境&lt;/h3&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;可以使用openshift cli进行操作. minishift安装完成后会将配置信息写入到主机的用户目录下, &lt;code&gt;$HOME/.kube&lt;/code&gt;目录下除了&lt;code&gt;config&lt;/code&gt;信息, 还有openshift的集群信息及支持的api.&lt;/p&gt;</description></item><item><title>Kubernetes学习 — Macos安装Kubernetes</title><link>https://atbug.com/install-kubernetes-on-macos/</link><pubDate>Thu, 17 Aug 2017 09:44:17 +0000</pubDate><guid>https://atbug.com/install-kubernetes-on-macos/</guid><description>&lt;h2 id="kubernetes"&gt;Kubernetes&lt;/h2&gt;
+&lt;h3 id="安装"&gt;安装&lt;/h3&gt;
+&lt;h3 id="macos"&gt;macos&lt;/h3&gt;
+&lt;h4 id="检查环境"&gt;检查环境&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sysctl -a &lt;span class="p"&gt;|&lt;/span&gt; grep machdep.cpu.features &lt;span class="p"&gt;|&lt;/span&gt; grep VMX
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="安装virtualbox"&gt;安装VirtualBox&lt;/h3&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="安装virtualbox"&gt;安装VirtualBox&lt;/h4&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;http://download.virtualbox.org/virtualbox/5.1.26/Oracle_VM_VirtualBox_Extension_Pack-5.1.26-117224.vbox-extpack
-&lt;/code&gt;&lt;/pre&gt;&lt;h3 id="安装minikube"&gt;安装minikube&lt;/h3&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;h4 id="安装minikube"&gt;安装minikube&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -Lo minikube https://storage.googleapis.com/minikube/releases/v0.21.0/minikube-darwin-amd64 &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; chmod +x minikube &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo mv minikube /usr/local/bin/
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="创建集群"&gt;创建集群&lt;/h3&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="创建集群"&gt;创建集群&lt;/h4&gt;
 &lt;p&gt;默认使用virtualbox。&lt;/p&gt;
 &lt;p&gt;主机的ip是&lt;code&gt;192.168.31.186&lt;/code&gt;， &lt;code&gt;1087&lt;/code&gt;是proxy的端口。需要将ss的http代理监听地址从&lt;code&gt;127.0.0.1&lt;/code&gt;改为主机的ip。&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;#启动&lt;/span&gt;
@@ -167,9 +167,9 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;minikube start --insecure-registry&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;192.168.31.34&amp;#34;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;#使用proxy，用于获取镜像&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;minikube start --docker-env &lt;span class="nv"&gt;HTTP_PROXY&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;192.168.31.186:1087&amp;#34;&lt;/span&gt; --docker-env &lt;span class="nv"&gt;HTTPS_PROXY&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;192.168.31.186:1087&amp;#34;&lt;/span&gt; --docker-env &lt;span class="nv"&gt;NO_PROXY&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;192.168.99.0/24
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="安装kubectl"&gt;安装kubectl&lt;/h3&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="安装kubectl"&gt;安装kubectl&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -Lo kubectl http://storage.googleapis.com/kubernetes-release/release/v1.7.3/bin/darwin/amd64/kubectl &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; chmod +x kubectl &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; sudo mv kubectl /usr/local/bin/
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="oh-my-zsh-tab-completion"&gt;oh-my-zsh tab completion&lt;/h3&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="oh-my-zsh-tab-completion"&gt;oh-my-zsh tab completion&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vi ~/.zshrc
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;blockquote&gt;&lt;p&gt;添加到plugin部分&lt;br&gt;
 plugins=(git zsh-completions kubectl)&lt;/p&gt;</description></item></channel></rss>

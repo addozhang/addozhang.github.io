@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI Agent on 乱世浮生</title><link>https://atbug.com/tags/ai-agent/</link><description>Recent content in AI Agent on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Mon, 21 Dec 2026 00:02:37 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/ai-agent/index.xml" rel="self" type="application/rss+xml"/><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AI-Agent on 乱世浮生</title><link>https://atbug.com/tags/ai-agent/</link><description>Recent content in AI-Agent on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 21:54:53 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/ai-agent/index.xml" rel="self" type="application/rss+xml"/><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;把日志、CI/CD、代码、Issue/PR 和文档包成 CLI，要求每步交出可复查证据，故障分析才不靠猜。&lt;/p&gt;
 &lt;h2 id="3r-恢复之后故障分析最先暴露反馈缺口"&gt;3R 恢复之后，故障分析最先暴露反馈缺口&lt;/h2&gt;
 &lt;p&gt;故障分析是个伴随整个职业生涯的事。&lt;/p&gt;
@@ -163,7 +163,7 @@
 &lt;p&gt;AI 驱动的智能代理正迅速成为企业自动化的核心。&lt;a href="https://www.deloitte.com/global/en/about/press-room/deloitte-globals-2025-predictions-report.html"&gt;德勤预计，&lt;strong&gt;到2025年，采用生成式AI的企业中将有25%部署AI代理，2027年将增长至50%&lt;/strong&gt;&lt;/a&gt;。虽然这种趋势令人振奋，但也带来了一个重要问题：&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;我们如何确保 AI Agent 具备可扩展性、适应性，并能无缝协作而不引发混乱？&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;答案在于&lt;strong&gt;Agentic Mesh&lt;/strong&gt;——一个结构化、动态且自我进化的 AI Agent 网络，能够自主发现、协作并优化任务。但在深入了解&lt;strong&gt;Agentic Mesh 是什么&lt;/strong&gt;之前，先探讨&lt;strong&gt;传统 AI 架构的局限性&lt;/strong&gt;，以及为何需要更先进的框架。&lt;/p&gt;
-&lt;h1 id="为什么需要-agentic-mesh"&gt;为什么需要 Agentic Mesh？&lt;/h1&gt;
+&lt;h2 id="为什么需要-agentic-mesh"&gt;为什么需要 Agentic Mesh？&lt;/h2&gt;
 &lt;p&gt;当前大多数企业仍依赖&lt;strong&gt;僵化的 AI 架构&lt;/strong&gt;，Agent 各自为政或遵循预设流程。这些方式虽然可用，但&lt;strong&gt;随着企业 AI 自动化规模扩大，弊端日益显现&lt;/strong&gt;。&lt;/p&gt;
-&lt;h1 id="传统-ai-架构的问题"&gt;传统 AI 架构的问题&lt;/h1&gt;
+&lt;h2 id="传统-ai-架构的问题"&gt;传统 AI 架构的问题&lt;/h2&gt;
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2025/06/22/8dab8e08a0983d0a20b7fedc76259875_MD5.png" alt=""&gt;&lt;/p&gt;</description></item></channel></rss>

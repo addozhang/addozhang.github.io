@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on 乱世浮生</title><link>https://atbug.com/tags/linux/</link><description>Recent content in Linux on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 06 Jun 2026 10:29:07 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>开源的透明度曾是护城河，AI 正在让它变成负担</title><link>https://atbug.com/ai-era-opensource-vulnerability-disclosure-breaking-down/</link><pubDate>Tue, 12 May 2026 20:55:25 +0800</pubDate><guid>https://atbug.com/ai-era-opensource-vulnerability-disclosure-breaking-down/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Linux on 乱世浮生</title><link>https://atbug.com/tags/linux/</link><description>Recent content in Linux on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Wed, 23 Dec 2026 21:54:53 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>开源的透明度曾是护城河，AI 正在让它变成负担</title><link>https://atbug.com/ai-era-opensource-vulnerability-disclosure-breaking-down/</link><pubDate>Tue, 12 May 2026 20:55:25 +0800</pubDate><guid>https://atbug.com/ai-era-opensource-vulnerability-disclosure-breaking-down/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;AI 正在同时击穿两种漏洞披露文化赖以成立的前提，开源软件的透明度优势正在变成安全负担，用户和维护者都面临前所未有的压力。&lt;/p&gt;
 &lt;h2 id="一个安静的补丁如何引爆一场安全危机"&gt;一个“安静”的补丁，如何引爆一场安全危机&lt;/h2&gt;
 &lt;p&gt;2026 年 4 月 29 日，&lt;a href="https://copy.fail/"&gt;Copy Fail&lt;/a&gt;（CVE-2026-31431）公开披露。这是一个潜伏近十年的 Linux 内核提权漏洞——一个 732 字节的 Python 脚本，能在 2017 年至 2026 年补丁合并前构建的几乎所有主流 Linux 发行版上获取 root 权限，不依赖竞态条件，不需要特定内核偏移，逻辑直白，100% 可靠复现。&lt;/p&gt;
@@ -40,7 +40,7 @@
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;systemctl stop firewalld
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ssystemctl disable firewalld
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="4-网络配置"&gt;4. 网络配置&lt;/h4&gt;
-&lt;p&gt;对iptables内部的nf-call需要打开的内生的桥接功能&lt;/p&gt;</description></item><item><title>解决 rsyslogd 资源占用率高问题</title><link>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</link><pubDate>Fri, 01 Jun 2018 09:32:28 +0000</pubDate><guid>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</guid><description>&lt;h1 id="rsyslogd资源占用高问题记录"&gt;rsyslogd资源占用高问题记录&lt;/h1&gt;
+&lt;p&gt;对iptables内部的nf-call需要打开的内生的桥接功能&lt;/p&gt;</description></item><item><title>解决 rsyslogd 资源占用率高问题</title><link>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</link><pubDate>Fri, 01 Jun 2018 09:32:28 +0000</pubDate><guid>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</guid><description>&lt;h2 id="rsyslogd资源占用高问题记录"&gt;rsyslogd资源占用高问题记录&lt;/h2&gt;
 &lt;p&gt;问题:
 &lt;img src="http://7xvxng.com1.z0.glb.clouddn.com/15277280296373.jpg" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;openshift集群安装在&lt;code&gt;esxi&lt;/code&gt;的虚拟机上. 各个节点出现问题, 集群响应很慢.&lt;/p&gt;
@@ -53,8 +53,8 @@
 &lt;p&gt;&lt;code&gt;rsyslog&lt;/code&gt;服务启动后监听&lt;code&gt;/run/systemd/journal/syslog&lt;/code&gt;socket获取&lt;code&gt;syslog&lt;/code&gt;类型日志, 并写入&lt;code&gt;/var/log/messages&lt;/code&gt;文件中. 获取日志时需要记录日志条目的&lt;code&gt;position&lt;/code&gt;到&lt;code&gt;/var/lib/rsyslog/imjournal.state&lt;/code&gt;文件中.&lt;/p&gt;
 &lt;p&gt;可能是虚拟机系统安装问题, 导致没有创建&lt;code&gt;/var/lib/rsyslog&lt;/code&gt;. &lt;code&gt;rsyslog&lt;/code&gt;将异常日志写入&lt;code&gt;/dev/log&lt;/code&gt;socket中.&lt;/p&gt;
 &lt;p&gt;这样就导致了死循环, &lt;code&gt;rsyslog&lt;/code&gt;因为要打开&lt;code&gt;/var/log/messages&lt;/code&gt;并写入日志, 消耗cpu, 内存还有磁盘I/O.&lt;/p&gt;
-&lt;h2 id="诊断步骤"&gt;诊断步骤:&lt;/h2&gt;
-&lt;h3 id="rsyslog"&gt;rsyslog&lt;/h3&gt;
+&lt;h3 id="诊断步骤"&gt;诊断步骤:&lt;/h3&gt;
+&lt;h4 id="rsyslog"&gt;rsyslog&lt;/h4&gt;
 &lt;p&gt;重启&lt;code&gt;rsyslog&lt;/code&gt;服务&lt;/p&gt;
 &lt;p&gt;重启之后内存得到释放, 但是rsyslogd进程cpu跑到90%多, 且内存在持续升高.&lt;/p&gt;
 &lt;p&gt;检查服务状态发现进程一直在报错:&lt;/p&gt;
