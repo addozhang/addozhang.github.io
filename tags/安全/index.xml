@@ -20,10 +20,8 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;protocol&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;UDP&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;externalIPs&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="m"&gt;8.8.8.8&lt;/span&gt;&lt;span class="w"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;一条 &lt;code&gt;kubectl apply&lt;/code&gt;，几秒钟后，集群内所有节点上发往 &lt;code&gt;8.8.8.8:53&lt;/code&gt; 的 DNS 查询，全部被悄悄转发到他控制的 Pod。&lt;/p&gt;</description></item><item><title>【译】如何提升云原生应用的安全性</title><link>https://atbug.com/how-to-enhance-cloud-native-application-security/</link><pubDate>Mon, 26 Aug 2024 11:13:44 +0800</pubDate><guid>https://atbug.com/how-to-enhance-cloud-native-application-security/</guid><description>&lt;blockquote&gt;
-&lt;p&gt;此文为原文翻译，仅供参考，不代表本人立场。翻译难免有疏漏，欢迎提出建议反馈。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;本文翻译自 &lt;a href="https://cloudnativenow.com/author/hazel-raoult/"&gt;Hazel Raoult&lt;/a&gt; 的 &lt;a href="https://cloudnativenow.com/editorial-calendar/cloud-native-security/how-to-optimize-security-in-cloud-native-applications/"&gt;How to Optimize Security in Cloud-Native Applications&lt;/a&gt;。&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;一条 &lt;code&gt;kubectl apply&lt;/code&gt;，几秒钟后，集群内所有节点上发往 &lt;code&gt;8.8.8.8:53&lt;/code&gt; 的 DNS 查询，全部被悄悄转发到他控制的 Pod。&lt;/p&gt;</description></item><item><title>【译】如何提升云原生应用的安全性</title><link>https://atbug.com/how-to-enhance-cloud-native-application-security/</link><pubDate>Mon, 26 Aug 2024 11:13:44 +0800</pubDate><guid>https://atbug.com/how-to-enhance-cloud-native-application-security/</guid><description>&lt;blockquote&gt;&lt;p&gt;此文为原文翻译，仅供参考，不代表本人立场。翻译难免有疏漏，欢迎提出建议反馈。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;本文翻译自 &lt;a href="https://cloudnativenow.com/author/hazel-raoult/"&gt;Hazel Raoult&lt;/a&gt; 的 &lt;a href="https://cloudnativenow.com/editorial-calendar/cloud-native-security/how-to-optimize-security-in-cloud-native-applications/"&gt;How to Optimize Security in Cloud-Native Applications&lt;/a&gt;。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;近年来，企业对云原生应用的依赖日益增加，这也使云原生应用成为攻击的首选目标。如今，企业的安全团队需要优先考虑这些资产的安全性，以防止大规模的服务中断和数据泄露。&lt;/p&gt;
 &lt;p&gt;根据 IBM 2024 年《Cost of a Data Breach（数据泄露成本报告）》显示，目前 &lt;a href="https://www.ibm.com/reports/data-breach"&gt;45%的网络攻击&lt;/a&gt; 是基于云的。2024 年 7 月，微软的 Azure 遭遇了一次重大的 DDoS 攻击，导致关键服务 &lt;a href="https://www.forbes.com/sites/kateoflahertyuk/2024/07/31/microsoft-confirms-new-outage-was-triggered-by-cyberattack/"&gt;停运近10小时&lt;/a&gt;。对于依赖这些服务来为客户提供不间断服务的企业来说，这种停机时间无疑会带来巨大的损失。&lt;/p&gt;
@@ -53,11 +51,9 @@
 &lt;p&gt;团队需要为服务和跨集群操作提供一致的配置。虽然 Kubernetes 提供了多种配置选项，但过多的选项会增加安全问题出现的几率。使用零信任框架，组织可以对服务进行持续验证并将其部署到多个集群，而不会危及任何安全性。通过在授予它们对应用程序和服务的任何安全权限之前仔细检查这些配置，组织可以加强分布式 Kubernetes 集群的安全性。&lt;/p&gt;
 &lt;p&gt;使用零信任模型提高 Kubernetes 安全性的另一种方法是只为软件提供运行所需的权限和功能。虽然确定软件所需的确切权限和功能并不是那么容易，但更好地了解这些元素可以降低安全风险。对于云端的容器编排环境，相比本地环境，赋予有限的权限和能力更为重要。 &lt;/p&gt;</description></item><item><title>零信任安全：SPIFFE 和 SPIRE 通用身份验证的标准和实现</title><link>https://atbug.com/what-is-spiffe-and-spire/</link><pubDate>Thu, 15 Sep 2022 12:00:09 +0800</pubDate><guid>https://atbug.com/what-is-spiffe-and-spire/</guid><description>&lt;p&gt;最近正在读 &lt;a href="https://spiffe.io/book/"&gt;《Solving the Bottom Turtle》 &lt;/a&gt; 这本书，这篇是对部分内容的总结和思考，由于内容较多，会分几篇来发。&lt;/p&gt;
 &lt;p&gt;这本书的副标题是：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;a SPIFFE Way to Establish Trust in Your Infrastructure via Universal Identity.
+&lt;blockquote&gt;&lt;p&gt;a SPIFFE Way to Establish Trust in Your Infrastructure via Universal Identity.
 通过通用身份以 SPIFFE 的方式在基础设施中建立信任。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;大家记住其中的有几个关键词：通用身份、SPIFFE 的方式、基础设施、建立信任。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;大家记住其中的有几个关键词：通用身份、SPIFFE 的方式、基础设施、建立信任。&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;零信任是一种异常火热的安全模型，在之前翻译的文章中 &lt;a href="https://mp.weixin.qq.com/s/DeNxBcDOs61MfHZfQphR8w"&gt;《零信任对 Kubernetes 意味着什么》&lt;/a&gt;，对什么是零信任、为什么要实施零信任，做了初步的介绍。&lt;/p&gt;
 &lt;p&gt;过去几十年流行的边界安全模型，已经不在适合如今分布式的微服务架构、复杂多样的系统环境以及不可避免的人为失误。从零信任的原则来看，通过安全边界防护的人、系统和网络流量是不可信的，因为“你可能不是你”，身份不可信。&lt;/p&gt;

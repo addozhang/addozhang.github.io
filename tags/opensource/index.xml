@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>OpenSource on 乱世浮生</title><link>https://atbug.com/tags/opensource/</link><description>Recent content in OpenSource on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sat, 06 Jun 2026 10:29:07 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/opensource/index.xml" rel="self" type="application/rss+xml"/><item><title>狙击 K8s 用户的“流氓”专利：分布式软件定义网络 (dSDN)</title><link>https://atbug.com/patent-troll-targets-k8s-dsdn/</link><pubDate>Sun, 17 Nov 2024 12:22:24 +0800</pubDate><guid>https://atbug.com/patent-troll-targets-k8s-dsdn/</guid><description>&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;流氓专利&lt;/strong&gt;（Patent Troll）通常是指一种专利滥用现象，其中专利的持有人或公司主要以专利诉讼和许可费为目的，而非通过生产或使用专利技术来进行创新。这类专利持有者有时被称为 &lt;strong&gt;专利流氓&lt;/strong&gt;（Patent Trolls）。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;&lt;strong&gt;流氓专利&lt;/strong&gt;（Patent Troll）通常是指一种专利滥用现象，其中专利的持有人或公司主要以专利诉讼和许可费为目的，而非通过生产或使用专利技术来进行创新。这类专利持有者有时被称为 &lt;strong&gt;专利流氓&lt;/strong&gt;（Patent Trolls）。&lt;/p&gt;
 &lt;p&gt;流氓专利的主要特征：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;没有实际的产品或服务&lt;/li&gt;
@@ -8,8 +7,7 @@
 &lt;li&gt;诉讼作为主要手段&lt;/li&gt;
 &lt;li&gt;针对创新企业和开源社区&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;近年来，专利诉讼的阴云正逐渐笼罩技术创新领域。特别是在开源社区，专利“流氓”（Patent Trolls）的出现不仅威胁了开发者的创造力，还可能拖累整个行业的进步。以 CNCF（云原生计算基金会）生态为例，开发者们正在面临专利诉讼的压力，这些诉讼往往针对的是社区内广泛使用的基础性技术，而非真正创新的专利。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;近年来，专利诉讼的阴云正逐渐笼罩技术创新领域。特别是在开源社区，专利“流氓”（Patent Trolls）的出现不仅威胁了开发者的创造力，还可能拖累整个行业的进步。以 CNCF（云原生计算基金会）生态为例，开发者们正在面临专利诉讼的压力，这些诉讼往往针对的是社区内广泛使用的基础性技术，而非真正创新的专利。&lt;/p&gt;
 &lt;p&gt;在这次的 KubeCon NA 2024 SALT LAKE CITY，CNCF 执行董事 Priyanka Sharma 在她的主题演讲中透露，专利流氓正在“追捕”使用 Kubernetes 的公司。这个专利就是 Edge Networking Systems LLC 公司的专利 &lt;a href="https://patents.google.com/patent/US11695823B1/"&gt;Distributed software defined networking US-11695823-B1&lt;/a&gt;。&lt;/p&gt;
 &lt;h2 id="dsdn-专利"&gt;dSDN 专利&lt;/h2&gt;
 &lt;p&gt;关于专利的完整内容，可以从 &lt;a href="https://patents.google.com/patent/US11695823B1/"&gt;这里&lt;/a&gt; 获取。下面是针对这份长达 42 页内容的简单概括，&lt;strong&gt;如有解释不准的请指出&lt;/strong&gt;。&lt;/p&gt;</description></item><item><title>容器神话 Docker 是如何一分为二的</title><link>https://atbug.com/how-docker-broke-in-half/</link><pubDate>Mon, 20 Sep 2021 08:01:30 +0800</pubDate><guid>https://atbug.com/how-docker-broke-in-half/</guid><description>&lt;p&gt;译者点评：&lt;/p&gt;
@@ -17,10 +15,8 @@
 &lt;p&gt;容器神话 Docker 曾经无比风光，盛极一时。即使这样一个备受瞩目，大获风投的热捧的独角兽也未能免俗，并付出了不小的代价。&lt;/p&gt;
 &lt;p&gt;今天这篇文章讲述了 Docker 这家公司从诞生到巅峰到没落，这一路上所做的抉择，并最终做了开源与商业的分离，再一次从开源踏上找寻商业化之路。这些都是值得我们参考和思考的，不管是已经开源或者准备从事开源的。&lt;/p&gt;
 &lt;h2 id="这篇文章翻译自how-docker-broke-in-half"&gt;这篇文章翻译自&lt;a href="https://www.infoworld.com/article/3632142/how-docker-broke-in-half.html"&gt;How Docker broke in half&lt;/a&gt;&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这家改变游戏规则的容器公司是其昔日的外衣。作为云时代最热门的企业技术业务之一的它到底发生了什么？&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;a href="https://www.infoworld.com/article/3204171/what-is-docker-the-spark-for-the-container-revolution.html"&gt;Docker 并没有发明容器&lt;/a&gt;——将计算机代码打包成紧凑单元的方法，可以轻松地从笔记本电脑移植到服务器——但它确实通过创建一套通用的开源工具和可重用的镜像使其成为主流，这使所有开发人员只需构建一次软件即可在任何地方运行。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;这家改变游戏规则的容器公司是其昔日的外衣。作为云时代最热门的企业技术业务之一的它到底发生了什么？&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;a href="https://www.infoworld.com/article/3204171/what-is-docker-the-spark-for-the-container-revolution.html"&gt;Docker 并没有发明容器&lt;/a&gt;——将计算机代码打包成紧凑单元的方法，可以轻松地从笔记本电脑移植到服务器——但它确实通过创建一套通用的开源工具和可重用的镜像使其成为主流，这使所有开发人员只需构建一次软件即可在任何地方运行。&lt;/p&gt;
 &lt;p&gt;Docker 使开发人员能够轻松地将他们的代码“容器化”并将其从一个系统移动到另一个系统，迅速将其确立为行业标准，颠覆了在虚拟机 (VM) 上部署应用程序的主要方式，并使 Docker 成为新一代最快被采用的企业技术之一。&lt;/p&gt;
 &lt;p&gt;今天，Docker 仍然活着，但它只是它可能成为的公司的一小部分，从未成功地将这种技术创新转化为可持续的商业模式，最终导致其企业业务于 &lt;a href="https://twitter.com/QuinnyPig/status/1194687851587198977?s=20"&gt;2019 年 11 月出售给 Mirantis&lt;/a&gt;。InfoWorld 采访了十几位前任和现任 Docker 员工、开源贡献者、客户和行业分析师，了解 Docker 如何分崩离析的故事。&lt;/p&gt;
 &lt;h2 id="docker-诞生了"&gt;Docker 诞生了&lt;/h2&gt;

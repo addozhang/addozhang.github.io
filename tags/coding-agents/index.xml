@@ -6,8 +6,6 @@
 &lt;/ul&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;如果你经常在多种编程助手间来回切换，肯定会我将要说的问题深有体会。通常如果想要编程助手更好的工作、输出更高质量的代码，我们需要在项目中为其提供 instructions（指令 - 系统提示词）文件。比如 &lt;code&gt;.cursor/rules&lt;/code&gt;、&lt;code&gt;.clinerules&lt;/code&gt;、&lt;code&gt;.github/copilot-instructions.md&lt;/code&gt;、&lt;code&gt;claude.md&lt;/code&gt;、&lt;code&gt;gemini.md&lt;/code&gt;。这些文件的内容通常类似，但各自的文件名和位置不同。即使类似 Cline、Roo Code、Kilo Code 这类同出一脉的编程助手，他们的目录名也各不相同。更不同说不同的编程助手了。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;通常我的做法是使用软连接。首先创建一个统一的 instructions 文件，再通过软连接将 &lt;code&gt;.clinerules&lt;/code&gt; 和 &lt;code&gt;.cursor/rules&lt;/code&gt;、&lt;code&gt;.github/copilot-instructions.md&lt;/code&gt; 都链接到同一个文件。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;通常我的做法是使用软连接。首先创建一个统一的 instructions 文件，再通过软连接将 &lt;code&gt;.clinerules&lt;/code&gt; 和 &lt;code&gt;.cursor/rules&lt;/code&gt;、&lt;code&gt;.github/copilot-instructions.md&lt;/code&gt; 都链接到同一个文件。&lt;/p&gt;
 &lt;p&gt;你也可以使用 &lt;a href="https://github.com/intellectronica/ruler"&gt;intellectronica/ruler&lt;/a&gt;，ruler 可以将同一份 instructions 文件 &lt;code&gt;.ruler/&lt;/code&gt; 分发给多个编程助手，并更新 .gitignore 文件。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;久而久之，你将会收获一个混乱的项目目录（再加上 MCP 服务器的管理文件），即使用上软链接或者 ruler（只是降低了维护成本）。&lt;/p&gt;</description></item></channel></rss>
+&lt;/blockquote&gt;&lt;p&gt;久而久之，你将会收获一个混乱的项目目录（再加上 MCP 服务器的管理文件），即使用上软链接或者 ruler（只是降低了维护成本）。&lt;/p&gt;</description></item></channel></rss>

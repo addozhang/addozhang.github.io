@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Java on 乱世浮生</title><link>https://atbug.com/tags/java/</link><description>Recent content in Java on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 05 Jun 2026 10:48:21 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/java/index.xml" rel="self" type="application/rss+xml"/><item><title>Spring Boot 2 升 3：两条命令搞定 95%，AI 收尾</title><link>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</link><pubDate>Sun, 01 Mar 2026 08:33:41 +0800</pubDate><guid>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</guid><description>&lt;blockquote&gt;
-&lt;p&gt;一年多前，我在另一个迁移项目里尝试过 OpenRewrite，做了可行性验证，最终评估下来方案不合适，那个项目转而采用了 AI 的方式。顺着那次探索写了个系列，然后就搁置了。最近真正的迁移计划提上日程，翻出来一看——当时踩过的坑、记下来的东西，全都用上了。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Java on 乱世浮生</title><link>https://atbug.com/tags/java/</link><description>Recent content in Java on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 05 Jun 2026 10:48:21 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/java/index.xml" rel="self" type="application/rss+xml"/><item><title>Spring Boot 2 升 3：两条命令搞定 95%，AI 收尾</title><link>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</link><pubDate>Sun, 01 Mar 2026 08:33:41 +0800</pubDate><guid>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</guid><description>&lt;blockquote&gt;&lt;p&gt;一年多前，我在另一个迁移项目里尝试过 OpenRewrite，做了可行性验证，最终评估下来方案不合适，那个项目转而采用了 AI 的方式。顺着那次探索写了个系列，然后就搁置了。最近真正的迁移计划提上日程，翻出来一看——当时踩过的坑、记下来的东西，全都用上了。&lt;/p&gt;
 &lt;p&gt;任何学习和痛苦都不会白费，只是兑现的时间不一定。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="为什么迁移这么痛"&gt;为什么迁移这么痛&lt;/h2&gt;
+&lt;/blockquote&gt;&lt;h2 id="为什么迁移这么痛"&gt;为什么迁移这么痛&lt;/h2&gt;
 &lt;p&gt;Spring Boot 2 的 EOL 早已过去，但很多团队的升级计划还停在 Jira 的某个角落吃灰。不是不想升，是真的怕。&lt;/p&gt;
 &lt;p&gt;怕什么？怕的不是技术本身，而是规模。&lt;code&gt;javax.*&lt;/code&gt; 全部变成 &lt;code&gt;jakarta.*&lt;/code&gt;，Spring Security 配置 API 重写，WebMVC 和异步配置的适配器类被移除，JUnit 4 注解也换了一套。任何一个变化单独处理都不难，但加在一起，乘以整个代码库的文件数量，就成了一个让人望而却步的工程量——而且还是那种高度重复、极易出错、回归验证代价极高的工作。&lt;/p&gt;
 &lt;p&gt;这类变更有一个共同特征：&lt;strong&gt;规则清晰，但执行枯燥，且不能出错&lt;/strong&gt;。每一处 &lt;code&gt;javax.persistence.Entity&lt;/code&gt; 都应该改成 &lt;code&gt;jakarta.persistence.Entity&lt;/code&gt;，没有例外。这种工作本质上不需要人来做判断，它需要的是一种可以精确、批量、可审计地修改代码的机制。&lt;/p&gt;
@@ -57,25 +55,21 @@
 &lt;p&gt;可以用任何语言（Java、Go、JavaScript）或任何框架（Spring Boot、Quarkus）实现业务逻辑，但是围绕业务逻辑，应实现以下关注点：&lt;/p&gt;</description></item><item><title>Quarkus：谁说 Java 不能用来跑 Serverless？</title><link>https://atbug.com/quarkus-enable-java-running-in-serverless/</link><pubDate>Sat, 24 Apr 2021 09:16:05 +0800</pubDate><guid>https://atbug.com/quarkus-enable-java-running-in-serverless/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/24/whynotjava.png" alt="why-not-java"&gt;&lt;/p&gt;
 &lt;p&gt;想到这个标题的时候，我第一时间想到的就是星爷的《唐伯虎点秋香》的这一幕。&lt;/p&gt;
 &lt;p&gt;当讨论起世界上最好的开发语言是什么的时候，Java 的粉丝们总会遇到这种场景：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;吹：“Java 语法简单，容易上手！”
+&lt;blockquote&gt;&lt;p&gt;吹：“Java 语法简单，容易上手！”
 黑：“Java 启动慢，性能差，耗资源！”
 吹：“Java 有世界上最多的程序员！”
 黑：“Java 启动慢，性能差，耗资源！”
 吹：“Java 生态好！”
 黑：“Java 启动慢，性能差，耗资源！”
 吹：“滚！”&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;今天我们继续说说 Quarkus，应“云”而生的 Java 框架。今天算是第三篇了，没看过的同学可以回顾一下：&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;今天我们继续说说 Quarkus，应“云”而生的 Java 框架。今天算是第三篇了，没看过的同学可以回顾一下：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;Hello, Quarkus&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://mp.weixin.qq.com/s/Dq3hQrXE4XWH-MyjBAGMEw"&gt;应&amp;quot;云&amp;quot;而生的 Java 框架 Quarkus：构建本机可执行文件&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;上一篇的结尾预告：试试 Quarkus 在 ArgoCD 中的应用，看下 Serverless 上的使用体验。不过不想用 ArgoCD 了，因为这 workflow 这种场景实在体现不出 Quarkus 到底有多快。但又想做 Serverless，那就想到了 Knative Serving 了。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/16186233244243.jpg" alt=""&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;今天来看一下 Quarkus 构建出来的本机可执行文件到底比 Spring 应用能快多少，&lt;strong&gt;生态的成熟度不在这里讨论&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
 &lt;p&gt;先上结论， 与只有一个 Controller 的Spring Web 应用做下对比。&lt;/p&gt;
@@ -84,10 +78,8 @@
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/cleanshot-20210417-at-0915282x.png" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
 &lt;h3 id="镜像大小49mb-vs-237-mb"&gt;镜像大小：49MB vs 237 MB&lt;/h3&gt;
 &lt;p&gt;Spring 应用镜像使用 &lt;code&gt;openjdk:11.0-jre-slim&lt;/code&gt; 作为 base 镜像，大小为 220MB。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：Hello, Quarkus</title><link>https://atbug.com/hello-quarkus/</link><pubDate>Mon, 05 Apr 2021 21:08:40 +0800</pubDate><guid>https://atbug.com/hello-quarkus/</guid><description>&lt;p&gt;Wikipedia上有关 Quarkus 的信息还很少，只有一句简单的介绍：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Quarkus 是专为 OpenJDK HotSpot 和 GraalVM 定制的全栈 Kubernetes 原生 Java 应用程序框架。与如 Spring 之类的其他框架相比，它提供了较小的内存占用并缩短了启动时间。它允许结合命令式和非阻塞响应式编程。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;从 Quarkus 的&lt;a href="https://quarkus.io/"&gt;官网&lt;/a&gt;，可以看到其有几个特性：&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Quarkus 是专为 OpenJDK HotSpot 和 GraalVM 定制的全栈 Kubernetes 原生 Java 应用程序框架。与如 Spring 之类的其他框架相比，它提供了较小的内存占用并缩短了启动时间。它允许结合命令式和非阻塞响应式编程。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;从 Quarkus 的&lt;a href="https://quarkus.io/"&gt;官网&lt;/a&gt;，可以看到其有几个特性：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;容器优先&lt;/li&gt;
 &lt;li&gt;统一了命令式和响应式编程&lt;/li&gt;
@@ -106,12 +98,10 @@
 &lt;p&gt;不过实现的方法都大同小异：对&lt;code&gt;HttpClient&lt;/code&gt;进行封装，加上实例的”选择“（这个选择的逻辑就是我们所说的负载均衡）。&lt;/p&gt;
 &lt;p&gt;要学习某个框架的时候，最简单的方案就是：&lt;strong&gt;Running+Debugging&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;跑就是了。&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;debug 不一定是为了 bug&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;debug 不一定是为了 bug&lt;/p&gt;
 &lt;p&gt;debug 出真知&lt;/p&gt;
 &lt;p&gt;Debugging = Learning&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;选用 &lt;a href="https://www.alispit.tel"&gt;Ali Spittel&lt;/a&gt; 的一条推文：&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;选用 &lt;a href="https://www.alispit.tel"&gt;Ali Spittel&lt;/a&gt; 的一条推文：&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/06/09/screenshot-20200609-at-165236.png" alt="screenshot 2020-06-09 at 16.52.36"&gt;&lt;/p&gt;
 &lt;h3 id="以-zuul-路由的线程栈为例"&gt;以 Zuul 路由的线程栈为例&lt;/h3&gt;
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/06/09/screenshot-20200609-at-151421.png" alt="screenshot 2020-06-09 at 15.14.21"&gt;&lt;/p&gt;
@@ -135,13 +125,11 @@
 &lt;p&gt;这次搭建海外机房，围绕时区大家做了一番讨论。不说最终的结果是什么，期间有同事认为 DB 返回的是 UTC 时间。&lt;/p&gt;
 &lt;p&gt;这里简单做个验证，顺便看下时区的问题到底是如何处理。&lt;/p&gt;
 &lt;h2 id="环境"&gt;环境&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;openjdk version &amp;ldquo;1.8.0_242&amp;rdquo;
+&lt;blockquote&gt;&lt;p&gt;openjdk version &amp;ldquo;1.8.0_242&amp;rdquo;
 mysql-connector-java &amp;ldquo;8.0.20&amp;rdquo;
 mysql &amp;ldquo;5.7&amp;rdquo; 时区 TZ=Europe/London
 本地时区 GMT+8&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;创建个简单的库&lt;code&gt;test&lt;/code&gt;及表&lt;code&gt;user&lt;/code&gt;， 表结构如下：&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;创建个简单的库&lt;code&gt;test&lt;/code&gt;及表&lt;code&gt;user&lt;/code&gt;， 表结构如下：&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sql" data-lang="sql"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;CREATE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;TABLE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="k"&gt;user&lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;varchar&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;50&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;NOT&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;NULL&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="n"&gt;birth_date&lt;/span&gt;&lt;span class="o"&gt;`&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;timestamp&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;NULL&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;DEFAULT&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;CURRENT_TIMESTAMP&lt;/span&gt;&lt;span class="w"&gt;
@@ -151,11 +139,9 @@ mysql &amp;ldquo;5.7&amp;rdquo; 时区 TZ=Europe/London
 &lt;p&gt;开发时的步骤也比较繁琐: &lt;code&gt;docker build&lt;/code&gt;, &lt;code&gt;docker push&lt;/code&gt;, &lt;code&gt;kubectl apple&lt;/code&gt;, &lt;code&gt;kubectl delete pod&lt;/code&gt;. 对于一个Java应用来说还多了一步编译. 操作一次还ok, 但是一天十几次总会有想吐的感觉. 这些步骤能否简化成一个命令, 甚至修改了代码自动就完成上面一系列的操作?&lt;/p&gt;
 &lt;p&gt;实现这些我们需要几个工具: &lt;a href="https://github.com/dekorateio/dekorate"&gt;dekorate&lt;/a&gt;, &lt;a href="https://github.com/GoogleContainerTools/jib"&gt;Jib&lt;/a&gt;, &lt;a href="https://github.com/GoogleContainerTools/skaffold"&gt;Skaffold&lt;/a&gt;. 其中Jib也在上一篇文章&lt;a href="https://atbug.com/build-docker-or-oci-image-with-jib-for-java/"&gt;使用Jib为Java应用构建镜像&lt;/a&gt;中介绍过.&lt;/p&gt;
 &lt;h2 id="dekorate"&gt;dekorate&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Dekorate is a collection of Java compile-time generators and decorators for Kubernetes/OpenShift manifests.
+&lt;blockquote&gt;&lt;p&gt;Dekorate is a collection of Java compile-time generators and decorators for Kubernetes/OpenShift manifests.
 Dekorate是Java编译时生成和装饰Kubernetes/OpenShift的manifests的工具&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h3 id="快速开始"&gt;快速开始&lt;/h3&gt;
+&lt;/blockquote&gt;&lt;h3 id="快速开始"&gt;快速开始&lt;/h3&gt;
 &lt;h4 id="1-通过使用spring-initializer生成一个项目spring-boot-222-并加入依赖"&gt;1. 通过使用&lt;a href="https://start.spring.io"&gt;Spring Initializer&lt;/a&gt;生成一个项目(Spring Boot 2.2.2), 并加入依赖:&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-xml" data-lang="xml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;&amp;lt;dependency&amp;gt;&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;lt;groupId&amp;gt;&lt;/span&gt;io.dekorate&lt;span class="nt"&gt;&amp;lt;/groupId&amp;gt;&lt;/span&gt;
@@ -393,5 +379,4 @@ Dekorate是Java编译时生成和装饰Kubernetes/OpenShift的manifests的工具
 &lt;/ul&gt;</description></item><item><title>ConfigurationProperties到底需不需要getter</title><link>https://atbug.com/configurationproperties-requires-getter-or-not/</link><pubDate>Wed, 07 Feb 2018 15:53:21 +0000</pubDate><guid>https://atbug.com/configurationproperties-requires-getter-or-not/</guid><description>&lt;p&gt;为什么要讨论这个问题, 工作中一个同事写的类使用了&lt;code&gt;ConfigurationProperties&lt;/code&gt;, 只提供了标准的setter方法. 属性的访问, 提供了定制的方法. 可以参考&lt;code&gt;EurekaClientConfigBean&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;他使用的是spring boot 2.0.0.M5版本, 可以正常获取配置文件中的属性值, 但是在1.5.8.RELEASE获取不到.&lt;/p&gt;
 &lt;p&gt;看下文档和源码:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Annotation for externalized configuration. Add this to a class definition or a @Bean method in a @Configuration class if you want to bind and validate some external Properties (e.g. from a .properties file).&lt;/p&gt;</description></item></channel></rss>
+&lt;blockquote&gt;&lt;p&gt;Annotation for externalized configuration. Add this to a class definition or a @Bean method in a @Configuration class if you want to bind and validate some external Properties (e.g. from a .properties file).&lt;/p&gt;</description></item></channel></rss>

@@ -10,11 +10,9 @@
 &lt;li&gt;在云端由框架拆分成微服务，并于云供应商集成&lt;/li&gt;
 &lt;li&gt;单体方式开发，微服务方式部署&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;体验了一圈下来，给我的感觉有点类似 Notion、Obsidian 这类笔记软件。传统的笔记软件只能引用其他的笔记，而这类笔记可以细粒度到 heading 内容。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;体验了一圈下来，给我的感觉有点类似 Notion、Obsidian 这类笔记软件。传统的笔记软件只能引用其他的笔记，而这类笔记可以细粒度到 heading 内容。&lt;/p&gt;
 &lt;p&gt;放到微服务下就是管理的维度不在是服务本身，而且更小的接口，并且对某些接口进行扩展，即使所有接口都位于同一个二进制文件中。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
+&lt;/blockquote&gt;&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;&lt;strong&gt;架构的演进，总是在解决问题的过程中引入新的问题，然后再解决问题，循环往复。&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id="从单体到微服务"&gt;从单体到微服务&lt;/h3&gt;
 &lt;p&gt;软件架构从单体演进到微服务架构已经十多年了，尤其是近几年云原生风生水起，微服务架构已有深入人心的架势。&lt;/p&gt;

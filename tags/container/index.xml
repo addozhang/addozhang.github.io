@@ -131,10 +131,8 @@
 &lt;/ul&gt;
 &lt;h2 id="distroless-镜像"&gt;Distroless 镜像&lt;/h2&gt;
 &lt;p&gt;Distroless 容器，顾名思义使用 &lt;a href="https://github.com/GoogleContainerTools/distroless"&gt;Distroless 镜像&lt;/a&gt;作为基础镜像运行的容器。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&amp;ldquo;Distroless&amp;rdquo; 镜像只包含了你的应用程序以及其运行时所需要的依赖。不包含你能在标准 Linxu 发行版里的可以找到的包管理器、shells 或者其他程序。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;a href="https://github.com/GoogleContainerTools/distroless"&gt;GoogleContainerTools/distroless&lt;/a&gt; 针对不同语言提供了 distroless 镜像：&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;&amp;ldquo;Distroless&amp;rdquo; 镜像只包含了你的应用程序以及其运行时所需要的依赖。不包含你能在标准 Linxu 发行版里的可以找到的包管理器、shells 或者其他程序。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;a href="https://github.com/GoogleContainerTools/distroless"&gt;GoogleContainerTools/distroless&lt;/a&gt; 针对不同语言提供了 distroless 镜像：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://github.com/GoogleContainerTools/distroless/blob/main/base/README.md"&gt;gcr.io/distroless/static-debian11&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://github.com/GoogleContainerTools/distroless/blob/main/base/README.md"&gt;gcr.io/distroless/base-debian11&lt;/a&gt;&lt;/li&gt;
@@ -175,14 +173,11 @@
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;image 的名字&lt;a href="https://docs.gitlab.com/ee/user/packages/container_registry/#image-naming-convention"&gt;最多有三层&lt;/a&gt;，即 &lt;code&gt;registry.example.com/[namespace]&lt;/code&gt; 之后的内容最多有 3 层。比如下面的 image 名字 &lt;code&gt;myproject/my/image&lt;/code&gt;&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;registry.example.com/mynamespace/myproject/my/image:rc1
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;其次 image 名字的第一层必须是镜像名，如上面的 &lt;code&gt;myproject&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>Rego 不好用？用 Pipy 实现 OPA</title><link>https://atbug.com/pipy-implement-kubernetes-admission-control/</link><pubDate>Tue, 13 Jul 2021 08:44:56 +0800</pubDate><guid>https://atbug.com/pipy-implement-kubernetes-admission-control/</guid><description>&lt;p&gt;还不知道 Pipy 是什么的同学可以看下 &lt;a href="https://github.com/flomesh-io/pipy"&gt;GitHub&lt;/a&gt; 。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;
 &lt;p&gt;Pipy 内置了自研的 pjs 作为脚本扩展，使得Pipy 可以用 JS 脚本根据特定需求快速定制逻辑与功能。&lt;/p&gt;
 &lt;p&gt;Pipy 采用了模块化、链式的处理架构，用顺序执行的模块来对网络数据块进行处理。这种简单的架构使得 Pipy 底层简单可靠，同时具备了动态编排流量的能力，兼顾了简单和灵活。通过使用 REUSE_PORT 的机制（主流 Linux 和 BSD 版本都支持该功能），Pipy 可以以多进程模式运行，使得 Pipy 不仅适用于 Sidecar 模式，也适用于大规模的流量处理场景。 在实践中，Pipy 独立部署的时候用作“软负载”，可以在低延迟的情况下，实现媲美硬件的负载均衡吞吐能力，同时具有灵活的扩展性。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/16186233244243.jpg" alt=""&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;今天来看一下 Quarkus 构建出来的本机可执行文件到底比 Spring 应用能快多少，&lt;strong&gt;生态的成熟度不在这里讨论&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
 &lt;p&gt;先上结论， 与只有一个 Controller 的Spring Web 应用做下对比。&lt;/p&gt;

@@ -8,10 +8,8 @@
 &lt;p&gt;先记住一件事就够了——&lt;strong&gt;哲学家反复在做的，是把我们天天在用、却从没认真定义过的词，拿出来问一句“它到底是什么”。&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;问题是，哲学问到这儿就停了。它擅长把问题问深，但答案往往停在一句洞见、一段思辨里，没法变成一份别人能直接拿去用的东西。（忍不住吐槽：只可意会不可言传，哲学挖坑最多吧）&lt;/p&gt;
 &lt;p&gt;直到计算机出现，这件事才变得不得不做。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;说明一下边界：这篇文章不打算讲本体论哲学史，也不评判谁对谁错。我们关心的是另一件事——本体论作为一种&lt;strong&gt;思维方式&lt;/strong&gt;，怎么帮我们把一个领域里“大家都懂、但没人说清”的东西写下来，变成机器也能处理的东西。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="写给机器的世界说明书"&gt;写给机器的世界说明书&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;说明一下边界：这篇文章不打算讲本体论哲学史，也不评判谁对谁错。我们关心的是另一件事——本体论作为一种&lt;strong&gt;思维方式&lt;/strong&gt;，怎么帮我们把一个领域里“大家都懂、但没人说清”的东西写下来，变成机器也能处理的东西。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="写给机器的世界说明书"&gt;写给机器的世界说明书&lt;/h2&gt;
 &lt;p&gt;哲学停在了“追问”，计算机把这件事变成了“必须交作业”。&lt;/p&gt;
 &lt;p&gt;1993 年，Tom Gruber 给了本体一个在计算机领域流传最广的定义：&lt;strong&gt;本体是「概念化的显式规范说明」&lt;/strong&gt;（an explicit specification of a conceptualization）。这句话每个词都值得拆开看：&lt;/p&gt;
 &lt;ul&gt;

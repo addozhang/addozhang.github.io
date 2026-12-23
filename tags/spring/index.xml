@@ -18,12 +18,10 @@
 &lt;p&gt;不过实现的方法都大同小异：对&lt;code&gt;HttpClient&lt;/code&gt;进行封装，加上实例的”选择“（这个选择的逻辑就是我们所说的负载均衡）。&lt;/p&gt;
 &lt;p&gt;要学习某个框架的时候，最简单的方案就是：&lt;strong&gt;Running+Debugging&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;跑就是了。&lt;/strong&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;debug 不一定是为了 bug&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;debug 不一定是为了 bug&lt;/p&gt;
 &lt;p&gt;debug 出真知&lt;/p&gt;
 &lt;p&gt;Debugging = Learning&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;选用 &lt;a href="https://www.alispit.tel"&gt;Ali Spittel&lt;/a&gt; 的一条推文：&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;选用 &lt;a href="https://www.alispit.tel"&gt;Ali Spittel&lt;/a&gt; 的一条推文：&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/06/09/screenshot-20200609-at-165236.png" alt="screenshot 2020-06-09 at 16.52.36"&gt;&lt;/p&gt;
 &lt;h3 id="以-zuul-路由的线程栈为例"&gt;以 Zuul 路由的线程栈为例&lt;/h3&gt;
 &lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2020/06/09/screenshot-20200609-at-151421.png" alt="screenshot 2020-06-09 at 15.14.21"&gt;&lt;/p&gt;
@@ -45,12 +43,10 @@
 &lt;p&gt;这是真实发生在生产环境的 case，实例启动后正常运行，而在注册中心的状态一直保持&lt;code&gt;STARTING&lt;/code&gt;，而本地的状态为&lt;code&gt;UP&lt;/code&gt;。导致服务的消费方无法发现可用实例。&lt;/p&gt;
 &lt;p&gt;这种情况的出现概率非常低，运行一年多未发现两个实例同时出现问题的情况，因此多实例运行可以避免。文末有问题的解决方案，不想花时间看分析过程可直接跳到最后。&lt;/p&gt;
 &lt;p&gt;环境说明：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;eureka-client: 1.7.2
+&lt;blockquote&gt;&lt;p&gt;eureka-client: 1.7.2
 spring-boot: 1.5.12.RELEASE
 spring-cloud: Edgware.SR3&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="问题重现"&gt;问题重现&lt;/h2&gt;
+&lt;/blockquote&gt;&lt;h2 id="问题重现"&gt;问题重现&lt;/h2&gt;
 &lt;p&gt;借助&lt;code&gt;Btrace&lt;/code&gt;重现, &lt;code&gt;java -noverify -cp .:btrace-boot.jar -javaagent:btrace-agent.jar=script=&amp;lt;pre-compiled-btrace-script&amp;gt; &amp;lt;MainClass&amp;gt; &amp;lt;AppArguments&amp;gt;&lt;/code&gt;&lt;/p&gt;
 &lt;h3 id="思路"&gt;思路&lt;/h3&gt;
 &lt;p&gt;主线程更新实例本地状态(STARTING-&amp;gt;UP)前, 等待心跳线程完成第一次心跳并尝试注册实例, 获取到当前的状态&lt;code&gt;STARTING&lt;/code&gt;. 主线程更新状态后触发&lt;/p&gt;
@@ -402,8 +398,7 @@ Zuul server的路由都通过&lt;code&gt;ZuulProperties&lt;/code&gt;进行配置
 &lt;/ul&gt;</description></item><item><title>ConfigurationProperties到底需不需要getter</title><link>https://atbug.com/configurationproperties-requires-getter-or-not/</link><pubDate>Wed, 07 Feb 2018 15:53:21 +0000</pubDate><guid>https://atbug.com/configurationproperties-requires-getter-or-not/</guid><description>&lt;p&gt;为什么要讨论这个问题, 工作中一个同事写的类使用了&lt;code&gt;ConfigurationProperties&lt;/code&gt;, 只提供了标准的setter方法. 属性的访问, 提供了定制的方法. 可以参考&lt;code&gt;EurekaClientConfigBean&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;他使用的是spring boot 2.0.0.M5版本, 可以正常获取配置文件中的属性值, 但是在1.5.8.RELEASE获取不到.&lt;/p&gt;
 &lt;p&gt;看下文档和源码:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Annotation for externalized configuration. Add this to a class definition or a @Bean method in a @Configuration class if you want to bind and validate some external Properties (e.g. from a .properties file).&lt;/p&gt;</description></item><item><title>SpringBoot源码 - 启动</title><link>https://atbug.com/glance-over-spring-boot-source/</link><pubDate>Fri, 08 Dec 2017 17:48:43 +0000</pubDate><guid>https://atbug.com/glance-over-spring-boot-source/</guid><description>&lt;p&gt;SpringBoot Application启动部分的源码阅读.&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Annotation for externalized configuration. Add this to a class definition or a @Bean method in a @Configuration class if you want to bind and validate some external Properties (e.g. from a .properties file).&lt;/p&gt;</description></item><item><title>SpringBoot源码 - 启动</title><link>https://atbug.com/glance-over-spring-boot-source/</link><pubDate>Fri, 08 Dec 2017 17:48:43 +0000</pubDate><guid>https://atbug.com/glance-over-spring-boot-source/</guid><description>&lt;p&gt;SpringBoot Application启动部分的源码阅读.&lt;/p&gt;
 &lt;h2 id="springapplication"&gt;SpringApplication&lt;/h2&gt;
 &lt;p&gt;常用的&lt;code&gt;SpringApplication.run(Class, Args)&lt;/code&gt;启动Spring应用, 创建或者更新&lt;code&gt;ApplicationContext&lt;/code&gt;&lt;/p&gt;
 &lt;h3 id="静态方法run"&gt;静态方法run&lt;/h3&gt;

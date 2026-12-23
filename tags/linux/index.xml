@@ -90,11 +90,9 @@ fopen() failed: &amp;#39;Permission denied&amp;#39;, path: &amp;#39;/imjournal.s
 &lt;li&gt;卷组（Volume）：虚拟机磁盘在Host上的表现形式。
 上边的五部分，我们必须使用的是前三个，因为很多时候根据业务规则或应用的灵活性并没有使用卷组（其实就是有了编制的虚拟磁盘文件），也就没有必要使用存储池。&lt;/li&gt;
 &lt;/ul&gt;</description></item><item><title>Centos 编译安装 Redis</title><link>https://atbug.com/install-redis-on-centos/</link><pubDate>Fri, 07 Apr 2017 16:48:46 +0000</pubDate><guid>https://atbug.com/install-redis-on-centos/</guid><description>&lt;h4 id="版本"&gt;版本&lt;/h4&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Centos7&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Centos7&lt;/p&gt;
 &lt;p&gt;Redis3.2.8&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h4 id="编译安装"&gt;编译安装&lt;/h4&gt;
+&lt;/blockquote&gt;&lt;h4 id="编译安装"&gt;编译安装&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget http://download.redis.io/releases/redis-3.2.8.tar.gz
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar -zxvf redis-3.2.8.tar.gz
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; redis-3.2.8
@@ -114,28 +112,19 @@ fopen() failed: &amp;#39;Permission denied&amp;#39;, path: &amp;#39;/imjournal.s
 &lt;p&gt;Centos7&lt;/p&gt;
 &lt;p&gt;Postgresql9.2&lt;/p&gt;
 &lt;h4 id="enable-ssh"&gt;Enable ssh&lt;/h4&gt;
-&lt;blockquote&gt;
-&lt;p&gt;service sshd start&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h4 id="open-firewall-for-22"&gt;Open firewall for 22&lt;/h4&gt;
-&lt;blockquote&gt;
-&lt;p&gt;firewall-cmd —state&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;service sshd start&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h4 id="open-firewall-for-22"&gt;Open firewall for 22&lt;/h4&gt;
+&lt;blockquote&gt;&lt;p&gt;firewall-cmd —state&lt;/p&gt;
 &lt;p&gt;firewall-cmd —list-all&lt;/p&gt;
 &lt;p&gt;firewall-cmd —permanent —zone=public —add-port=22/tcp&lt;/p&gt;
 &lt;p&gt;firewall-cmd —reload&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h4 id="install-postgresql"&gt;Install Postgresql&lt;/h4&gt;
-&lt;blockquote&gt;
-&lt;p&gt;yum install postgres&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h4 id="install-postgresql"&gt;Install Postgresql&lt;/h4&gt;
+&lt;blockquote&gt;&lt;p&gt;yum install postgres&lt;/p&gt;
 &lt;p&gt;su postgres&lt;/p&gt;
 &lt;p&gt;postgres —version&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;默认会创建postgres:postgres用户和组&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;默认会创建postgres:postgres用户和组&lt;/p&gt;
 &lt;h4 id="切换用户"&gt;切换用户&lt;/h4&gt;
-&lt;blockquote&gt;
-&lt;p&gt;su - postgres&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h4 id="初始化数据库"&gt;初始化数据库&lt;/h4&gt;
+&lt;blockquote&gt;&lt;p&gt;su - postgres&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h4 id="初始化数据库"&gt;初始化数据库&lt;/h4&gt;
 &lt;p&gt;通过指定数据文件目录初始化db&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;initdb -D /var/lib/pgsql/data&lt;/p&gt;</description></item></channel></rss>
+&lt;blockquote&gt;&lt;p&gt;initdb -D /var/lib/pgsql/data&lt;/p&gt;</description></item></channel></rss>

@@ -37,10 +37,8 @@
 &lt;hr&gt;
 &lt;p&gt;Tekton 是 Google 开源的 Kubernetes 原生CI/CD 系统, 功能强大扩展性强. 前身是 Knavite 里的 build-pipeline 项目, 后期孵化成&lt;a href="https://github.com/tektoncd/pipeline"&gt;独立的项目&lt;/a&gt;. 并成为 &lt;a href="https://cd.foundation/projects/"&gt;CDF&lt;/a&gt; 下的四个项目之一, 其他三个分别是 Jenkins, Jenkins X, Spinnaker.&lt;/p&gt;
 &lt;p&gt;为什么说 Tekton 是 Kubernetes 原生的, 以内其基于 Kubernetes 的 CRD 定义了 Pipeline 流水线.&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：构建本机可执行文件</title><link>https://atbug.com/quarkus-build-native-executable-file/</link><pubDate>Sat, 17 Apr 2021 09:08:40 +0800</pubDate><guid>https://atbug.com/quarkus-build-native-executable-file/</guid><description>&lt;p&gt;&lt;img src="https://atbug.oss-cn-hangzhou.aliyuncs.com/2021/04/17/16186233244243.jpg" alt=""&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;电影《功夫》中，火云邪神有句话：“天下武功无坚不摧，唯快不破。”&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;在 &lt;a href="https://mp.weixin.qq.com/s/YcEqFm3oxlsEvJ3ckRbQyA"&gt;上一篇文章&lt;/a&gt; 中，我们写了第一个 Quarkus 应用，并尝试着构建了 &lt;code&gt;legacy-jar&lt;/code&gt; 和 &lt;code&gt;fast-jar&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;今天来看一下 Quarkus 构建出来的本机可执行文件到底比 Spring 应用能快多少，&lt;strong&gt;生态的成熟度不在这里讨论&lt;/strong&gt;。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
 &lt;p&gt;先上结论， 与只有一个 Controller 的Spring Web 应用做下对比。&lt;/p&gt;

@@ -34,11 +34,9 @@
 &lt;p&gt;&lt;a href="https://grafana.com/oss/loki/"&gt;Loki&lt;/a&gt; 是 &lt;a href="https://grafana.com"&gt;Grafana Labs&lt;/a&gt; 开发的一个水平可扩展、高可用性、多租户的日志聚合系统，专为效率和易用性而设计。与传统的日志聚合系统不同，Loki 主要索引日志内容的元数据而不是内容本身，这使得它既轻量又高效。Loki 采用了与 &lt;a href="https://prometheus.io"&gt;Prometheus&lt;/a&gt; 类似的标签系统，使得日志查询更加灵活和强大。常用于存储和查询大量日志数据，特别是与 Grafana 结合使用时，提供了强大的日志可视化和分析能力。&lt;/p&gt;
 &lt;h2 id="演示"&gt;演示&lt;/h2&gt;
 &lt;p&gt;在本演示中将使用 Java 应用进行日志闭环操作的演示，在 &lt;a href="https://opentelemetry.io/docs/concepts/signals/logs/#language-support"&gt;Otel Log 支持的语言&lt;/a&gt; 中，Java 是的最全面的语言之一。&lt;/p&gt;</description></item><item><title>探索服务网格与 OpenTelemetry 的协同之分布式跟踪</title><link>https://atbug.com/integrate-service-mesh-with-opentelemetry-for-distributed-tracing/</link><pubDate>Fri, 08 Dec 2023 07:15:43 +0800</pubDate><guid>https://atbug.com/integrate-service-mesh-with-opentelemetry-for-distributed-tracing/</guid><description>&lt;p&gt;在上一篇文章中，介绍了 &lt;a href="https://atbug.com/non-intrusive-inject-otel-auto-instrumentation-in-k8s/"&gt;如何在 k8s 中无侵入安装 Otel 探针&lt;/a&gt; 并实现了无侵入（某些语言还无法实现，比如 Go 的 eBPF 对内核的苛刻要求）的分布式跟踪。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这篇文章发出后有读者评论 javaagent 的“无侵入”一说，这里有必要解释下。“无侵入”主要指的是不需要修改应用程序的业务逻辑代码就能实现的功能，对应用程序&lt;strong&gt;透明&lt;/strong&gt;无感知，让开发者专注于业务开发；同时由于无需修改应用程序代码，更&lt;strong&gt;易于集成&lt;/strong&gt;；同时还&lt;strong&gt;维护简单&lt;/strong&gt;，在多种语言、框架间保证功能的&lt;strong&gt;一致性&lt;/strong&gt;。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;这篇文章发出后有读者评论 javaagent 的“无侵入”一说，这里有必要解释下。“无侵入”主要指的是不需要修改应用程序的业务逻辑代码就能实现的功能，对应用程序&lt;strong&gt;透明&lt;/strong&gt;无感知，让开发者专注于业务开发；同时由于无需修改应用程序代码，更&lt;strong&gt;易于集成&lt;/strong&gt;；同时还&lt;strong&gt;维护简单&lt;/strong&gt;，在多种语言、框架间保证功能的&lt;strong&gt;一致性&lt;/strong&gt;。&lt;/p&gt;
 &lt;p&gt;而 Java Agent 在 JVM 启动时加载，它在运行时修改字节码来注入跟踪代码，而不是在应用程序的源代码层面上进行修改。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
+&lt;/blockquote&gt;&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;h3 id="分布式跟踪"&gt;分布式跟踪&lt;/h3&gt;
 &lt;p&gt;分布式跟踪是监控和诊断微服务请求流程的关键技术，也是可观测性的关键组成部分，提供了对微服务架构中复杂交互和性能问题的深入洞察。它通过提供服务间请求链路的清晰视图来管理复杂性，并帮助识别性能瓶颈、优化资源分配、快速定位和解决故障，提高系统的整体可靠性。&lt;/p&gt;
 &lt;h3 id="服务网格的无侵入式分布式跟踪"&gt;服务网格的无侵入式分布式跟踪&lt;/h3&gt;

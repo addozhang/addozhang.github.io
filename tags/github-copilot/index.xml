@@ -3,10 +3,8 @@
 &lt;p&gt;&lt;a href="https://atbug.com/from-slow-two-kinds-of-slow-two-fates/"&gt;之前写过一篇「从前慢：两种慢，两种命运」&lt;/a&gt;，聊的是 GitHub Copilot 在 2026 年 6 月把计费模式从按请求次数改成按 token 实际消耗——单位叫 GitHub AI Credits，模型越贵、跑得越久，花得越多。&lt;/p&gt;
 &lt;p&gt;有人的 credits 一天半就跑完，账单翻倍，「由奢入俭难」。账单焦虑是真实存在的。&lt;/p&gt;
 &lt;p&gt;当然，把用量显示在桌上，盯着它看，焦虑只会更具体。但这不重要——这东西本来就是个玩具。用 &lt;a href="https://www.espressif.com/zh-hans/products/socs/esp8266"&gt;ESP8266&lt;/a&gt; + 1.54 寸 IPS 屏幕，赛博朋克黑底 UI，实时显示 Copilot AI Credits 的月度和今日用量，以及对应的美元金额。放桌上好看，顺带心里有个数。&lt;/p&gt;
-&lt;p&gt;顺带一提，这个项目是 vibe coding 出来的——Go proxy 的开发、固件的编写、甚至固件的烧录，全程由 coding agent 完成，我基本没有手写代码。用 Copilot 写了个监控 Copilot 账单的玩具，credits 花得值不值，见仁见智。&lt;/p&gt;</description></item><item><title>超越 Copilot Chat：用 SDK 打造专属 AI Agent（实战四场景）</title><link>https://atbug.com/github-copilot-sdk-demo-four-scenarios/</link><pubDate>Sun, 29 Mar 2026 07:48:59 +0800</pubDate><guid>https://atbug.com/github-copilot-sdk-demo-four-scenarios/</guid><description>&lt;blockquote&gt;
-&lt;p&gt;前两篇我们从入门到架构，把 GitHub Copilot SDK 拆透了。这篇换个角度——直接上代码，用四个真实场景展示 SDK 能做什么，以及为什么这比 &amp;quot; 直接调 LLM&amp;quot; 更有意思。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="为什么需要-demo"&gt;为什么需要 Demo？&lt;/h2&gt;
+&lt;p&gt;顺带一提，这个项目是 vibe coding 出来的——Go proxy 的开发、固件的编写、甚至固件的烧录，全程由 coding agent 完成，我基本没有手写代码。用 Copilot 写了个监控 Copilot 账单的玩具，credits 花得值不值，见仁见智。&lt;/p&gt;</description></item><item><title>超越 Copilot Chat：用 SDK 打造专属 AI Agent（实战四场景）</title><link>https://atbug.com/github-copilot-sdk-demo-four-scenarios/</link><pubDate>Sun, 29 Mar 2026 07:48:59 +0800</pubDate><guid>https://atbug.com/github-copilot-sdk-demo-four-scenarios/</guid><description>&lt;blockquote&gt;&lt;p&gt;前两篇我们从入门到架构，把 GitHub Copilot SDK 拆透了。这篇换个角度——直接上代码，用四个真实场景展示 SDK 能做什么，以及为什么这比 &amp;quot; 直接调 LLM&amp;quot; 更有意思。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="为什么需要-demo"&gt;为什么需要 Demo？&lt;/h2&gt;
 &lt;p&gt;理论讲了很多：Client/Session 的职责分离、事件驱动模型、39 种事件类型……&lt;/p&gt;
 &lt;p&gt;但真正让你 &lt;em&gt;感受到&lt;/em&gt; SDK 价值的，是看到它在实际场景里怎么运作。&lt;/p&gt;
 &lt;p&gt;这四个场景来自我的 &lt;a href="https://github.com/addozhang/copilot-sdk-demo"&gt;copilot-sdk-demo&lt;/a&gt; 仓库，从简单到复杂，每个场景都聚焦一个核心能力：&lt;/p&gt;

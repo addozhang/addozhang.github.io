@@ -122,8 +122,7 @@
 &lt;/ol&gt;
 &lt;h3 id="如何启用-buildkit"&gt;如何启用 BuildKit&lt;/h3&gt;
 &lt;p&gt;从 Docker Engine v23.0 开始，BuildKit 已经开始作为 Docker 的默认构建引擎来使用。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;可以通过设置环境变量 &lt;code&gt;DOCKER_BUILDKIT= 0&lt;/code&gt; 来禁用。&lt;/p&gt;</description></item><item><title>Docker Hub 限速时代：Spegel 无状态缓存如何实现离线镜像共享</title><link>https://atbug.com/docker-hub-rate-limit-era-spegel-stateless-cache-offline-image-sharing/</link><pubDate>Sun, 02 Mar 2025 08:28:20 +0800</pubDate><guid>https://atbug.com/docker-hub-rate-limit-era-spegel-stateless-cache-offline-image-sharing/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;可以通过设置环境变量 &lt;code&gt;DOCKER_BUILDKIT= 0&lt;/code&gt; 来禁用。&lt;/p&gt;</description></item><item><title>Docker Hub 限速时代：Spegel 无状态缓存如何实现离线镜像共享</title><link>https://atbug.com/docker-hub-rate-limit-era-spegel-stateless-cache-offline-image-sharing/</link><pubDate>Sun, 02 Mar 2025 08:28:20 +0800</pubDate><guid>https://atbug.com/docker-hub-rate-limit-era-spegel-stateless-cache-offline-image-sharing/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://spegel.dev/"&gt;Spegel&lt;/a&gt; 是一个非常有意思的项目，可以帮助我们在 Kubernetes 集群中实现镜像共享，提高镜像拉取的速度，减少对外部镜像仓库的依赖。对于一些离线或者内网环境、带宽优化和成本控制、容灾和高可用等场景，尤其是绕过 Docker Hub 镜像拉取限制方面，Spegel 都是一个不错的选择。&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://docs.docker.com/docker-hub/usage/"&gt;Docker Hub 的限制越来越严&lt;/a&gt;，从今天的 4 月 1 日起，未经身份验证的用户&lt;strong&gt;每小时最多拉取 10 次镜像&lt;/strong&gt;，并且是基于 IP 地址或 IPv6 子网限制，这意味着在一个局域网中多个用户共用一个公网 IP 的情况下，这个限制会更加严格。如果收到 &lt;code&gt;429 Too Many Requests&lt;/code&gt; 响应，说明已经超过了限制，拉取请求被限流。&lt;/p&gt;
@@ -233,10 +232,8 @@
 &lt;p&gt;容器神话 Docker 曾经无比风光，盛极一时。即使这样一个备受瞩目，大获风投的热捧的独角兽也未能免俗，并付出了不小的代价。&lt;/p&gt;
 &lt;p&gt;今天这篇文章讲述了 Docker 这家公司从诞生到巅峰到没落，这一路上所做的抉择，并最终做了开源与商业的分离，再一次从开源踏上找寻商业化之路。这些都是值得我们参考和思考的，不管是已经开源或者准备从事开源的。&lt;/p&gt;
 &lt;h2 id="这篇文章翻译自how-docker-broke-in-half"&gt;这篇文章翻译自&lt;a href="https://www.infoworld.com/article/3632142/how-docker-broke-in-half.html"&gt;How Docker broke in half&lt;/a&gt;&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这家改变游戏规则的容器公司是其昔日的外衣。作为云时代最热门的企业技术业务之一的它到底发生了什么？&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;a href="https://www.infoworld.com/article/3204171/what-is-docker-the-spark-for-the-container-revolution.html"&gt;Docker 并没有发明容器&lt;/a&gt;——将计算机代码打包成紧凑单元的方法，可以轻松地从笔记本电脑移植到服务器——但它确实通过创建一套通用的开源工具和可重用的镜像使其成为主流，这使所有开发人员只需构建一次软件即可在任何地方运行。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;这家改变游戏规则的容器公司是其昔日的外衣。作为云时代最热门的企业技术业务之一的它到底发生了什么？&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;&lt;a href="https://www.infoworld.com/article/3204171/what-is-docker-the-spark-for-the-container-revolution.html"&gt;Docker 并没有发明容器&lt;/a&gt;——将计算机代码打包成紧凑单元的方法，可以轻松地从笔记本电脑移植到服务器——但它确实通过创建一套通用的开源工具和可重用的镜像使其成为主流，这使所有开发人员只需构建一次软件即可在任何地方运行。&lt;/p&gt;
 &lt;p&gt;Docker 使开发人员能够轻松地将他们的代码“容器化”并将其从一个系统移动到另一个系统，迅速将其确立为行业标准，颠覆了在虚拟机 (VM) 上部署应用程序的主要方式，并使 Docker 成为新一代最快被采用的企业技术之一。&lt;/p&gt;
 &lt;p&gt;今天，Docker 仍然活着，但它只是它可能成为的公司的一小部分，从未成功地将这种技术创新转化为可持续的商业模式，最终导致其企业业务于 &lt;a href="https://twitter.com/QuinnyPig/status/1194687851587198977?s=20"&gt;2019 年 11 月出售给 Mirantis&lt;/a&gt;。InfoWorld 采访了十几位前任和现任 Docker 员工、开源贡献者、客户和行业分析师，了解 Docker 如何分崩离析的故事。&lt;/p&gt;
 &lt;h2 id="docker-诞生了"&gt;Docker 诞生了&lt;/h2&gt;

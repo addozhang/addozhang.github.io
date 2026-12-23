@@ -176,10 +176,8 @@
 &lt;h2 id="关键字"&gt;关键字&lt;/h2&gt;
 &lt;h3 id="var"&gt;var&lt;/h3&gt;
 &lt;p&gt;变量使用&lt;code&gt;var&lt;/code&gt;声明, 如果变量不是定义在任何一个函数作用域内, 这个变量就是包级变量.&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Go语言中, 所有变量都被初始化为其&lt;strong&gt;零值&lt;/strong&gt;. 对于数值类型, 其零值是&lt;strong&gt;0&lt;/strong&gt;; 对于字符串类型, 其零值是&lt;strong&gt;空字符串&amp;quot;&amp;quot;&lt;/strong&gt;; 对于布尔类型, 其零值是&lt;strong&gt;false&lt;/strong&gt;. 对于引用类型来说, 底层数据结构会被初始化对应的零值. 但是被生命被起零值的引用类型的变量, 会返回&lt;strong&gt;nil&lt;/strong&gt;作为其值.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h3 id="const"&gt;const&lt;/h3&gt;
+&lt;blockquote&gt;&lt;p&gt;Go语言中, 所有变量都被初始化为其&lt;strong&gt;零值&lt;/strong&gt;. 对于数值类型, 其零值是&lt;strong&gt;0&lt;/strong&gt;; 对于字符串类型, 其零值是&lt;strong&gt;空字符串&amp;quot;&amp;quot;&lt;/strong&gt;; 对于布尔类型, 其零值是&lt;strong&gt;false&lt;/strong&gt;. 对于引用类型来说, 底层数据结构会被初始化对应的零值. 但是被生命被起零值的引用类型的变量, 会返回&lt;strong&gt;nil&lt;/strong&gt;作为其值.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h3 id="const"&gt;const&lt;/h3&gt;
 &lt;p&gt;定义常量&lt;/p&gt;
 &lt;h3 id="interface"&gt;interface&lt;/h3&gt;
 &lt;p&gt;声明接口&lt;/p&gt;
@@ -199,8 +197,7 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;PATH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nv"&gt;$PATH&lt;/span&gt;:&lt;span class="nv"&gt;$GOBIN&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;使用下面的命令安装报错:&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;go get -v github.com/tools/godep&lt;/code&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;github.com/tools/godep (download)
+&lt;blockquote&gt;&lt;p&gt;github.com/tools/godep (download)
 github.com/tools/godep/vendor/github.com/pmezard/go-difflib/difflib
 github.com/tools/godep/vendor/github.com/kr/fs
 github.com/tools/godep/vendor/github.com/kr/text
@@ -208,12 +205,10 @@ github.com/tools/godep/vendor/golang.org/x/tools/go/vcs
 github.com/tools/godep/vendor/github.com/kr/pretty
 github.com/tools/godep
 go install github.com/tools/godep: open /usr/local/go/bin/godep: permission denied&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;默认是安装到&lt;code&gt;$GOBIN&lt;/code&gt;目录下, 权限不够.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;默认是安装到&lt;code&gt;$GOBIN&lt;/code&gt;目录下, 权限不够.&lt;/p&gt;
 &lt;p&gt;使用:&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;sudo go get -v github.com/tools/godep&lt;/code&gt;&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;sudo go get -v github.com/tools/godep
+&lt;blockquote&gt;&lt;p&gt;sudo go get -v github.com/tools/godep
 github.com/tools/godep (download)
 created GOPATH=/Users/addo/go; see &amp;lsquo;go help gopath&amp;rsquo;
 github.com/tools/godep/vendor/github.com/kr/fs

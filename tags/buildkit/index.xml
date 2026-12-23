@@ -10,5 +10,4 @@
 &lt;/ol&gt;
 &lt;h3 id="如何启用-buildkit"&gt;如何启用 BuildKit&lt;/h3&gt;
 &lt;p&gt;从 Docker Engine v23.0 开始，BuildKit 已经开始作为 Docker 的默认构建引擎来使用。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;可以通过设置环境变量 &lt;code&gt;DOCKER_BUILDKIT= 0&lt;/code&gt; 来禁用。&lt;/p&gt;</description></item></channel></rss>
+&lt;blockquote&gt;&lt;p&gt;可以通过设置环境变量 &lt;code&gt;DOCKER_BUILDKIT= 0&lt;/code&gt; 来禁用。&lt;/p&gt;</description></item></channel></rss>

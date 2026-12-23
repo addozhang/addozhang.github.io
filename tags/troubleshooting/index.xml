@@ -2,12 +2,10 @@
 &lt;p&gt;这是真实发生在生产环境的 case，实例启动后正常运行，而在注册中心的状态一直保持&lt;code&gt;STARTING&lt;/code&gt;，而本地的状态为&lt;code&gt;UP&lt;/code&gt;。导致服务的消费方无法发现可用实例。&lt;/p&gt;
 &lt;p&gt;这种情况的出现概率非常低，运行一年多未发现两个实例同时出现问题的情况，因此多实例运行可以避免。文末有问题的解决方案，不想花时间看分析过程可直接跳到最后。&lt;/p&gt;
 &lt;p&gt;环境说明：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;eureka-client: 1.7.2
+&lt;blockquote&gt;&lt;p&gt;eureka-client: 1.7.2
 spring-boot: 1.5.12.RELEASE
 spring-cloud: Edgware.SR3&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="问题重现"&gt;问题重现&lt;/h2&gt;
+&lt;/blockquote&gt;&lt;h2 id="问题重现"&gt;问题重现&lt;/h2&gt;
 &lt;p&gt;借助&lt;code&gt;Btrace&lt;/code&gt;重现, &lt;code&gt;java -noverify -cp .:btrace-boot.jar -javaagent:btrace-agent.jar=script=&amp;lt;pre-compiled-btrace-script&amp;gt; &amp;lt;MainClass&amp;gt; &amp;lt;AppArguments&amp;gt;&lt;/code&gt;&lt;/p&gt;
 &lt;h3 id="思路"&gt;思路&lt;/h3&gt;
 &lt;p&gt;主线程更新实例本地状态(STARTING-&amp;gt;UP)前, 等待心跳线程完成第一次心跳并尝试注册实例, 获取到当前的状态&lt;code&gt;STARTING&lt;/code&gt;. 主线程更新状态后触发&lt;/p&gt;

@@ -58,10 +58,8 @@ fopen() failed: &amp;#39;Permission denied&amp;#39;, path: &amp;#39;/imjournal.s
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="安装openshift-cli"&gt;安装Openshift Cli&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install openshift-cli
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;可以使用openshift cli进行操作. minishift安装完成后会将配置信息写入到主机的用户目录下, &lt;code&gt;$HOME/.kube&lt;/code&gt;目录下除了&lt;code&gt;config&lt;/code&gt;信息, 还有openshift的集群信息及支持的api.&lt;/p&gt;</description></item><item><title>如何在Openshift中使用hostPath</title><link>https://atbug.com/how-to-use-hostpath-in-openshift/</link><pubDate>Wed, 23 Aug 2017 19:29:51 +0000</pubDate><guid>https://atbug.com/how-to-use-hostpath-in-openshift/</guid><description>&lt;p&gt;使用openshift搭建的k8s的api创建Deployment，在启动的时候报下面的错误：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Invalid value: &amp;ldquo;hostPath&amp;rdquo;: hostPath volumes are not allowed to be used]&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;解决方案：&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;Invalid value: &amp;ldquo;hostPath&amp;rdquo;: hostPath volumes are not allowed to be used]&lt;/p&gt;
+&lt;/blockquote&gt;&lt;p&gt;解决方案：&lt;/p&gt;
 &lt;p&gt;一个方案是将user加入&lt;code&gt;privileged&lt;/code&gt; scc中，另一个方案就是：&lt;/p&gt;
 &lt;pre tabindex="0"&gt;&lt;code&gt;oc edit scc restricted
 #添加下面这行

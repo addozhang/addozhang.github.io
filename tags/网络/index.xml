@@ -30,10 +30,8 @@
 &lt;p&gt;当客户端和服务端在完成连接的建立之后，如果可以使用本地地址 + 端口和远端地址 + 端口端口的组合 &lt;strong&gt;指向&lt;/strong&gt; socket，仅需调换本地和远端的地址 + 端口，即可定位到对端的 socket，然后将数据直接写到对端 socket（实际是写入 socket 的接收队列 RXQ，这里不做展开），就可以避开内核网络栈（包括 netfilter/iptables）甚至是 NIC 的处理。&lt;/p&gt;</description></item><item><title>追踪 Kubernetes 中的数据包</title><link>https://atbug.com/tracing-network-packets-in-kubernetes/</link><pubDate>Sat, 18 Mar 2023 02:25:17 +0800</pubDate><guid>https://atbug.com/tracing-network-packets-in-kubernetes/</guid><description>&lt;p&gt;网络和操作系统内核，对我来说是既陌生又满是吸引，希望能够拨开层层迷雾找到背后的真相。&lt;/p&gt;
 &lt;p&gt;在 &lt;a href="https://atbug.com/deep-dive-k8s-network-mode-and-communication/"&gt;上一篇文章&lt;/a&gt; 中我深入探讨了 Kubernetes 网络模型，这次我想更深入一点：了解数据包在 Kubernetes 中的传输，为学习 Kubernetes 的 eBPF 网络加速做准备，加深对网络和操作系统内核的理解。 文中可能有疏漏之处，还望大家赐教。&lt;/p&gt;
 &lt;p&gt;在开始之前，我可以用一句话来总结我的学习成果：数据包的流转其实就是一个网络套接字描述符（Socket File Descriptor，中文有点冗长，以下简称 socket fd）的寻址过程。 它不是简单的指 socket fd 的内存地址，还包括它的网络地址。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;在 Unix 和类 Unix 系统中，一切皆文件，也可以通过文件描述符来操作 socket。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;h2 id="基础知识"&gt;基础知识&lt;/h2&gt;
+&lt;blockquote&gt;&lt;p&gt;在 Unix 和类 Unix 系统中，一切皆文件，也可以通过文件描述符来操作 socket。&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="基础知识"&gt;基础知识&lt;/h2&gt;
 &lt;h3 id="数据包"&gt;数据包&lt;/h3&gt;
 &lt;p&gt;既然要讨论数据包的流转，先看看什么是数据包。&lt;/p&gt;
 &lt;p&gt;网络数据包（network packet），也称为网络数据报（network datagram）或网络帧（Network frame），是通过计算机网络传输的数据单位。拿最常见的 TCP 数据包来看包含如下几个部分：&lt;/p&gt;
@@ -43,8 +41,7 @@
 &lt;li&gt;TCP header：传输层信息，包括源端口和目的端口。&lt;/li&gt;
 &lt;li&gt;数据：一般是第 7 层的数据，比如 HTTP 等。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;这里没有介绍的 checksum 和 FCS 通常是用来检查数据包在传输过程中是否被篡改或者发生了错误。&lt;/p&gt;</description></item><item><title>从 Flannel 学习 Kubernetes overlay 网络</title><link>https://atbug.com/cross-node-traffic-on-flannel-vxlan-network/</link><pubDate>Thu, 15 Dec 2022 07:00:13 +0800</pubDate><guid>https://atbug.com/cross-node-traffic-on-flannel-vxlan-network/</guid><description>&lt;p&gt;这是 Kubernetes 网络学习的第四篇笔记。&lt;/p&gt;
+&lt;blockquote&gt;&lt;p&gt;这里没有介绍的 checksum 和 FCS 通常是用来检查数据包在传输过程中是否被篡改或者发生了错误。&lt;/p&gt;</description></item><item><title>从 Flannel 学习 Kubernetes overlay 网络</title><link>https://atbug.com/cross-node-traffic-on-flannel-vxlan-network/</link><pubDate>Thu, 15 Dec 2022 07:00:13 +0800</pubDate><guid>https://atbug.com/cross-node-traffic-on-flannel-vxlan-network/</guid><description>&lt;p&gt;这是 Kubernetes 网络学习的第四篇笔记。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://atbug.com/deep-dive-k8s-network-mode-and-communication/"&gt;深入探索 Kubernetes 网络模型和网络通信&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://atbug.com/deep-dive-cni-spec/"&gt;认识一下容器网络接口 CNI&lt;/a&gt;&lt;/li&gt;
