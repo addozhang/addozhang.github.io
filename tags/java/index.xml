@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Java on 乱世浮生</title><link>https://atbug.com/tags/java/</link><description>Recent content in Java on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 01 Mar 2026 08:33:41 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/java/index.xml" rel="self" type="application/rss+xml"/><item><title>Spring Boot 2 升 3：两条命令搞定 95%，AI 收尾</title><link>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</link><pubDate>Sun, 01 Mar 2026 08:33:41 +0800</pubDate><guid>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</guid><description>&lt;blockquote&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Java on 乱世浮生</title><link>https://atbug.com/tags/java/</link><description>Recent content in Java on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 05 Jun 2026 10:48:21 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/java/index.xml" rel="self" type="application/rss+xml"/><item><title>Spring Boot 2 升 3：两条命令搞定 95%，AI 收尾</title><link>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</link><pubDate>Sun, 01 Mar 2026 08:33:41 +0800</pubDate><guid>https://atbug.com/openrewrite-recipe-first-spring-boot-2-to-3-migration/</guid><description>&lt;blockquote&gt;
 &lt;p&gt;一年多前，我在另一个迁移项目里尝试过 OpenRewrite，做了可行性验证，最终评估下来方案不合适，那个项目转而采用了 AI 的方式。顺着那次探索写了个系列，然后就搁置了。最近真正的迁移计划提上日程，翻出来一看——当时踩过的坑、记下来的东西，全都用上了。&lt;/p&gt;
 &lt;p&gt;任何学习和痛苦都不会白费，只是兑现的时间不一定。&lt;/p&gt;
 &lt;/blockquote&gt;
@@ -888,8 +888,8 @@ JMHTest.protostuffSerializer thrpt 2 3998265.173 ops/s
 &lt;h3 id="测试方法"&gt;测试方法&lt;/h3&gt;
 &lt;p&gt;使用长度分别为10, 100, 500, 1000, 2500, 5000, 7500, 10,000, and 20,000的key，value长度1000，读写1000次。&lt;/p&gt;
 &lt;h3 id="结果"&gt;结果&lt;/h3&gt;
-&lt;p&gt;&lt;img src="../../media/14896309668401.jpg" alt="写"&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src="../../media/14896309585857.jpg" alt="读"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://atbug.com/media/14896309668401.jpg" alt="写"&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://atbug.com/media/14896309585857.jpg" alt="读"&gt;&lt;/p&gt;
 &lt;p&gt;从结果来看随着长度的增加，读写的耗时都随之增加。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;长度为10：写平均耗时0.053ms，读0.040ms&lt;/li&gt;
@@ -1032,7 +1032,7 @@ JMHTest.protostuffSerializer thrpt 2 3998265.173 ops/s
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;else&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;!&lt;/span&gt;&lt;span class="n"&gt;addWorker&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;command&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kc"&gt;false&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;reject&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;command&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;&lt;span class="w"&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;除去第一个做任务非空检查的if。&lt;/p&gt;</description></item><item><title>Kafka Java生产者模型</title><link>https://atbug.com/kafka-java-producer-model/</link><pubDate>Wed, 04 Jan 2017 16:33:02 +0000</pubDate><guid>https://atbug.com/kafka-java-producer-model/</guid><description>&lt;p&gt;&lt;img src="../../media/14835174309242.jpg" alt=""&gt;&lt;/p&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;除去第一个做任务非空检查的if。&lt;/p&gt;</description></item><item><title>Kafka Java生产者模型</title><link>https://atbug.com/kafka-java-producer-model/</link><pubDate>Wed, 04 Jan 2017 16:33:02 +0000</pubDate><guid>https://atbug.com/kafka-java-producer-model/</guid><description>&lt;p&gt;&lt;img src="https://atbug.com/media/14835174309242.jpg" alt=""&gt;&lt;/p&gt;
 &lt;h3 id="producer初始化"&gt;Producer初始化&lt;/h3&gt;
 &lt;p&gt;初始化KafkaProducer实例，同时通过Config数据初始化MetaData、NetWorkClient、Accumulator和Sender线程。启动Sender线程。&lt;/p&gt;
 &lt;h4 id="metadata信息"&gt;MetaData信息&lt;/h4&gt;
