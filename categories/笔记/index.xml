@@ -1,4 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>笔记 on 乱世浮生</title><link>https://atbug.com/categories/%E7%AC%94%E8%AE%B0/</link><description>Recent content in 笔记 on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Mon, 21 Dec 2026 00:02:37 +0800</lastBuildDate><atom:link href="https://atbug.com/categories/%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>笔记 on 乱世浮生</title><link>https://atbug.com/categories/%E7%AC%94%E8%AE%B0/</link><description>Recent content in 笔记 on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 25 Dec 2026 17:58:00 +0800</lastBuildDate><atom:link href="https://atbug.com/categories/%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml"/><item><title>系统边界这件事，划出来难，守住更难</title><link>https://atbug.com/system-boundaries-hard-to-draw-harder-to-keep/</link><pubDate>Fri, 25 Dec 2026 17:58:00 +0800</pubDate><guid>https://atbug.com/system-boundaries-hard-to-draw-harder-to-keep/</guid><description>&lt;p&gt;最近在工作里做方案，越发觉得建一个系统最费劲的地方，是怎么把边界划出来，把语义切分清楚，再理顺跨边界的关系和数据流转。&lt;/p&gt;
+&lt;p&gt;比这更难的，是把已经划好的边界稳稳守住。不论早年的本体论和 DDD，还是这两年常提的 FDE，绕来绕去碰到的基本都是同一件事。&lt;/p&gt;
+&lt;p&gt;真正让人头疼的往往是存量系统。很多系统跟着组织架构和人员一轮轮调整，早就不知道过了多少手。&lt;/p&gt;
+&lt;p&gt;理想里的模型总是干净的，落到现实里却到处是历史包袱。&lt;/p&gt;
+&lt;p&gt;这时候你去找人确认某个边界到底怎么算，很少能拿到一句准话，听得最多的都是“大概率不会”“应该是这样”“理论上没问题”。&lt;/p&gt;
+&lt;p&gt;大家也未必是故意含糊，很多人手里本来就只剩一点模糊印象。可做方案偏偏需要一个确定的边界才能往下落。拿不到准话，方案就很难写。&lt;/p&gt;
+&lt;p&gt;往稳妥里做，处处都要防着“万一”，束手束脚，只能在理想和现实之间反复妥协。干脆按“大概率”往前推，看起来干净，迟早又会在某个不起眼的角落踩穿边界，跑出意料之外的结果。&lt;/p&gt;
+&lt;p&gt;到了那时候，拍大腿无非两种心情，要么叹口气放弃坚持，要么猛然醒悟原来真有这种例外。&lt;/p&gt;
+&lt;p&gt;就算一开始边界划得够清楚，跨界之后的数据流转也免不了有损耗，上下游对同一件事的口径很难完全对齐。&lt;/p&gt;
+&lt;p&gt;更常见的情况是，原本清晰的边界在交付压力下被一点点凿穿。在我近期的工作里，这种事比比皆是，没有反倒是意外。&lt;/p&gt;
+&lt;p&gt;原因其实挺现实。&lt;/p&gt;
+&lt;p&gt;突破边界的收益立刻就能拿到，今天绕个弯，或者加个临时字段直接连过去，需求就能按时上线。代价却总是滞后的，要等很久以后才会浮出来，到那时人可能都已经换了两茬。&lt;/p&gt;
+&lt;p&gt;划边界是一次性的动作，守边界却要在日常排期和组织摩擦里长期扛着。&lt;/p&gt;
+&lt;p&gt;真赶起进度来，实在太难顶住。就算是最近常被拿来举例的 FDE，冲到现场也多半是在处理眼前的交付问题，很难把存量里已经糊掉的边界真正理干净。&lt;/p&gt;
+&lt;p&gt;写这些其实算不上真的吐槽。&lt;/p&gt;
+&lt;p&gt;这种边界模糊、反复被击穿的状态，更像是大型组织里的系统长到一定规模后特有的样子。&lt;/p&gt;
+&lt;p&gt;想多了之后，作为一个乐观的悲观者，我反而觉得这事压根没有解。就算今天给你一块干干净净的 green field，放进真实的业务和组织里跑上几年，最后一样会被做成 brown field。&lt;/p&gt;
+&lt;p&gt;乐观的地方在于，既然本来就没有什么完美系统或一劳永逸的方案，那就没必要跟自己较劲。在眼下能拿到的条件里，把当前的问题尽可能解决妥当，能守住的那一小段边界尽量守住，也就够了。至于以后会不会长出新的问题，留给以后去处理吧。&lt;/p&gt;
+&lt;p&gt;就像当下，我们工作的很大一部分，本来也是在还以前留下的债。&lt;/p&gt;
+&lt;p&gt;内耗，何必呢。&lt;/p&gt;</description></item><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;把日志、CI/CD、代码、Issue/PR 和文档包成 CLI，要求每步交出可复查证据，故障分析才不靠猜。&lt;/p&gt;
 &lt;h2 id="3r-恢复之后故障分析最先暴露反馈缺口"&gt;3R 恢复之后，故障分析最先暴露反馈缺口&lt;/h2&gt;
 &lt;p&gt;故障分析是个伴随整个职业生涯的事。&lt;/p&gt;
@@ -183,16 +202,4 @@
 &lt;h2 id="引言"&gt;引言&lt;/h2&gt;
 &lt;p&gt;给 Coding Agent 选运行环境时，「容器 vs 微虚拟机」不是选择题，是真问题。&lt;/p&gt;
 &lt;p&gt;Agent 要自己装依赖、跑测试、起 Compose，才算真的在干活。这些事权限不低。常见做法是把宿主机的 Docker socket 挂进容器，等于把整台机器的 Docker 交给它——风险出在共享宿主机内核和宿主机 Docker 上。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.docker.com/products/docker-sandboxes"&gt;Docker Sandboxes&lt;/a&gt; 换了个方案：不共享内核和 Docker，而是给每个任务一个可以删掉的微虚拟机。项目还在你的 Mac 上，宿主机的 Docker 它碰不到。&lt;/p&gt;</description></item><item><title>从前慢：两种慢，两种命运</title><link>https://atbug.com/from-slow-two-kinds-of-slow-two-fates/</link><pubDate>Tue, 02 Jun 2026 19:32:43 +0800</pubDate><guid>https://atbug.com/from-slow-two-kinds-of-slow-two-fates/</guid><description>&lt;h2 id="tldr"&gt;TLDR&lt;/h2&gt;
-&lt;p&gt;AI 消除了工作流里的摩擦，却也悄悄跳过了成长路上的必经之路。GitHub Copilot 改计费只是一个信号：不是所有的慢都该变快。&lt;/p&gt;
-&lt;h2 id="一个计费变更引发的思考"&gt;一个计费变更引发的思考&lt;/h2&gt;
-&lt;p&gt;2026 年 6 月 1 日，GitHub Copilot 改了计费规则。&lt;/p&gt;
-&lt;p&gt;原来按「请求次数」收费，一次快速的问答和一次跑了一个小时的 agentic 任务，算同样的价钱。现在改成按 token 实际消耗计费，单位叫 GitHub AI Credits——模型越贵、跑得越久，花得越多。&lt;/p&gt;
-&lt;p&gt;订阅价格没变，但这两天微信群和技术群里吐槽声不断。&lt;/p&gt;
-&lt;p&gt;有人发现自己平时的用法，在新计费模式下账单会翻好几倍。有人的 credits 一天半就跑完了，只能切回质量差一档的模型继续干活。还有人感叹：「由奢入俭难。」&lt;/p&gt;
-&lt;p&gt;更有意思的是另一种声音：「要学会高效利用。」&lt;/p&gt;
-&lt;p&gt;这句话听起来是个建议，但仔细想想，它本身就是一种新的摩擦——以前用 AI 根本不需要想这件事，现在要专门腾出精力，研究怎么「用得更省」。AI 本来是来消除摩擦的，结果自己又制造了一种新的中间成本。&lt;/p&gt;
-&lt;p&gt;这让我想到一个更大的问题：AI 在重新定价的，到底是什么？&lt;/p&gt;
-&lt;h2 id="第一种慢系统的包袱"&gt;第一种慢——系统的包袱&lt;/h2&gt;
-&lt;p&gt;先说工作流。&lt;/p&gt;
-&lt;p&gt;一个典型的工程工作流，往往不是在单一系统里完成的。需求在 Jira，代码在 GitHub，部署在 Jenkins，监控在 Grafana，文档在 Confluence，通知在飞书。每个系统有自己的 API、自己的数据格式、自己的交互方式。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;&lt;a href="https://www.docker.com/products/docker-sandboxes"&gt;Docker Sandboxes&lt;/a&gt; 换了个方案：不共享内核和 Docker，而是给每个任务一个可以删掉的微虚拟机。项目还在你的 Mac 上，宿主机的 Docker 它碰不到。&lt;/p&gt;</description></item></channel></rss>

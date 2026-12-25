@@ -1,4 +1,23 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>全部文章 on 乱世浮生</title><link>https://atbug.com/posts/</link><description>Recent content in 全部文章 on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><atom:link href="https://atbug.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>全部文章 on 乱世浮生</title><link>https://atbug.com/posts/</link><description>Recent content in 全部文章 on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><atom:link href="https://atbug.com/posts/index.xml" rel="self" type="application/rss+xml"/><item><title>系统边界这件事，划出来难，守住更难</title><link>https://atbug.com/system-boundaries-hard-to-draw-harder-to-keep/</link><pubDate>Fri, 25 Dec 2026 17:58:00 +0800</pubDate><guid>https://atbug.com/system-boundaries-hard-to-draw-harder-to-keep/</guid><description>&lt;p&gt;最近在工作里做方案，越发觉得建一个系统最费劲的地方，是怎么把边界划出来，把语义切分清楚，再理顺跨边界的关系和数据流转。&lt;/p&gt;
+&lt;p&gt;比这更难的，是把已经划好的边界稳稳守住。不论早年的本体论和 DDD，还是这两年常提的 FDE，绕来绕去碰到的基本都是同一件事。&lt;/p&gt;
+&lt;p&gt;真正让人头疼的往往是存量系统。很多系统跟着组织架构和人员一轮轮调整，早就不知道过了多少手。&lt;/p&gt;
+&lt;p&gt;理想里的模型总是干净的，落到现实里却到处是历史包袱。&lt;/p&gt;
+&lt;p&gt;这时候你去找人确认某个边界到底怎么算，很少能拿到一句准话，听得最多的都是“大概率不会”“应该是这样”“理论上没问题”。&lt;/p&gt;
+&lt;p&gt;大家也未必是故意含糊，很多人手里本来就只剩一点模糊印象。可做方案偏偏需要一个确定的边界才能往下落。拿不到准话，方案就很难写。&lt;/p&gt;
+&lt;p&gt;往稳妥里做，处处都要防着“万一”，束手束脚，只能在理想和现实之间反复妥协。干脆按“大概率”往前推，看起来干净，迟早又会在某个不起眼的角落踩穿边界，跑出意料之外的结果。&lt;/p&gt;
+&lt;p&gt;到了那时候，拍大腿无非两种心情，要么叹口气放弃坚持，要么猛然醒悟原来真有这种例外。&lt;/p&gt;
+&lt;p&gt;就算一开始边界划得够清楚，跨界之后的数据流转也免不了有损耗，上下游对同一件事的口径很难完全对齐。&lt;/p&gt;
+&lt;p&gt;更常见的情况是，原本清晰的边界在交付压力下被一点点凿穿。在我近期的工作里，这种事比比皆是，没有反倒是意外。&lt;/p&gt;
+&lt;p&gt;原因其实挺现实。&lt;/p&gt;
+&lt;p&gt;突破边界的收益立刻就能拿到，今天绕个弯，或者加个临时字段直接连过去，需求就能按时上线。代价却总是滞后的，要等很久以后才会浮出来，到那时人可能都已经换了两茬。&lt;/p&gt;
+&lt;p&gt;划边界是一次性的动作，守边界却要在日常排期和组织摩擦里长期扛着。&lt;/p&gt;
+&lt;p&gt;真赶起进度来，实在太难顶住。就算是最近常被拿来举例的 FDE，冲到现场也多半是在处理眼前的交付问题，很难把存量里已经糊掉的边界真正理干净。&lt;/p&gt;
+&lt;p&gt;写这些其实算不上真的吐槽。&lt;/p&gt;
+&lt;p&gt;这种边界模糊、反复被击穿的状态，更像是大型组织里的系统长到一定规模后特有的样子。&lt;/p&gt;
+&lt;p&gt;想多了之后，作为一个乐观的悲观者，我反而觉得这事压根没有解。就算今天给你一块干干净净的 green field，放进真实的业务和组织里跑上几年，最后一样会被做成 brown field。&lt;/p&gt;
+&lt;p&gt;乐观的地方在于，既然本来就没有什么完美系统或一劳永逸的方案，那就没必要跟自己较劲。在眼下能拿到的条件里，把当前的问题尽可能解决妥当，能守住的那一小段边界尽量守住，也就够了。至于以后会不会长出新的问题，留给以后去处理吧。&lt;/p&gt;
+&lt;p&gt;就像当下，我们工作的很大一部分，本来也是在还以前留下的债。&lt;/p&gt;
+&lt;p&gt;内耗，何必呢。&lt;/p&gt;</description></item><item><title>让 Agent 查生产故障，靠的不是排障 Prompt，是证据链</title><link>https://atbug.com/agent-incident-analysis-evidence-chain/</link><pubDate>Mon, 21 Dec 2026 00:01:00 +0800</pubDate><guid>https://atbug.com/agent-incident-analysis-evidence-chain/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;把日志、CI/CD、代码、Issue/PR 和文档包成 CLI，要求每步交出可复查证据，故障分析才不靠猜。&lt;/p&gt;
 &lt;h2 id="3r-恢复之后故障分析最先暴露反馈缺口"&gt;3R 恢复之后，故障分析最先暴露反馈缺口&lt;/h2&gt;
 &lt;p&gt;故障分析是个伴随整个职业生涯的事。&lt;/p&gt;
@@ -181,10 +200,4 @@
 &lt;p&gt;Clone 模式（&lt;code&gt;--clone&lt;/code&gt;）反过来：宿主机仓库只读挂载，Agent 在 sandbox 内部一份私有 clone 里改、commit。宿主机看不到实时变化，要主动 &lt;code&gt;git fetch sandbox-&amp;lt;name&amp;gt;&lt;/code&gt; 才能拿到提交；删除 sandbox 前不 fetch，未保存的提交跟着一起没。这是官方建议无人值守场景优先验证的模式，不是 Direct 的可选装饰。&lt;/p&gt;
 &lt;h2 id="上一篇留的边界"&gt;上一篇留的边界&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://atbug.com/docker-sandboxes-quickstart/"&gt;上一篇&lt;/a&gt; 装完 &lt;code&gt;sbx&lt;/code&gt;、跑通 OpenCode 后收在一句话：工作区挂进去之后，&lt;code&gt;.env&lt;/code&gt; 对 Agent 是可见的，隔离挡的是工作区外面，不是工作区里面。&lt;/p&gt;
-&lt;p&gt;这句话说的其实是默认行为——Direct 模式。工作区外面有 kernel、文件系统、网络、Docker Engine 四层墙；工作区里面呢，Agent 和你本人权限一样，没有额外限制。这一篇拆开这道边界本身：它是不是必须这样，能不能换一种挂法。&lt;/p&gt;</description></item><item><title>Docker Sandboxes 上手：从安装到第一次跑 Agent</title><link>https://atbug.com/docker-sandboxes-quickstart/</link><pubDate>Thu, 13 Aug 2026 23:02:12 +0800</pubDate><guid>https://atbug.com/docker-sandboxes-quickstart/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
-&lt;p&gt;在 Mac 上装好 Docker Sandboxes，把 Coding Agent 跑进一台可以随手删掉的微虚拟机。它自己的内核、文件系统、网络、Docker Engine，宿主机都碰不到——但你主动挂进去的项目目录是例外，Agent 在里面读写和你本人权限一样，不受额外限制。&lt;/p&gt;
-&lt;p&gt;安装到跑通 OpenCode，最短路径不到十分钟；真正费事的是模型登录：sandbox 不继承宿主机账号，SuperGrok 这类订阅还要单独 &lt;code&gt;/connect&lt;/code&gt; 并放行网络策略。装完能人机协作改同一棵树，还不到无人值守的程度。&lt;/p&gt;
-&lt;h2 id="引言"&gt;引言&lt;/h2&gt;
-&lt;p&gt;给 Coding Agent 选运行环境时，「容器 vs 微虚拟机」不是选择题，是真问题。&lt;/p&gt;
-&lt;p&gt;Agent 要自己装依赖、跑测试、起 Compose，才算真的在干活。这些事权限不低。常见做法是把宿主机的 Docker socket 挂进容器，等于把整台机器的 Docker 交给它——风险出在共享宿主机内核和宿主机 Docker 上。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.docker.com/products/docker-sandboxes"&gt;Docker Sandboxes&lt;/a&gt; 换了个方案：不共享内核和 Docker，而是给每个任务一个可以删掉的微虚拟机。项目还在你的 Mac 上，宿主机的 Docker 它碰不到。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;这句话说的其实是默认行为——Direct 模式。工作区外面有 kernel、文件系统、网络、Docker Engine 四层墙；工作区里面呢，Agent 和你本人权限一样，没有额外限制。这一篇拆开这道边界本身：它是不是必须这样，能不能换一种挂法。&lt;/p&gt;</description></item></channel></rss>
