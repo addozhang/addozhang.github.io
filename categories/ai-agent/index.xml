@@ -3,4 +3,6 @@
 &lt;p&gt;如果说 Context 是 Agent 的 &amp;quot; 记忆 &amp;ldquo;，那么 Agent 就是 &amp;quot; 大脑 &amp;ldquo;。ADK 通过代码优先的设计哲学，让开发者用 Python 直接定义 Agent 的身份、使命、工具和协作关系——并通过 &lt;code&gt;sub_agents&lt;/code&gt; 将多个 Agent 组合成层次化团队。本文将从单一 Agent 的核心要素出发，逐步解析 Multi-Agent 协作模式，帮你掌握构建&lt;strong&gt;可组合、可生产部署&lt;/strong&gt;的多智能体系统的思维框架。&lt;/p&gt;</description></item><item><title>Chrome DevTools MCP：让 AI agent 真正接管浏览器调试</title><link>https://atbug.com/chrome-devtools-mcp-ai-browser-debugging/</link><pubDate>Tue, 17 Mar 2026 07:15:01 +0800</pubDate><guid>https://atbug.com/chrome-devtools-mcp-ai-browser-debugging/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;chrome-devtools-mcp 是 Google 官方出品的 MCP server，通过 CDP 把 Chrome DevTools 的核心能力——截图、Console 监控、网络请求、性能 trace、Lighthouse 审计——暴露给 AI agent。&lt;/p&gt;
 &lt;p&gt;配置只需两步：用 &lt;code&gt;--remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug&lt;/code&gt; 启动 Chrome，再在 VS Code 或 OpenCode 的 MCP 配置里加一个 &lt;code&gt;npx chrome-devtools-mcp&lt;/code&gt; 条目。&lt;/p&gt;
-&lt;p&gt;它的定位是 &amp;quot; 调试感知 &amp;quot; 而非 &amp;quot; 自动化操控 &amp;ldquo;，让 agent 真正能看到浏览器的运行时状态。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;它的定位是 &amp;quot; 调试感知 &amp;quot; 而非 &amp;quot; 自动化操控 &amp;ldquo;，让 agent 真正能看到浏览器的运行时状态。&lt;/p&gt;
+&lt;h2 id="一当-ai-agent-需要一双眼睛"&gt;一、当 AI agent 需要一双眼睛&lt;/h2&gt;
+&lt;p&gt;浏览器是现代 web 开发的核心场景，但长期以来，AI coding agent 对它几乎是 &amp;quot; 盲的 &amp;ldquo;。&lt;/p&gt;</description></item></channel></rss>

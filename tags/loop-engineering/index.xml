@@ -3,24 +3,10 @@
 &lt;h2 id="一loop-为什么在某些场景特别好用"&gt;一、Loop 为什么在某些场景特别好用&lt;/h2&gt;
 &lt;p&gt;&lt;a href="https://lucumr.pocoo.org/2026/6/23/the-coming-loop/"&gt;Armin Ronacher&lt;/a&gt;——Flask 的作者，也是 Loop Engineering 的早期实践者——整理过几个他认为 loop 真正有效的场景：代码移植、性能探索、安全扫描、研究探索。&lt;/p&gt;
 &lt;p&gt;这些场景乍看起来没什么共同点，但仔细看，它们共享同一个结构：&lt;strong&gt;这类产物不用被长期维护，或者可以被机械化验证。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;代码移植是等价变换——把 Zig 写的东西搬到 Rust，行为不变，有现成测试套件做裁判，通过就是通过，不通过就是不通过。性能探索是跑 benchmark 数字，更高就是更好。安全扫描是模式匹配，命中就是命中。研究探索的产物——发现报告、PoC、demo——本来就是一次性的，没有长期维护的预期，人看一眼觉得有价值就算完。内部工具、脚本、自动化辅助类产物也在这个范围里——不跑在生产关键路径上，容错空间大，跑坏了代价有限。&lt;/p&gt;
-&lt;p&gt;这些场景的验证器都有一个共同特点：&lt;strong&gt;给出二元信号&lt;/strong&gt;——非此即彼，没有灰色地带，可以被机械化检测，不依赖人的判断。loop 只需要一个能驱动下一次迭代的信号，信号清晰，loop 就能稳定收敛。&lt;/p&gt;
-&lt;h2 id="二为什么其他场景-loop-会失控"&gt;二、为什么其他场景 loop 会失控&lt;/h2&gt;
-&lt;p&gt;老代码库有个俗称：屎山。&lt;/p&gt;
-&lt;p&gt;人在屎山上开发，通常是一锹一锹地加——每次改动范围有限，知道自己在哪里挖，也知道哪里不该乱动，反而会比较慎重。但 AI 在屎山上跑 loop，是另一回事。&lt;/p&gt;
-&lt;p&gt;Ronacher 直接描述了他观察到的模型倾向：生成的代码过于保守、过于复杂、推理范围过于局部。模型倾向于观察局部故障并添加局部防御——不是找到根本原因，而是在出问题的地方再包一层。它们回避强不变量，用回退方案替代杜绝错误状态的设计，重复代码，用更多机制掩盖设计缺陷。&lt;/p&gt;
-&lt;p&gt;单次执行时，这些倾向还算可控。一个有经验的工程师 review 一下，能看出问题。&lt;/p&gt;</description></item><item><title>Loop Engineering 的代价：LLM 可用性是工程用 Token 买出来的</title><link>https://atbug.com/llm-agent-usability-token-cost/</link><pubDate>Wed, 24 Jun 2026 20:55:28 +0800</pubDate><guid>https://atbug.com/llm-agent-usability-token-cost/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+&lt;p&gt;代码移植是等价变换——把 Zig 写的东西搬到 Rust，行为不变，有现成测试套件做裁判，通过就是通过，不通过就是不通过。性能探索是跑 benchmark 数字，更高就是更好。安全扫描是模式匹配，命中就是命中。研究探索的产物——发现报告、PoC、demo——本来就是一次性的，没有长期维护的预期，人看一眼觉得有价值就算完。内部工具、脚本、自动化辅助类产物也在这个范围里——不跑在生产关键路径上，容错空间大，跑坏了代价有限。&lt;/p&gt;</description></item><item><title>Loop Engineering 的代价：LLM 可用性是工程用 Token 买出来的</title><link>https://atbug.com/llm-agent-usability-token-cost/</link><pubDate>Wed, 24 Jun 2026 20:55:28 +0800</pubDate><guid>https://atbug.com/llm-agent-usability-token-cost/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;从 Prompt 到 Loop，四个工程阶段每一步都在用更多 token 换更高可用性。这不是模型在变聪明，是工程在替模型还债。&lt;/p&gt;
 &lt;h2 id="一从像会到真做完"&gt;一、从「像会」到「真做完」&lt;/h2&gt;
 &lt;p&gt;LLM 让很多人产生过同一个错觉：它看起来什么都会。&lt;/p&gt;
 &lt;p&gt;问它写代码，它写；问它调 bug，它分析；问它规划任务，它列出来。这种流畅性制造了一个假象——只要模型够聪明，剩下的事情它自己会搞定。&lt;/p&gt;
 &lt;p&gt;但「像会」和「真做完」之间，隔着一道很深的沟。&lt;/p&gt;
-&lt;p&gt;模型的单次输出可以很漂亮，但一个任务要真正完成，通常需要：记住上一步发生了什么、把结果写到正确的地方、验证输出是否符合预期、在失败时知道该怎么重来。这些能力，模型本身都很弱——上下文记忆短、状态无法持久、执行闭环缺失。&lt;/p&gt;
-&lt;p&gt;所以工程出现了。不是为了让模型更聪明，而是&lt;strong&gt;为了补上它先天缺失的那些能力&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;每一层工程补丁，最终都以 token 的形式住进了上下文窗口：更多的指令、更多的历史、更多的工具描述、更多的验证回合。可用性是真实的，代价也是真实的。&lt;/p&gt;
-&lt;p&gt;这就是接下来要讲的四个阶段——从 Prompt Engineering 到 Loop Engineering，一条用 token 换可用性的进化路。&lt;/p&gt;
-&lt;h2 id="二prompt-engineering人在链路里"&gt;二、Prompt Engineering：人在链路里&lt;/h2&gt;
-&lt;p&gt;最早的工程答案很简单：把话说清楚。&lt;/p&gt;
-&lt;p&gt;Prompt Engineering 的核心假设是，模型的能力已经在那里，缺的只是一把正确的钥匙。于是工程师开始研究措辞——怎么描述角色、怎么给出示例、怎么分步骤引导、怎么用「think step by step」让它慢下来推理。&lt;/p&gt;
-&lt;p&gt;这一阶段的 token 消耗极低。一次对话，几百到几千个 token，换来一次有用的输出。&lt;/p&gt;
-&lt;p&gt;但它有一个根本性的缺陷：&lt;strong&gt;人始终在链路里&lt;/strong&gt;。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;模型的单次输出可以很漂亮，但一个任务要真正完成，通常需要：记住上一步发生了什么、把结果写到正确的地方、验证输出是否符合预期、在失败时知道该怎么重来。这些能力，模型本身都很弱——上下文记忆短、状态无法持久、执行闭环缺失。&lt;/p&gt;</description></item></channel></rss>

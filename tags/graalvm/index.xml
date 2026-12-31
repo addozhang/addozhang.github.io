@@ -8,7 +8,15 @@
 &lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0900292x.webp" alt="CleanShot 2021-04-17 at 09.00.29@2x"&gt;&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://img.atbug.com/2021/04/17/cleanshot-20210417-at-0915282x.webp" alt="CleanShot 2021-04-17 at 09.15.28@2x"&gt;&lt;/p&gt;
 &lt;h3 id="镜像大小49mb-vs-237-mb"&gt;镜像大小：49MB vs 237 MB&lt;/h3&gt;
-&lt;p&gt;Spring 应用镜像使用 &lt;code&gt;openjdk:11.0-jre-slim&lt;/code&gt; 作为 base 镜像，大小为 220MB。&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：Hello, Quarkus</title><link>https://atbug.com/hello-quarkus/</link><pubDate>Mon, 05 Apr 2021 21:08:40 +0800</pubDate><guid>https://atbug.com/hello-quarkus/</guid><description>&lt;p&gt;Wikipedia上有关 Quarkus 的信息还很少，只有一句简单的介绍：&lt;/p&gt;
+&lt;p&gt;Spring 应用镜像使用 &lt;code&gt;openjdk:11.0-jre-slim&lt;/code&gt; 作为 base 镜像，大小为 220MB。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;docker images
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;REPOSITORY TAG IMAGE ID CREATED SIZE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;spring/spring-getting-started latest 5f47030c5c3f &lt;span class="m"&gt;6&lt;/span&gt; minutes ago 237MB
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;quarkus/quarkus-getting-started distroless2 fe973c5ac172 &lt;span class="m"&gt;24&lt;/span&gt; minutes ago 49MB
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;quarkus/quarkus-getting-started distroless 6fe27dd44e86 &lt;span class="m"&gt;31&lt;/span&gt; minutes ago 51MB
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;quarkus/quarkus-getting-started ubi 8f86f5915715 &lt;span class="m"&gt;58&lt;/span&gt; minutes ago 132MB
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="java-应用容器化的困境"&gt;Java 应用容器化的困境&lt;/h2&gt;
+&lt;p&gt;云原生世界中，应用容器化是个显著的特点。Java 应用容器化时面临了如下问题：&lt;/p&gt;</description></item><item><title>应“云”而生的 Java 框架：Hello, Quarkus</title><link>https://atbug.com/hello-quarkus/</link><pubDate>Mon, 05 Apr 2021 21:08:40 +0800</pubDate><guid>https://atbug.com/hello-quarkus/</guid><description>&lt;p&gt;Wikipedia上有关 Quarkus 的信息还很少，只有一句简单的介绍：&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;Quarkus 是专为 OpenJDK HotSpot 和 GraalVM 定制的全栈 Kubernetes 原生 Java 应用程序框架。与如 Spring 之类的其他框架相比，它提供了较小的内存占用并缩短了启动时间。它允许结合命令式和非阻塞响应式编程。&lt;/p&gt;
 &lt;/blockquote&gt;&lt;p&gt;从 Quarkus 的&lt;a href="https://quarkus.io/"&gt;官网&lt;/a&gt;，可以看到其有几个特性：&lt;/p&gt;
 &lt;ul&gt;

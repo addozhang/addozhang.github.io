@@ -4,16 +4,7 @@
 &lt;p&gt;Hoxton.RELEASE使用了新的&lt;a href="https://cloud.spring.io/spring-cloud-static/Hoxton.RELEASE/reference/html/spring-cloud.html"&gt;首页&lt;/a&gt;, 新的样式以及单页面, 多页面和PDF版本.&lt;/p&gt;
 &lt;h3 id="新的负载均衡器实现"&gt;新的负载均衡器实现&lt;/h3&gt;
 &lt;p&gt;Hoxton.RELEASE是第一个包含阻塞和非阻塞客户端负载均衡器实现的版本, 替代进入维护状态的Netflix Ribbon.&lt;/p&gt;
-&lt;p&gt;搭配&lt;code&gt;BlockingLoadBalancerClient&lt;/code&gt;使用&lt;code&gt;RestTemplate&lt;/code&gt;, 需要在classpath中引入&lt;code&gt;org.springframework.cloud:spring-cloud-loadbalancer&lt;/code&gt;. 这个依赖同样用于使用了&lt;code&gt;@LoadBalanced WebClient.Builder&lt;/code&gt;的响应式应用中. 唯一的区别是Spring Cloud会自动配置&lt;code&gt;ReactorLoadBalancerExchangeFilterFunction&lt;/code&gt;实例. 更多内容查看&lt;a href="https://cloud.spring.io/spring-cloud-static/spring-cloud-commons/2.2.0.M2/reference/html/#_spring_resttemplate_as_a_load_balancer_client"&gt;文档&lt;/a&gt;. 新的&lt;code&gt;ReactorLoadBalancerExchangeFilterFunction&lt;/code&gt;可用于自动装配并自动传递给&lt;code&gt;WebClient.Builder&lt;/code&gt;(&lt;a href="https://cloud.spring.io/spring-cloud-commons/reference/html/#webflux-with-reactive-loadbalancer"&gt;文档&lt;/a&gt;).&lt;/p&gt;
-&lt;h3 id="spring-cloud-netflix"&gt;Spring Cloud Netflix&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;增加了新的&lt;code&gt;ReactiveDiscoveryClient&lt;/code&gt;, 同时增加了新的Spring Cloud Circuit Breaker API的Hystrix实现.&lt;/li&gt;
-&lt;li&gt;增加&lt;a href="https://cloud.spring.io/spring-cloud-static/spring-cloud-netflix/2.2.0.RC2/reference/html/#disabling-spring-cloud-circuit-breaker-hystrix"&gt;配置项&lt;/a&gt;&lt;code&gt;spring.cloud.circuitbreaker.hystrix.enabled&lt;/code&gt;来禁用Spring Cloud CircuitBreaker Hystrix的自动配置.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id="spring-cloud-cloudfoundry"&gt;Spring Cloud Cloudfoundry&lt;/h3&gt;
-&lt;p&gt;支持新的&lt;code&gt;ReactiveDiscoveryClient&lt;/code&gt;&lt;/p&gt;
-&lt;h3 id="spring-cloud-bus"&gt;Spring Cloud Bus&lt;/h3&gt;
-&lt;p&gt;文档更新&lt;/p&gt;</description></item><item><title>Spring Boot 2.2.0 发布</title><link>https://atbug.com/spring-boot-2-2-0-release/</link><pubDate>Tue, 22 Oct 2019 09:27:03 +0800</pubDate><guid>https://atbug.com/spring-boot-2-2-0-release/</guid><description>&lt;p&gt;译自: &lt;a href="https://spring.io/blog/2019/10/16/spring-boot-2-2-0"&gt;https://spring.io/blog/2019/10/16/spring-boot-2-2-0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;搭配&lt;code&gt;BlockingLoadBalancerClient&lt;/code&gt;使用&lt;code&gt;RestTemplate&lt;/code&gt;, 需要在classpath中引入&lt;code&gt;org.springframework.cloud:spring-cloud-loadbalancer&lt;/code&gt;. 这个依赖同样用于使用了&lt;code&gt;@LoadBalanced WebClient.Builder&lt;/code&gt;的响应式应用中. 唯一的区别是Spring Cloud会自动配置&lt;code&gt;ReactorLoadBalancerExchangeFilterFunction&lt;/code&gt;实例. 更多内容查看&lt;a href="https://cloud.spring.io/spring-cloud-static/spring-cloud-commons/2.2.0.M2/reference/html/#_spring_resttemplate_as_a_load_balancer_client"&gt;文档&lt;/a&gt;. 新的&lt;code&gt;ReactorLoadBalancerExchangeFilterFunction&lt;/code&gt;可用于自动装配并自动传递给&lt;code&gt;WebClient.Builder&lt;/code&gt;(&lt;a href="https://cloud.spring.io/spring-cloud-commons/reference/html/#webflux-with-reactive-loadbalancer"&gt;文档&lt;/a&gt;).&lt;/p&gt;</description></item><item><title>Spring Boot 2.2.0 发布</title><link>https://atbug.com/spring-boot-2-2-0-release/</link><pubDate>Tue, 22 Oct 2019 09:27:03 +0800</pubDate><guid>https://atbug.com/spring-boot-2-2-0-release/</guid><description>&lt;p&gt;译自: &lt;a href="https://spring.io/blog/2019/10/16/spring-boot-2-2-0"&gt;https://spring.io/blog/2019/10/16/spring-boot-2-2-0&lt;/a&gt;&lt;/p&gt;
 &lt;h3 id="组件升级"&gt;组件升级&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Spring AMQP 2.2&lt;/li&gt;
@@ -38,4 +29,11 @@
 &lt;/ul&gt;
 &lt;h3 id="性能提升"&gt;性能提升&lt;/h3&gt;
 &lt;h4 id="延迟初始化lazy-initialization"&gt;延迟初始化(Lazy initialization)&lt;/h4&gt;
-&lt;p&gt;支持开启全局延迟加载&lt;code&gt;spring.main.lazy-initialization&lt;/code&gt;. 代价:&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;支持开启全局延迟加载&lt;code&gt;spring.main.lazy-initialization&lt;/code&gt;. 代价:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;初次处理HTTP请求耗时长&lt;/li&gt;
+&lt;li&gt;本应在启动初始化时出现的问题, 延后出现&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;更多参考: &lt;a href="https://spring.io/blog/2019/03/14/lazy-initialization-in-spring-boot-2-2"&gt;https://spring.io/blog/2019/03/14/lazy-initialization-in-spring-boot-2-2&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="java-13支持"&gt;Java 13支持&lt;/h3&gt;
+&lt;p&gt;跟随Spring Framework5.2对Java 13的支持, Spring Boot 2.2现在也支持了Java13. 同时兼容Java 11和8.&lt;/p&gt;</description></item></channel></rss>

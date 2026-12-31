@@ -8,25 +8,10 @@
 &lt;p&gt;答案是：在最新的 vCluster v0.20 中容器网络没有问题，但如果要在虚拟集群上使用 Cilium 的网络策略，则会受到限制。&lt;/p&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
 &lt;h3 id="什么是虚拟集群"&gt;什么是虚拟集群&lt;/h3&gt;
-&lt;p&gt;虚拟集群是一种在现有 Kubernetes 集群（Host 集群）之上创建的轻量级 Kubernetes 集群。它提供了一个独立的 Kubernetes 环境，但实际上是通过共享 Host 集群的资源来实现的。这种方式允许多个虚拟集群运行在同一个物理集群中，为不同的团队或项目提供隔离的开发、测试和生产环境，而不需要为每个环境创建单独的物理集群。&lt;/p&gt;
-&lt;h3 id="为什么要使用虚拟集群"&gt;为什么要使用虚拟集群&lt;/h3&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;多租户隔离&lt;/strong&gt;：在一个物理集群中为不同团队或项目提供独立的 Kubernetes 环境，确保资源和安全性隔离。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;开发与测试便利&lt;/strong&gt;：开发人员可以快速创建和销毁与生产环境类似的虚拟集群，用于独立开发、测试和调试。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;资源优化&lt;/strong&gt;：通过共享基础设施提高资源利用率，减少硬件需求和管理开销。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;灵活管理&lt;/strong&gt;：虚拟集群允许独立配置、运行不同版本的 Kubernetes，有助于版本控制和灵活调整集群策略。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;成本降低&lt;/strong&gt;：减少维护多个物理集群的需求，优化资源分配，降低整体成本。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id="vcluster-简介"&gt;vCluster 简介&lt;/h3&gt;
-&lt;p&gt;&lt;a href="https://www.vCluster.com/docs"&gt;vCluster&lt;/a&gt; 是一种轻量级的虚拟集群解决方案，允许你在 Kubernetes 集群中创建和管理虚拟的 Kubernetes 集群。它是由 Loft Labs 开发的，用于多租户环境、开发测试环境以及简化复杂的 Kubernetes 集群管理。&lt;/p&gt;</description></item><item><title>Cilium 如何处理 L7 流量</title><link>https://atbug.com/deep-dive-into-cilium-l7-packet-processing/</link><pubDate>Sun, 11 Jun 2023 15:35:15 +0800</pubDate><guid>https://atbug.com/deep-dive-into-cilium-l7-packet-processing/</guid><description>&lt;p&gt;还记得在 &lt;a href="https://atbug.com/enhance-kubernetes-network-security-with-cilium/"&gt;使用 Cilium 增强 Kubernetes 网络安全&lt;/a&gt; 示例中，我们通过设置网络策略限制钛战机 &lt;em&gt;tiefighter&lt;/em&gt; 访问死星 &lt;em&gt;deathstar&lt;/em&gt; 的 &lt;code&gt;/v1/exhaust-port&lt;/code&gt; 端点，但放行着陆请求 &lt;code&gt;/v1/request-landing&lt;/code&gt;。在提起 Cilium 时，都说其是使用 eBPF 技术推动的用于提供、保护和观察容器工作负载之间的网络连接的开源软件。eBPF 可以处理 L3/4 的数据包，但是对复杂的 L7 的协议处理的成本比较高，并且无法应对 L7 协议策略的灵活性。Cilium 引入 &lt;a href="https://github.com/cilium/proxy"&gt;Envoy Proxy&lt;/a&gt;（Cilium 定制的发行版）作为 L7 代理，来处理该场景。&lt;/p&gt;
-&lt;p&gt;那 Cilium 是如何处理 L7 流量的呢？今天就让我们一探究竟。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;注，这篇的内容是基于目前最新的 Cilium 1.13.3 和 proxy 1.23.9，不同版本间会有差异。&lt;/strong&gt;&lt;/p&gt;</description></item><item><title>深入探索 Cilium 的工作机制</title><link>https://atbug.com/deep-dive-into-cilium/</link><pubDate>Sat, 20 May 2023 18:27:39 +0800</pubDate><guid>https://atbug.com/deep-dive-into-cilium/</guid><description>&lt;p&gt;这篇之前写 &lt;a href="https://atbug.com/learn-cilium-and-ebpf/"&gt;Kubernetes 网络学习之 Cilium 与 eBPF&lt;/a&gt; 记录的内容，隔了几个月终于想起把笔记完成，作为探索 Cilium 工作原理的入门，也还是 Cilium 冰山一角，像是高级的网络策略、网络加密、BGP 网络、服务网格等方面并没有深入。如果阅读过程中有发现任何问题，也烦请纠正。&lt;/p&gt;
+&lt;p&gt;虚拟集群是一种在现有 Kubernetes 集群（Host 集群）之上创建的轻量级 Kubernetes 集群。它提供了一个独立的 Kubernetes 环境，但实际上是通过共享 Host 集群的资源来实现的。这种方式允许多个虚拟集群运行在同一个物理集群中，为不同的团队或项目提供隔离的开发、测试和生产环境，而不需要为每个环境创建单独的物理集群。&lt;/p&gt;</description></item><item><title>Cilium 如何处理 L7 流量</title><link>https://atbug.com/deep-dive-into-cilium-l7-packet-processing/</link><pubDate>Sun, 11 Jun 2023 15:35:15 +0800</pubDate><guid>https://atbug.com/deep-dive-into-cilium-l7-packet-processing/</guid><description>&lt;p&gt;还记得在 &lt;a href="https://atbug.com/enhance-kubernetes-network-security-with-cilium/"&gt;使用 Cilium 增强 Kubernetes 网络安全&lt;/a&gt; 示例中，我们通过设置网络策略限制钛战机 &lt;em&gt;tiefighter&lt;/em&gt; 访问死星 &lt;em&gt;deathstar&lt;/em&gt; 的 &lt;code&gt;/v1/exhaust-port&lt;/code&gt; 端点，但放行着陆请求 &lt;code&gt;/v1/request-landing&lt;/code&gt;。在提起 Cilium 时，都说其是使用 eBPF 技术推动的用于提供、保护和观察容器工作负载之间的网络连接的开源软件。eBPF 可以处理 L3/4 的数据包，但是对复杂的 L7 的协议处理的成本比较高，并且无法应对 L7 协议策略的灵活性。Cilium 引入 &lt;a href="https://github.com/cilium/proxy"&gt;Envoy Proxy&lt;/a&gt;（Cilium 定制的发行版）作为 L7 代理，来处理该场景。&lt;/p&gt;</description></item><item><title>深入探索 Cilium 的工作机制</title><link>https://atbug.com/deep-dive-into-cilium/</link><pubDate>Sat, 20 May 2023 18:27:39 +0800</pubDate><guid>https://atbug.com/deep-dive-into-cilium/</guid><description>&lt;p&gt;这篇之前写 &lt;a href="https://atbug.com/learn-cilium-and-ebpf/"&gt;Kubernetes 网络学习之 Cilium 与 eBPF&lt;/a&gt; 记录的内容，隔了几个月终于想起把笔记完成，作为探索 Cilium 工作原理的入门，也还是 Cilium 冰山一角，像是高级的网络策略、网络加密、BGP 网络、服务网格等方面并没有深入。如果阅读过程中有发现任何问题，也烦请纠正。&lt;/p&gt;
 &lt;p&gt;本文基于 Cilium v1.12 及 Kubernetes v1.25。&lt;/p&gt;
 &lt;h2 id="实验环境"&gt;实验环境&lt;/h2&gt;
-&lt;p&gt;我们使用 &lt;a href="https://getk8e.com"&gt;k8e&lt;/a&gt; 创建集群，因为 k8e 使用 Cilium 作为默认的 CNI 实现。在我的 homelab 上做个双节点（&lt;code&gt;ubuntu-test1: 192.168.1.21&lt;/code&gt;、&lt;code&gt;ubuntu-test2: 192.168.1.22&lt;/code&gt;）的集群。&lt;/p&gt;
-&lt;p&gt;Master 节点&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -sfL https://getk8e.com/install.sh &lt;span class="p"&gt;|&lt;/span&gt; &lt;span class="nv"&gt;API_SERVER_IP&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;192.168.1.21 &lt;span class="nv"&gt;K8E_TOKEN&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;ilovek8e &lt;span class="nv"&gt;INSTALL_K8E_EXEC&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;server --cluster-init --write-kubeconfig-mode 644 --write-kubeconfig ~/.kube/config&amp;#34;&lt;/span&gt; sh -
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;工作节点&lt;/p&gt;</description></item><item><title>Kubernetes 网络学习之 Cilium 与 eBPF</title><link>https://atbug.com/learn-cilium-and-ebpf/</link><pubDate>Wed, 11 Jan 2023 18:12:58 +0800</pubDate><guid>https://atbug.com/learn-cilium-and-ebpf/</guid><description>&lt;p&gt;这是 Kubernetes 网络学习的第五篇笔记，也是之前计划中的最后一篇。&lt;/p&gt;
+&lt;p&gt;我们使用 &lt;a href="https://getk8e.com"&gt;k8e&lt;/a&gt; 创建集群，因为 k8e 使用 Cilium 作为默认的 CNI 实现。在我的 homelab 上做个双节点（&lt;code&gt;ubuntu-test1: 192.168.1.21&lt;/code&gt;、&lt;code&gt;ubuntu-test2: 192.168.1.22&lt;/code&gt;）的集群。&lt;/p&gt;</description></item><item><title>Kubernetes 网络学习之 Cilium 与 eBPF</title><link>https://atbug.com/learn-cilium-and-ebpf/</link><pubDate>Wed, 11 Jan 2023 18:12:58 +0800</pubDate><guid>https://atbug.com/learn-cilium-and-ebpf/</guid><description>&lt;p&gt;这是 Kubernetes 网络学习的第五篇笔记，也是之前计划中的最后一篇。&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;a href="https://atbug.com/deep-dive-k8s-network-mode-and-communication/"&gt;深入探索 Kubernetes 网络模型和网络通信&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://atbug.com/deep-dive-cni-spec/"&gt;认识一下容器网络接口 CNI&lt;/a&gt;&lt;/li&gt;
@@ -35,11 +20,7 @@
 &lt;li&gt;&lt;a href="https://atbug.com/learn-cilium-and-ebpf"&gt;Kubernetes 网络学习之 Cilium 与 eBPF（本篇）&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&amp;hellip;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;开始之前说点题外话，距离上一篇 Flannel CNI 的发布已经快一个月了。这篇本想趁着势头在去年底完成的，正好在一个月内完成计划的所有内容。但上篇发布后不久，我中招了花了一个多周的时间才恢复。然而，恢复后的状态让我有点懵，总感觉很难集中精力，很容易精神涣散。可能接近网上流传的“脑雾”吧，而且 Cilium 也有点类似一团迷雾。再叠加网络知识的不足，eBPF 也未从涉足，学习的过程中断断续续，我曾经一度怀疑这篇会不会流产。&lt;/p&gt;
-&lt;p&gt;文章中不免会有问题，如果有发现问题或者建议，望不吝赐教。&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2 id="背景"&gt;背景&lt;/h2&gt;
-&lt;p&gt;去年曾经写过一篇文章 &lt;a href="https://atbug.com/enhance-kubernetes-network-security-with-cilium/"&gt;《使用 Cilium 增强 Kubernetes 网络安全》&lt;/a&gt; 接触过 Cilium，借助 Cilium 的网络策略从网络层面对 pod 间的通信进行限制。但当时我不曾深入其实现原理，对 Kubernetes 网络和 CNI 的了解也不够深入。这次我们通过实际的环境来探寻 Cilium 的网络。&lt;/p&gt;</description></item><item><title>使用 Cilium 增强 Kubernetes 网络安全</title><link>https://atbug.com/enhance-kubernetes-network-security-with-cilium/</link><pubDate>Sun, 13 Feb 2022 05:03:48 +0800</pubDate><guid>https://atbug.com/enhance-kubernetes-network-security-with-cilium/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+&lt;p&gt;开始之前说点题外话，距离上一篇 Flannel CNI 的发布已经快一个月了。这篇本想趁着势头在去年底完成的，正好在一个月内完成计划的所有内容。但上篇发布后不久，我中招了花了一个多周的时间才恢复。然而，恢复后的状态让我有点懵，总感觉很难集中精力，很容易精神涣散。可能接近网上流传的“脑雾”吧，而且 Cilium 也有点类似一团迷雾。再叠加网络知识的不足，eBPF 也未从涉足，学习的过程中断断续续，我曾经一度怀疑这篇会不会流产。&lt;/p&gt;</description></item><item><title>使用 Cilium 增强 Kubernetes 网络安全</title><link>https://atbug.com/enhance-kubernetes-network-security-with-cilium/</link><pubDate>Sun, 13 Feb 2022 05:03:48 +0800</pubDate><guid>https://atbug.com/enhance-kubernetes-network-security-with-cilium/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;在本篇，我们分别使用了 Kubernetes 原生的网络策略和 Cilium 的网络策略实现了 Pod 网络层面的隔离。不同的是，前者只提供了基于 L3/4 的网络策略；后者支持 L3/4、L7 的网络策略。&lt;/p&gt;
 &lt;p&gt;通过网络策略来提升网络安全，可以极大降低了实现和维护的成本，同时对系统几乎没有影响。&lt;/p&gt;
 &lt;p&gt;尤其是基于 eBPF 技术的 Cilium，解决了内核扩展性不足的问题，从内核层面为工作负载提供安全可靠、可观测的网络连接。&lt;/p&gt;
@@ -63,5 +44,4 @@
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id="背景"&gt;背景&lt;/h2&gt;
-&lt;p&gt;为什么说 Kubernetes 网络存在安全隐患？集群中的 Pod 默认是未隔离的，也就是 Pod 之间的网络是互通的，可以互相通信的。&lt;/p&gt;
-&lt;p&gt;这里就会有问题，比如由于数据敏感服务 B 只允许特定的服务 A 才能访问，而服务 C 无法访问 B。要禁止服务 C 对服务 B 的访问，可以有几种方案：&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;为什么说 Kubernetes 网络存在安全隐患？集群中的 Pod 默认是未隔离的，也就是 Pod 之间的网络是互通的，可以互相通信的。&lt;/p&gt;</description></item></channel></rss>

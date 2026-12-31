@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Docekr on 乱世浮生</title><link>https://atbug.com/tags/docekr/</link><description>Recent content in Docekr on 乱世浮生</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Sun, 13 Feb 2022 18:31:13 +0800</lastBuildDate><atom:link href="https://atbug.com/tags/docekr/index.xml" rel="self" type="application/rss+xml"/><item><title>使用 Jib 为 Java 应用构建镜像</title><link>https://atbug.com/build-docker-or-oci-image-with-jib-for-java/</link><pubDate>Mon, 09 Dec 2019 10:05:30 +0800</pubDate><guid>https://atbug.com/build-docker-or-oci-image-with-jib-for-java/</guid><description>&lt;p&gt;&lt;img src="https://github.com/GoogleContainerTools/jib/raw/master/logo/jib-build-docker-java-container-image.png" alt="pic from jib github"&gt;&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://github.com/GoogleContainerTools/jib"&gt;Jib&lt;/a&gt;是Google Container Tools中的一个工具。&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;Jib builds optimized Docker and OCI images for your Java applications without a Docker daemon - and without deep mastery of Docker best-practices. It is available as plugins for Maven and Gradle and as a Java library.&lt;/p&gt;</description></item></channel></rss>
+&lt;blockquote&gt;&lt;p&gt;Jib builds optimized Docker and OCI images for your Java applications without a Docker daemon - and without deep mastery of Docker best-practices. It is available as plugins for Maven and Gradle and as a Java library.&lt;/p&gt;
+&lt;p&gt;Jib无需Docker守护程序即可为Java应用程序构建优化的Docker和OCI映像-无需深入了解Docker最佳实践. 它可以作为Maven和Gradle的插件以及Java库使用.&lt;/p&gt;
+&lt;/blockquote&gt;&lt;h2 id="与docker构建流程比较"&gt;与Docker构建流程比较&lt;/h2&gt;
+&lt;p&gt;Docker镜像构建流程:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://4.bp.blogspot.com/-SXeItzMS_oo/WzVemqaj7CI/AAAAAAAAF_w/t5Lau7EOC84Kywct_OPiDGIomCiFTywgwCLcBGAs/s1600/docker_build_flow.png" alt="pic from Google Cloud Platform Blog"&gt;&lt;/p&gt;
+&lt;p&gt;Jib构建流程:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://3.bp.blogspot.com/-_qNyJdVno8E/WzVeqmuC5PI/AAAAAAAAF_0/AHaZ1_ZnJmg8eaUnTlUGyUVe06KRmvlYQCLcBGAs/s1600/jib_build_flow.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;(pic from Google Cloud Platform Blog)&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id="快速开始"&gt;快速开始&lt;/h2&gt;
+&lt;p&gt;构建镜像, 并推送到对应的镜像仓库, 比如Docker Hub等, 或者自建仓库.&lt;/p&gt;</description></item></channel></rss>

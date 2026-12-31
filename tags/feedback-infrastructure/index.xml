@@ -2,29 +2,10 @@
 &lt;p&gt;把日志、CI/CD、代码、Issue/PR 和文档包成 CLI，要求每步交出可复查证据，故障分析才不靠猜。&lt;/p&gt;
 &lt;h2 id="3r-恢复之后故障分析最先暴露反馈缺口"&gt;3R 恢复之后，故障分析最先暴露反馈缺口&lt;/h2&gt;
 &lt;p&gt;故障分析是个伴随整个职业生涯的事。&lt;/p&gt;
-&lt;p&gt;开发和测试环境的故障还好说，现场随时能重来，大可以慢慢验证。生产环境不一样：业务压力压在头上，现场稍纵即逝，操作又束手束脚。我至今记得当年把生产环境的注册中心搞挂的那一次，事后同事跟我说，我处理的时候手都在抖。&lt;/p&gt;
-&lt;p&gt;生产出事时，很多问题根本没条件在现场刨根问底。常见做法还是运维三板斧 3R：重启（Restart）、回滚（Rollback）、加机器（Resize），先把业务稳住再说。&lt;/p&gt;
-&lt;p&gt;真正进入故障分析，往往是在生产恢复之后：找出根因，给出修复方案。刨开拍板和定责的部分，排查本身做的无非是看日志、查指标、翻变更、对代码，很大一块其实是纯体力劳动。&lt;/p&gt;
-&lt;p&gt;这类体力劳动非常适合交给 Agent。只要工具和信息给到位，Agent 检索、关联和做语义分析的速度确实比人快得多。但上回那篇《&lt;a href="https://atbug.com/ai-agent-feedback-infrastructure/"&gt;没有反馈基础设施，Agent 只是一个有权限的猜测者&lt;/a&gt;》里我提到过，企业原本没有的能力，不会因为接入 AI 就突然出现。故障分析恰恰是最容易戳破“写好排障 Prompt 就万事大吉”的场景：没有可验证的取证链路，模型能力再强，也只是把日志读得更快、猜得更像那么回事。&lt;/p&gt;
-&lt;p&gt;本文讨论的范围限定在有告警、日志、CI/CD 和代码记录的在线微服务故障分析，不涉及完全没有观测手段的黑盒现场或底层硬件故障。&lt;/p&gt;
-&lt;h2 id="先把接口铺平用-bash-和-cli少堆-mcp"&gt;先把接口铺平：用 bash 和 CLI，少堆 MCP&lt;/h2&gt;
-&lt;p&gt;生产故障排查天然跨系统。一次完整的定位往往要依次翻过告警、日志平台、CI/CD 平台、代码仓库、Issue 与 PR，背景不清时还要去查内部文档库。以前靠人肉开七八个浏览器标签页，把分散的信息拼在脑子里。&lt;/p&gt;
-&lt;p&gt;把这套工作交给 Agent，第一步是把这些系统的读取能力接到它手边。我个人不喜欢一律上 MCP，更倾向于把日志平台、CI/CD 平台和文档库的 API 包装成独立的 CLI，再配合 &lt;a href="https://cli.github.com/"&gt;&lt;code&gt;gh&lt;/code&gt;&lt;/a&gt; 这类现成工具使用。&lt;/p&gt;
-&lt;p&gt;对 Agent 来说，最基础、准确率最高的工具其实是 bash。限定好查询范围与关键词，再用 &lt;code&gt;grep&lt;/code&gt; 或管道做二次过滤，比让它在一堆协议封装里摸索要稳得多。CLI 的另一个好处在于没有额外的协议层和常驻服务，调试成本低，本地和流水线都能直接复用。&lt;/p&gt;</description></item><item><title>没有反馈基础设施，Agent 只是一个有权限的猜测者</title><link>https://atbug.com/ai-agent-feedback-infrastructure/</link><pubDate>Sun, 20 Sep 2026 10:16:48 +0800</pubDate><guid>https://atbug.com/ai-agent-feedback-infrastructure/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
+&lt;p&gt;开发和测试环境的故障还好说，现场随时能重来，大可以慢慢验证。生产环境不一样：业务压力压在头上，现场稍纵即逝，操作又束手束脚。我至今记得当年把生产环境的注册中心搞挂的那一次，事后同事跟我说，我处理的时候手都在抖。&lt;/p&gt;</description></item><item><title>没有反馈基础设施，Agent 只是一个有权限的猜测者</title><link>https://atbug.com/ai-agent-feedback-infrastructure/</link><pubDate>Sun, 20 Sep 2026 10:16:48 +0800</pubDate><guid>https://atbug.com/ai-agent-feedback-infrastructure/</guid><description>&lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;
 &lt;p&gt;Harness 编排 Agent 的行动，反馈基础设施提供判断依据；企业缺失的能力不会因为接入 AI 自动出现。&lt;/p&gt;
 &lt;h2 id="没有金刚钻别让-agent-揽瓷器活"&gt;没有金刚钻，别让 Agent 揽瓷器活&lt;/h2&gt;
 &lt;p&gt;“没有金刚钻，别揽瓷器活。”&lt;/p&gt;
 &lt;p&gt;这句话放到今天的 AI Agent 身上，再合适不过。&lt;/p&gt;
 &lt;p&gt;很多企业把 AI 当成突然得到的那枚“金刚钻”。模型越来越强，再接上知识库、内部系统，配上一套 Harness，过去积压的问题似乎就可以直接交给它：写代码、查故障、处理工单，甚至独立完成一段业务流程。&lt;/p&gt;
-&lt;p&gt;但当 Agent 真正开始行动，问题很快就会从“它能不能做”变成另外四个问题：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;它是否知道自己刚才做了什么？&lt;/li&gt;
-&lt;li&gt;它如何判断结果是否符合目标？&lt;/li&gt;
-&lt;li&gt;它看到的变化，究竟是不是由自己的行动引起？&lt;/li&gt;
-&lt;li&gt;当证据不足时，它知道下一步应该做什么实验吗？&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;如果这些问题没有答案，Agent 即使能够调用再多工具，也只是在执行自己的猜测。区别无非是，以前它只能在对话框里猜，现在它可以带着权限进入真实系统，把猜测变成代码、配置和业务操作。&lt;/p&gt;
-&lt;p&gt;真正的“金刚钻”不是模型，而是企业过去积累的工程能力、数据治理、业务判断和问题排查方法。企业原本没有的能力，不会因为接入 AI 就突然出现。AI 反而会把那些过去由人勉强补上的缺口集中暴露出来。&lt;/p&gt;
-&lt;p&gt;这里讨论的不是回答问题或生成内容的一次性应用，而是那些已经获得工具和执行权限、开始对真实结果负责的 Agent。对于它们，能够行动只是起点。&lt;/p&gt;
-&lt;h2 id="harness-让-agent-能干活却不能保证它干对了"&gt;Harness 让 Agent 能干活，却不能保证它干对了&lt;/h2&gt;
-&lt;p&gt;上回那篇《&lt;a href="https://atbug.com/harness-engineering-sdlc/"&gt;Harness Engineering 又来颠覆了——你们开发不写文档、没有研发流程？&lt;/a&gt;》，我把 Harness Engineering 拆成了三条原则：可见性、状态持久化和质量门禁。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;但当 Agent 真正开始行动，问题很快就会从“它能不能做”变成另外四个问题：&lt;/p&gt;</description></item></channel></rss>

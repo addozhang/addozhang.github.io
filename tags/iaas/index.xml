@@ -10,11 +10,4 @@ DISK: 1T SSD
 &lt;li&gt;快速创建销毁实验环境&lt;/li&gt;
 &lt;li&gt;体验基础设施即代码 IaaS&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;主要用到的工具：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;虚拟化工具 &lt;a href="https://www.proxmox.com/en/proxmox-ve"&gt;Proxmox VE&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://www.terraform.io"&gt;Terraform&lt;/a&gt;：开源的基础设施即代码工具&lt;/li&gt;
-&lt;li&gt;&lt;a href="https://github.com/Telmate/terraform-provider-proxmox"&gt;terraform-provider-proxmox&lt;/a&gt;：Terraform Proxmox Provider，通过 Proxmox VE 的 REST API 在创建虚拟机。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h2 id="安装-proxmox-虚拟化工具"&gt;安装 Proxmox 虚拟化工具&lt;/h2&gt;
-&lt;p&gt;从&lt;a href="https://www.proxmox.com/en/downloads/category/proxmox-virtual-environment"&gt;官网&lt;/a&gt; 下载 ISO 镜像，写入到 U 盘中。macOS上推荐使用 balenaEtcher 写盘。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;主要用到的工具：&lt;/p&gt;</description></item></channel></rss>

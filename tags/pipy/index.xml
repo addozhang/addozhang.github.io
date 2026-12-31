@@ -2,11 +2,7 @@
 &lt;p&gt;这个版本安装和使用起来会更加简单。&lt;/p&gt;
 &lt;p&gt;当初我用“不务正业”来形容 Pipy 实现准入控制，等看完这篇文章，欢迎留言说说你的看法。&lt;/p&gt;
 &lt;h2 id="架构"&gt;架构&lt;/h2&gt;
-&lt;p&gt;还是继续上次的场景，在 Pod 创建时对 Pod 使用的镜像所在仓库进行检查，以及检查镜像的 tag 是否&lt;em&gt;合法&lt;/em&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://img.atbug.com/2021/12/08/untitled.webp" alt="Untitled"&gt;&lt;/p&gt;
-&lt;p&gt;这里借助 Pipy Repo 的能力，将&lt;strong&gt;代表策略的脚本和配置&lt;/strong&gt;交由 Repo 进行管理；Pipy 实例实时从 Pipy Repo 同步&lt;strong&gt;策略&lt;/strong&gt;，并进行&lt;strong&gt;动态加载&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;同时 Pipy Repo 对外提供 REST API 来管理策略，对策略的修改更容易。也方便与企业现有管理后台进行对接。&lt;/p&gt;
-&lt;p&gt;下面就开始部署验证，这里所使用的所有代码都已提交到&lt;a href="https://github.com/flomesh-io/demo-policy-as-code"&gt; GitHub 仓库&lt;/a&gt;：https://github.com/flomesh-io/demo-policy-as-code。&lt;/p&gt;</description></item><item><title>使用 Flomesh 进行 Dubbo 服务治理</title><link>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</link><pubDate>Wed, 18 Aug 2021 09:50:28 +0800</pubDate><guid>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</guid><description>&lt;h2 id="写在最前"&gt;写在最前&lt;/h2&gt;
+&lt;p&gt;还是继续上次的场景，在 Pod 创建时对 Pod 使用的镜像所在仓库进行检查，以及检查镜像的 tag 是否&lt;em&gt;合法&lt;/em&gt;。&lt;/p&gt;</description></item><item><title>使用 Flomesh 进行 Dubbo 服务治理</title><link>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</link><pubDate>Wed, 18 Aug 2021 09:50:28 +0800</pubDate><guid>https://atbug.com/enhance-dubbo-service-governance-with-flomesh/</guid><description>&lt;h2 id="写在最前"&gt;写在最前&lt;/h2&gt;
 &lt;p&gt;和上一篇&lt;a href="https://mp.weixin.qq.com/s/QnKWpXwe8Ex_CrUuAEjZ1Q"&gt;《使用 Flomesh 强化 Spring Cloud 服务治理》&lt;/a&gt;一样，这次同样是在无代码侵入的情况下对 Dubbo 服务治理的提升。&lt;/p&gt;
 &lt;p&gt;更多治理场景陆续添加中，有兴趣的可关注 &lt;a href="https://github.com/flomesh-io/service-mesh-dubbo-demo"&gt;https://github.com/flomesh-io/service-mesh-dubbo-demo&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;开源的 Pipy 作为 Flomesh 的核心，得益于其轻量及灵活性可以通过编程的方式轻松快速的支持多中平台的服务发现机制，比如 Eureka、Consul、Nacos 等。&lt;/p&gt;
@@ -15,11 +11,7 @@
 &lt;h2 id="细节"&gt;细节&lt;/h2&gt;
 &lt;p&gt;&lt;img src="https://img.atbug.com/2021/08/18/16292498964245.webp" alt=""&gt;&lt;/p&gt;
 &lt;h2 id="环境搭建"&gt;环境搭建&lt;/h2&gt;
-&lt;p&gt;搭建 Kubernetes 环境，可以选择 kubeadm 进行集群搭建。也可以选择 minikube、k3s、Kind 等，本文使用 k3s。&lt;/p&gt;
-&lt;p&gt;使用 &lt;a href="https://k3d.io/"&gt;k3d&lt;/a&gt; 安装 &lt;a href="https://github.com/k3s-io/k3s"&gt;k3s&lt;/a&gt;。k3d 将在 Docker 容器中运行 k3s，因此需要保证已经安装了 Docker。&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;$ k3d cluster create dubbo-demo -p &lt;span class="s2"&gt;&amp;#34;80:80@loadbalancer&amp;#34;&lt;/span&gt; --k3s-server-arg &lt;span class="s1"&gt;&amp;#39;--no-deploy=traefik&amp;#39;&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="安装-flomesh"&gt;安装 Flomesh&lt;/h2&gt;
-&lt;p&gt;从仓库 &lt;code&gt;https://github.com/flomesh-io/service-mesh-dubbo-demo&lt;/code&gt; 克隆代码。进入到 &lt;code&gt;release&lt;/code&gt;目录。&lt;/p&gt;</description></item><item><title>Rego 不好用？用 Pipy 实现 OPA</title><link>https://atbug.com/pipy-implement-kubernetes-admission-control/</link><pubDate>Tue, 13 Jul 2021 08:44:56 +0800</pubDate><guid>https://atbug.com/pipy-implement-kubernetes-admission-control/</guid><description>&lt;p&gt;还不知道 Pipy 是什么的同学可以看下 &lt;a href="https://github.com/flomesh-io/pipy"&gt;GitHub&lt;/a&gt; 。&lt;/p&gt;
+&lt;p&gt;搭建 Kubernetes 环境，可以选择 kubeadm 进行集群搭建。也可以选择 minikube、k3s、Kind 等，本文使用 k3s。&lt;/p&gt;</description></item><item><title>Rego 不好用？用 Pipy 实现 OPA</title><link>https://atbug.com/pipy-implement-kubernetes-admission-control/</link><pubDate>Tue, 13 Jul 2021 08:44:56 +0800</pubDate><guid>https://atbug.com/pipy-implement-kubernetes-admission-control/</guid><description>&lt;p&gt;还不知道 Pipy 是什么的同学可以看下 &lt;a href="https://github.com/flomesh-io/pipy"&gt;GitHub&lt;/a&gt; 。&lt;/p&gt;
 &lt;blockquote&gt;&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;
 &lt;p&gt;Pipy 内置了自研的 pjs 作为脚本扩展，使得Pipy 可以用 JS 脚本根据特定需求快速定制逻辑与功能。&lt;/p&gt;
 &lt;p&gt;Pipy 采用了模块化、链式的处理架构，用顺序执行的模块来对网络数据块进行处理。这种简单的架构使得 Pipy 底层简单可靠，同时具备了动态编排流量的能力，兼顾了简单和灵活。通过使用 REUSE_PORT 的机制（主流 Linux 和 BSD 版本都支持该功能），Pipy 可以以多进程模式运行，使得 Pipy 不仅适用于 Sidecar 模式，也适用于大规模的流量处理场景。 在实践中，Pipy 独立部署的时候用作“软负载”，可以在低延迟的情况下，实现媲美硬件的负载均衡吞吐能力，同时具有灵活的扩展性。&lt;/p&gt;</description></item><item><title>可编程网关 Pipy 第三弹：事件模型设计</title><link>https://atbug.com/pipy-event-handling-design/</link><pubDate>Sun, 27 Jun 2021 09:38:18 +0800</pubDate><guid>https://atbug.com/pipy-event-handling-design/</guid><description>&lt;p&gt;自从参加了 &lt;a href="https://flomesh.cn/"&gt;Flomesh&lt;/a&gt; 的 workshop，了解了可编程网关 &lt;a href="https://github.com/flomesh-io/pipy"&gt;Pipy&lt;/a&gt;。对这个“小东西”充满了好奇，前后写了两篇文章，看了部分源码解开了其部分面纱。但始终未见其全貌，没有触及其核心设计。&lt;/p&gt;
@@ -39,9 +31,7 @@
 &lt;li&gt;&lt;code&gt;MessageEnd&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;&lt;code&gt;SessionEnd&lt;/code&gt;&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;翻看源码可知（必须吐槽文档太少）这几种事件其实是有顺序的：&lt;code&gt;MessageStart&lt;/code&gt; -&amp;gt; &lt;code&gt;Data&lt;/code&gt; -&amp;gt; &lt;code&gt;MessageEnd&lt;/code&gt; -&amp;gt; &lt;code&gt;SessionEnd&lt;/code&gt;。&lt;/p&gt;
-&lt;p&gt;这种面向事件模型，必然有生产者和消费者。又是翻看源码可知，生产者和消费者都是 &lt;code&gt;pipy::Filter&lt;/code&gt;。我们在上篇文章中讲过：每个 &lt;code&gt;Pipeline&lt;/code&gt; 都有一个过滤器链，类似&lt;strong&gt;单向链表的数据结构&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;那是不是按照上面说的，事件是从一个 &lt;code&gt;Filter&lt;/code&gt; 流向下一个 &lt;code&gt;Filter&lt;/code&gt;？也对，也不对。&lt;/p&gt;</description></item><item><title>可编程网关 Pipy 第二弹：编程实现 Metrics 及源码解读</title><link>https://atbug.com/programming-archive-metrics-with-pipy/</link><pubDate>Fri, 11 Jun 2021 08:27:36 +0800</pubDate><guid>https://atbug.com/programming-archive-metrics-with-pipy/</guid><description>&lt;p&gt;由于要给团队做一下关于 Flomesh 的分享，准备下材料。&lt;/p&gt;
+&lt;p&gt;翻看源码可知（必须吐槽文档太少）这几种事件其实是有顺序的：&lt;code&gt;MessageStart&lt;/code&gt; -&amp;gt; &lt;code&gt;Data&lt;/code&gt; -&amp;gt; &lt;code&gt;MessageEnd&lt;/code&gt; -&amp;gt; &lt;code&gt;SessionEnd&lt;/code&gt;。&lt;/p&gt;</description></item><item><title>可编程网关 Pipy 第二弹：编程实现 Metrics 及源码解读</title><link>https://atbug.com/programming-archive-metrics-with-pipy/</link><pubDate>Fri, 11 Jun 2021 08:27:36 +0800</pubDate><guid>https://atbug.com/programming-archive-metrics-with-pipy/</guid><description>&lt;p&gt;由于要给团队做一下关于 Flomesh 的分享，准备下材料。&lt;/p&gt;
 &lt;p&gt;“分享是最好的学习方法。”&lt;/p&gt;
 &lt;p&gt;上一回&lt;a href="https://mp.weixin.qq.com/s/l8JzYRn350fjuCAOoo8pcg"&gt;初探可编程网关 Pipy&lt;/a&gt;，领略了 Pipy 的“风骚”。从 Pipy 的 GUI 交互深入了解了 Pipy 的配置加载流程。&lt;/p&gt;
 &lt;p&gt;今天看一下 Pipy 如何实现 Metrics 的功能，顺便看下数据如何在多个 Pipeline 中进行流转。&lt;/p&gt;
@@ -60,5 +50,4 @@
 &lt;p&gt;整理一下，做个记录，顺便瞄一下 Pipy 的部分源码。&lt;/p&gt;
 &lt;h2 id="介绍"&gt;介绍&lt;/h2&gt;
 &lt;p&gt;下面是摘自 Github 上关于 Pipy 的介绍：&lt;/p&gt;
-&lt;blockquote&gt;&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;
-&lt;/blockquote&gt;&lt;blockquote&gt;&lt;p&gt;Pipy 内置了自研的 pjs 作为脚本扩展，使得Pipy 可以用 JS 脚本根据特定需求快速定制逻辑与功能。&lt;/p&gt;</description></item></channel></rss>
+&lt;blockquote&gt;&lt;p&gt;Pipy 是一个轻量级、高性能、高稳定、可编程的网络代理。Pipy 核心框架使用 C++ 开发，网络 IO 采用 ASIO 库。 Pipy 的可执行文件仅有 5M 左右，运行期的内存占用 10M 左右，因此 Pipy 非常适合做 Sidecar proxy。&lt;/p&gt;</description></item></channel></rss>

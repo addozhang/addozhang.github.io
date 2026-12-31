@@ -18,7 +18,16 @@
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget -q -O /etc/apk/keys/sgerrand.rsa.pub https://alpine-pkgs.sgerrand.com/sgerrand.rsa.pub
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://github.com/sgerrand/alpine-pkg-glibc/releases/download/2.28-r0/glibc-2.28-r0.apk
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apk add glibc-2.28-r0.apk
-&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;curl --retry 7 -Lo /tmp/client-tools.tar.gz &amp;quot;https://mirror.openshift.com/pub/openshift-v3/clients/3.9.1/linux/oc.tar.gz&amp;quot;&lt;/code&gt;&lt;/p&gt;</description></item><item><title>解决 rsyslogd 资源占用率高问题</title><link>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</link><pubDate>Fri, 01 Jun 2018 09:32:28 +0000</pubDate><guid>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</guid><description>&lt;h2 id="rsyslogd资源占用高问题记录"&gt;rsyslogd资源占用高问题记录&lt;/h2&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;code&gt;curl --retry 7 -Lo /tmp/client-tools.tar.gz &amp;quot;https://mirror.openshift.com/pub/openshift-v3/clients/3.9.1/linux/oc.tar.gz&amp;quot;&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl --retry &lt;span class="m"&gt;7&lt;/span&gt; -Lo /tmp/client-tools.tar.gz &lt;span class="s2"&gt;&amp;#34;https://mirror.openshift.com/pub/openshift-v3/clients/3.9.1/linux/oc.tar.gz&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar zxf /tmp/client-tools.tar.gz -C /usr/local/bin oc &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; rm /tmp/client-tools.tar.gz &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; apk del .build-deps
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; 
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# ADDED: Resolve issue x509 oc login issue&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apk add --update ca-certificates
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;参考: &lt;a href="https://github.com/openshift/origin/issues/11135"&gt;github issue&lt;/a&gt;&lt;/p&gt;</description></item><item><title>解决 rsyslogd 资源占用率高问题</title><link>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</link><pubDate>Fri, 01 Jun 2018 09:32:28 +0000</pubDate><guid>https://atbug.com/rsyslogd-high-cpu-trouble-shooting/</guid><description>&lt;h2 id="rsyslogd资源占用高问题记录"&gt;rsyslogd资源占用高问题记录&lt;/h2&gt;
 &lt;p&gt;问题:
 &lt;img src="http://7xvxng.com1.z0.glb.clouddn.com/15277280296373.jpg" alt=""&gt;&lt;/p&gt;
 &lt;p&gt;openshift集群安装在&lt;code&gt;esxi&lt;/code&gt;的虚拟机上. 各个节点出现问题, 集群响应很慢.&lt;/p&gt;
@@ -28,20 +37,7 @@
 &lt;/ul&gt;
 &lt;p&gt;**先上总结: **&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;system-journal&lt;/code&gt;服务监听&lt;code&gt;/dev/log&lt;/code&gt;socket获取日志, 保存在内存中, 并间歇性的写入&lt;code&gt;/var/log/journal&lt;/code&gt;目录中.&lt;/p&gt;
-&lt;p&gt;&lt;code&gt;rsyslog&lt;/code&gt;服务启动后监听&lt;code&gt;/run/systemd/journal/syslog&lt;/code&gt;socket获取&lt;code&gt;syslog&lt;/code&gt;类型日志, 并写入&lt;code&gt;/var/log/messages&lt;/code&gt;文件中. 获取日志时需要记录日志条目的&lt;code&gt;position&lt;/code&gt;到&lt;code&gt;/var/lib/rsyslog/imjournal.state&lt;/code&gt;文件中.&lt;/p&gt;
-&lt;p&gt;可能是虚拟机系统安装问题, 导致没有创建&lt;code&gt;/var/lib/rsyslog&lt;/code&gt;. &lt;code&gt;rsyslog&lt;/code&gt;将异常日志写入&lt;code&gt;/dev/log&lt;/code&gt;socket中.&lt;/p&gt;
-&lt;p&gt;这样就导致了死循环, &lt;code&gt;rsyslog&lt;/code&gt;因为要打开&lt;code&gt;/var/log/messages&lt;/code&gt;并写入日志, 消耗cpu, 内存还有磁盘I/O.&lt;/p&gt;
-&lt;h3 id="诊断步骤"&gt;诊断步骤:&lt;/h3&gt;
-&lt;h4 id="rsyslog"&gt;rsyslog&lt;/h4&gt;
-&lt;p&gt;重启&lt;code&gt;rsyslog&lt;/code&gt;服务&lt;/p&gt;
-&lt;p&gt;重启之后内存得到释放, 但是rsyslogd进程cpu跑到90%多, 且内存在持续升高.&lt;/p&gt;
-&lt;p&gt;检查服务状态发现进程一直在报错:&lt;/p&gt;
-&lt;pre tabindex="0"&gt;&lt;code&gt;fopen() failed: &amp;#39;Permission denied&amp;#39;, path: &amp;#39;/imjournal.state.tmp&amp;#39;
- [try http://www.rsyslog.com/e/2013 ]
-fopen() failed: &amp;#39;Permission denied&amp;#39;, path: &amp;#39;/imjournal.state.tmp&amp;#39;
- [try http://www.rsyslog.com/e/2013 ]
-... 
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;检查&lt;code&gt;/etc/rsyslog.conf&lt;/code&gt;中的&lt;code&gt;WorkDirectory&lt;/code&gt;行是没有被注释的. 检查默认工作目录&lt;code&gt;/var/lib/rsyslog&lt;/code&gt;, 发现目录不存在.&lt;/p&gt;</description></item><item><title>macOS 安装 minishift</title><link>https://atbug.com/install-minishift-on-mac/</link><pubDate>Fri, 23 Feb 2018 15:32:26 +0000</pubDate><guid>https://atbug.com/install-minishift-on-mac/</guid><description>&lt;p&gt;MacOS环境安装minishift&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;rsyslog&lt;/code&gt;服务启动后监听&lt;code&gt;/run/systemd/journal/syslog&lt;/code&gt;socket获取&lt;code&gt;syslog&lt;/code&gt;类型日志, 并写入&lt;code&gt;/var/log/messages&lt;/code&gt;文件中. 获取日志时需要记录日志条目的&lt;code&gt;position&lt;/code&gt;到&lt;code&gt;/var/lib/rsyslog/imjournal.state&lt;/code&gt;文件中.&lt;/p&gt;</description></item><item><title>macOS 安装 minishift</title><link>https://atbug.com/install-minishift-on-mac/</link><pubDate>Fri, 23 Feb 2018 15:32:26 +0000</pubDate><guid>https://atbug.com/install-minishift-on-mac/</guid><description>&lt;p&gt;MacOS环境安装minishift&lt;/p&gt;
 &lt;h4 id="安装minishift-cli"&gt;安装minishift cli&lt;/h4&gt;
 &lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew cask install minishift
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h4 id="使用virtualbox安装"&gt;使用virtualbox安装&lt;/h4&gt;

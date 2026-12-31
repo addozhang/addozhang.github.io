@@ -21,11 +21,4 @@
 &lt;li&gt;不用学习网络知识也可以以轻松使用，快速添加&lt;/li&gt;
 &lt;li&gt;自定义名称及颜色，方便查找与收藏，配合容器使用，扩展丰富功能&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/blockquote&gt;&lt;p&gt;比如借助该功能可以方便地管理家中的软路由，非常适合没有公网 IP 的用户。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug-1254180493.cos.ap-guangzhou.myqcloud.com/zspace-remote-access.png" alt=""&gt;&lt;/p&gt;
-&lt;p&gt;然后就可以点击新添加的链接，在极空间的窗口内访问 OpenWrt 的 web 控制台了。&lt;/p&gt;
-&lt;p&gt;&lt;img src="https://atbug-1254180493.cos.ap-guangzhou.myqcloud.com/openwrt-via-zsapce-remote-access.png" alt=""&gt;&lt;/p&gt;
-&lt;p&gt;细心的你可能会注意到它只能支持 HTTP 协议（&lt;a href="https://www.zspace.cn/help/?articleId=100160"&gt;官方的功能介绍&lt;/a&gt;），只能通过极空间窗口访问，并且只能为管理员账号下使用该功能，灵活性大打折扣。比如远程访问家中的 Windows 设备（Windows 的远程桌面协议 RDP）；或者需要 ssh 远程访问 HomeLab 虚拟机。&lt;/p&gt;
-&lt;p&gt;这些极空间的远程访问就无能为力了，这里就要用到 ZTM 了。&lt;/p&gt;
-&lt;h3 id="关于-ztm"&gt;关于 ZTM&lt;/h3&gt;
-&lt;p&gt;&lt;a href="https://github.com/flomesh-io/ztm"&gt;ZTM&lt;/a&gt;（Zero Trust Mesh）是一款开源的网络基础设施软件。它基于 HTTP/2 隧道构建，可以在任何类型的 IP 网络上运行，例如局域网、容器化网络和互联网等。&lt;/p&gt;</description></item></channel></rss>
+&lt;/blockquote&gt;&lt;p&gt;比如借助该功能可以方便地管理家中的软路由，非常适合没有公网 IP 的用户。&lt;/p&gt;</description></item></channel></rss>

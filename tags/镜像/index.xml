@@ -2,12 +2,4 @@
 &lt;p&gt;当然，也可以使用类似 &lt;a href="https://goharbor.io"&gt;Harbor&lt;/a&gt; 这种带有自动清理功能镜像仓库。但只是作为临时镜像的中转，Harbor 这种未免太重了。&lt;/p&gt;
 &lt;p&gt;今天要介绍的 &lt;a href="https://ttl.sh"&gt;ttl.sh&lt;/a&gt; 正适合处理这种场景。&lt;/p&gt;
 &lt;h2 id="ttlsh"&gt;ttl.sh&lt;/h2&gt;
-&lt;p&gt;ttl.sh 是一个匿名的临时镜像仓库，免费使用无需登录，并且已经&lt;a href="https://github.com/replicatedhq/ttl.sh"&gt;开源&lt;/a&gt;。无需登录，镜像名称本身就提供了保密性，比如你可以使用 UUID 来作为镜像名称，使用同一个 UUID 来推送和拉取镜像。&lt;/p&gt;
-&lt;h2 id="使用"&gt;使用&lt;/h2&gt;
-&lt;p&gt;ttl.sh 的使用格外简单，跟平时使用 Docker Hub 或者 Docker Registry 没差别，只是 tag 的需要注意一下。&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;&lt;code&gt;docker build&lt;/code&gt; 构建镜像时通过 tag 为镜像指定有效期，比如 &lt;code&gt;ttl.sh/b0a2c1c3-5751-4474-9dfe-6a9e17dfb927:1h&lt;/code&gt;。有效期默认是 1 小时，最长是 24 小时。有效的 tag 可以是 &lt;code&gt;5m&lt;/code&gt;、&lt;code&gt;300s&lt;/code&gt;、&lt;code&gt;4h&lt;/code&gt;、&lt;code&gt;1d&lt;/code&gt;，如果超过 24 小时有效期会被设置为 24 小时；如果时间格式无效，有效期设置为默认的 1 小时；&lt;/li&gt;
-&lt;li&gt;使用 &lt;code&gt;docker push&lt;/code&gt; 推送镜像；&lt;/li&gt;
-&lt;li&gt;使用 &lt;code&gt;docker pull&lt;/code&gt; 拉取镜像。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;比如：&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;ttl.sh 是一个匿名的临时镜像仓库，免费使用无需登录，并且已经&lt;a href="https://github.com/replicatedhq/ttl.sh"&gt;开源&lt;/a&gt;。无需登录，镜像名称本身就提供了保密性，比如你可以使用 UUID 来作为镜像名称，使用同一个 UUID 来推送和拉取镜像。&lt;/p&gt;</description></item></channel></rss>

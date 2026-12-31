@@ -2,9 +2,7 @@
 &lt;p&gt;&lt;code&gt;jk&lt;/code&gt; 是为 AI coding Agent 设计的 Jenkins CLI：附带配套的 SKILL，无需 MCP server，Agent 直接执行命令即可操作 Jenkins Pipeline。&lt;/p&gt;
 &lt;h2 id="引言"&gt;引言&lt;/h2&gt;
 &lt;p&gt;每次要触发一次 Jenkins 构建，流程大概是这样：打开浏览器，找到对应的 Pipeline，点「Build with Parameters」，填参数，提交，然后等页面跳转，再点进构建详情，再点「Console Output」——就为了看一眼日志。&lt;/p&gt;
-&lt;p&gt;如果 Pipeline 里有 &lt;code&gt;input&lt;/code&gt; 步骤，还得盯着页面等它弹出来，手动点「Proceed」。&lt;/p&gt;
-&lt;p&gt;这套操作每天重复十几次，没什么技术含量，但每次都要用鼠标。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://github.com/addozhang/jk"&gt;&lt;code&gt;jk&lt;/code&gt;&lt;/a&gt; 是一个 Pipeline-native 的 Jenkins CLI，把上面这些操作都收进终端。它以 Jenkins 的 Job URL 作为操作对象，不需要额外配置 Job 名称或服务器路径——你浏览器地址栏里的那个 URL，直接拿来用。&lt;/p&gt;</description></item><item><title>Jenkins 如何与 Kubernetes 集群的 Tekton Pipeline 交互？</title><link>https://atbug.com/jenkins-interact-with-tekton-pipelines-via-plugin/</link><pubDate>Wed, 23 Jun 2021 07:58:45 +0800</pubDate><guid>https://atbug.com/jenkins-interact-with-tekton-pipelines-via-plugin/</guid><description>&lt;p&gt;本文详细介绍了 Jenkins 如何通过 &lt;a href="https://github.com/jenkinsci/tekton-client-plugin"&gt;tekton-client-plugin&lt;/a&gt; 实现与 Kubernetes 上的 Tekton Pipeline 交互，包括 Kubernetes 上安装 Jenkins、Tekton Pipelines 等。&lt;/p&gt;
+&lt;p&gt;如果 Pipeline 里有 &lt;code&gt;input&lt;/code&gt; 步骤，还得盯着页面等它弹出来，手动点「Proceed」。&lt;/p&gt;</description></item><item><title>Jenkins 如何与 Kubernetes 集群的 Tekton Pipeline 交互？</title><link>https://atbug.com/jenkins-interact-with-tekton-pipelines-via-plugin/</link><pubDate>Wed, 23 Jun 2021 07:58:45 +0800</pubDate><guid>https://atbug.com/jenkins-interact-with-tekton-pipelines-via-plugin/</guid><description>&lt;p&gt;本文详细介绍了 Jenkins 如何通过 &lt;a href="https://github.com/jenkinsci/tekton-client-plugin"&gt;tekton-client-plugin&lt;/a&gt; 实现与 Kubernetes 上的 Tekton Pipeline 交互，包括 Kubernetes 上安装 Jenkins、Tekton Pipelines 等。&lt;/p&gt;
 &lt;p&gt;关于如何使用 Tekton Pipeline 实现 CICD 可以看这篇文章 &lt;a href="https://atbug.com/tekton-pipeline-practice/"&gt;云原生 CICD: Tekton Pipeline 实战&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;本文用于构建的项目以及所有 manifest yaml 都在可以在&lt;a href="https://github.com/addozhang/tekton-test"&gt;这里&lt;/a&gt;下载。&lt;/p&gt;
 &lt;h2 id="tldr"&gt;TL;DR&lt;/h2&gt;

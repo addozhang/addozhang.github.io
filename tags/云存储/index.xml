@@ -11,12 +11,4 @@
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com"&gt;GitHub 仓库&lt;/a&gt;&lt;/strong&gt;：基于 Git 的存储方案，适合开发者使用&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://www.cloudflare.com/products/r2/"&gt;Cloudflare R2&lt;/a&gt;&lt;/strong&gt;：与 S3 兼容的存储服务，提供免费的存储和传输额度&lt;/li&gt;
 &lt;/ul&gt;
-&lt;p&gt;这种全面的云存储支持使得用户可以根据自己的需求、预算和技术偏好选择最适合的存储方案，无论是免费服务还是付费的企业级解决方案。&lt;/p&gt;
-&lt;h2 id="灵活的图片路径处理"&gt;灵活的图片路径处理&lt;/h2&gt;
-&lt;p&gt;插件在图片路径处理方面表现出色，支持用户多种使用方式，适应不同的工作流程：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;相对路径支持&lt;/strong&gt;：插件能够正确处理 &amp;ldquo;./&amp;rdquo; 和 &amp;ldquo;../&amp;rdquo; 格式的相对路径，使用 path.normalize 来规范化路径，确保在复杂目录结构中也能正确解析图片路径。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;多种附件位置选项&lt;/strong&gt;：支持灵活的附件保存位置配置：&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;这种全面的云存储支持使得用户可以根据自己的需求、预算和技术偏好选择最适合的存储方案，无论是免费服务还是付费的企业级解决方案。&lt;/p&gt;</description></item></channel></rss>

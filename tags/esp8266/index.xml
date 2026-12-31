@@ -2,5 +2,4 @@
 &lt;p&gt;Copilot 改计费之后，credits 烧多快看不见、账单来了才慌——做了个桌面硬件监控台，实时盯着月度和今日用量，放桌上一眼就知道今天烧了多少。&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://atbug.com/from-slow-two-kinds-of-slow-two-fates/"&gt;之前写过一篇「从前慢：两种慢，两种命运」&lt;/a&gt;，聊的是 GitHub Copilot 在 2026 年 6 月把计费模式从按请求次数改成按 token 实际消耗——单位叫 GitHub AI Credits，模型越贵、跑得越久，花得越多。&lt;/p&gt;
 &lt;p&gt;有人的 credits 一天半就跑完，账单翻倍，「由奢入俭难」。账单焦虑是真实存在的。&lt;/p&gt;
-&lt;p&gt;当然，把用量显示在桌上，盯着它看，焦虑只会更具体。但这不重要——这东西本来就是个玩具。用 &lt;a href="https://www.espressif.com/zh-hans/products/socs/esp8266"&gt;ESP8266&lt;/a&gt; + 1.54 寸 IPS 屏幕，赛博朋克黑底 UI，实时显示 Copilot AI Credits 的月度和今日用量，以及对应的美元金额。放桌上好看，顺带心里有个数。&lt;/p&gt;
-&lt;p&gt;顺带一提，这个项目是 vibe coding 出来的——Go proxy 的开发、固件的编写、甚至固件的烧录，全程由 coding agent 完成，我基本没有手写代码。用 Copilot 写了个监控 Copilot 账单的玩具，credits 花得值不值，见仁见智。&lt;/p&gt;</description></item></channel></rss>
+&lt;p&gt;当然，把用量显示在桌上，盯着它看，焦虑只会更具体。但这不重要——这东西本来就是个玩具。用 &lt;a href="https://www.espressif.com/zh-hans/products/socs/esp8266"&gt;ESP8266&lt;/a&gt; + 1.54 寸 IPS 屏幕，赛博朋克黑底 UI，实时显示 Copilot AI Credits 的月度和今日用量，以及对应的美元金额。放桌上好看，顺带心里有个数。&lt;/p&gt;</description></item></channel></rss>
